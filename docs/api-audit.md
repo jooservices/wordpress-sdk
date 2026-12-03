@@ -11,6 +11,7 @@ For each release, `resources/wordpress/` contains:
 | File suffix | Source of evidence | Meaning |
 | --- | --- | --- |
 | `-rest.json` | REST API root served by the running site | Advertised route and HTTP method pairs, including Abilities REST endpoints. |
+| `-rest-contract.json` | REST index plus authenticated `OPTIONS` for every route | Endpoint arguments, response schemas and 49-family classification; see [REST contracts](rest-contracts.md). |
 | `-xmlrpc.json` | Live `system.listMethods` response | XML-RPC methods advertised by that site. |
 | `-abilities.json` | Authenticated Abilities REST listing | Core Ability names exposed to an administrator through REST. |
 | `-core-source.json` | Registered callbacks reflected inside the matching official WordPress archive | Core source file and line for REST callbacks, XML-RPC callbacks and Ability registration. |

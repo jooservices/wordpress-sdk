@@ -28,10 +28,34 @@ def build() -> str:
                 reviewed[(row["protocol"], row["operation"])] = row
     for version in VERSIONS:
         rest = json.loads((ROOT / f"resources/wordpress/{version}-rest.json").read_text())
+        rest_contract = json.loads((ROOT / f"resources/wordpress/{version}-rest-contract.json").read_text())
         core_source = json.loads((ROOT / f"resources/wordpress/{version}-core-source.json").read_text())
         xmlrpc = json.loads((ROOT / f"resources/wordpress/{version}-xmlrpc.json").read_text())
         abilities = json.loads((ROOT / f"resources/wordpress/{version}-abilities.json").read_text())
         rest_operations = {f"{method} {route}" for route, methods in rest["routes"].items() for method in methods}
+        if rest_contract["wordpress_version"] != version or set(rest_contract["routes"]) != set(rest["routes"]):
+            raise ValueError(f"REST OPTIONS contract route set differs from runtime inventory for {version}")
+        for route, contract in rest_contract["routes"].items():
+            if set(contract["methods"]) != set(rest["routes"][route]):
+                raise ValueError(f"REST OPTIONS contract methods differ from runtime inventory: {version} {route}")
+            endpoint_methods = {method for endpoint in contract["endpoints"] for method in endpoint["methods"]}
+            if endpoint_methods != set(contract["methods"]):
+                raise ValueError(f"REST OPTIONS endpoint methods differ from route methods: {version} {route}")
+        if rest_contract["route_count"] != len(rest_contract["routes"]):
+            raise ValueError(f"REST OPTIONS contract count differs from route map for {version}")
+        if rest_contract["schema_count"] != sum(isinstance(x["schema"], dict) for x in rest_contract["routes"].values()):
+            raise ValueError(f"REST OPTIONS schema count differs from route map for {version}")
+        family_ids = {family["id"] for family in json.loads((ROOT / "resources/wordpress/rest-families.json").read_text())["families"]}
+        if family_ids != set(range(1, 50)) or set(rest_contract["family_route_counts"]) != {str(x) for x in family_ids}:
+            raise ValueError(f"REST family inventory is incomplete for {version}")
+        if any(entry["family_id"] not in family_ids | {0} for entry in rest_contract["routes"].values()):
+            raise ValueError(f"REST route has an unknown family for {version}")
+        family_counts = {str(family_id): sum(entry["family_id"] == family_id for entry in rest_contract["routes"].values())
+                         for family_id in family_ids}
+        if family_counts != rest_contract["family_route_counts"] or rest_contract["discovery_route_count"] != sum(
+            entry["family_id"] == 0 for entry in rest_contract["routes"].values()
+        ):
+            raise ValueError(f"REST family classification differs from route map for {version}")
         if core_source["wordpress_version"] != version or set(core_source["rest"]["operations"]) != rest_operations:
             raise ValueError(f"REST callback source map differs from runtime REST inventory for {version}")
         if any(not sources or any(not source.startswith("wp-") for source in sources)

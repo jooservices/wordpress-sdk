@@ -24,3 +24,4 @@ php tools/export-abilities-inventory.php \
   "http://127.0.0.1:${WP_TEST_PORT}" \
   "$version" \
   "resources/wordpress/${version}-abilities.json"
+python3 tools/export-rest-contract.py "resources/wordpress/${version}-rest-contract.json"

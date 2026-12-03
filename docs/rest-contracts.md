@@ -1,0 +1,28 @@
+# REST operation contract manifest
+
+Related issue: [JOOWP-14](https://jooservices.atlassian.net/browse/JOOWP-14). The versioned `resources/wordpress/<version>-rest-contract.json` files capture the live REST index and authenticated `OPTIONS` metadata on a disposable stock WordPress site. The source of the 49 resource-family names is [the project API inventory](https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24739897/SDK+API+Inventory+and+Compatibility); the machine-readable copy is `resources/wordpress/rest-families.json`.
+
+| WordPress | Routes | Route/method pairs | Routes with response schema | Discovery/index routes |
+| --- | ---: | ---: | ---: | ---: |
+| 7.1.5 | 133 | 257 | 112 | 4 |
+| 7.0.9 | 129 | 253 | 108 | 4 |
+| 6.9.12 | 127 | 251 | 106 | 4 |
+
+Each route entry records the namespace, every method, the registered argument schemas for each endpoint, any response schema returned by `OPTIONS`, a representative URL that matches the route pattern, and its resource-family ID. The exporter compares the REST index and `OPTIONS` methods and endpoint arguments for every route and fails if they disagree. It sends `OPTIONS` to every route, including parameterized routes, using a deterministic representative URL. All current routes returned HTTP 200 with endpoint metadata on the stock fixtures; 21 routes in each release have no declared response schema. The four discovery/index routes use family ID `0`; the 49 project families keep IDs 1–49.
+
+The 7.1.5 stock fixture has no routes for family 3 (custom post types), 10 (custom taxonomy terms) or 49 (plugin/theme/custom routes); those require a separate installation that exposes them. Family 43 (view configuration) appears in 7.1.5 but not 7.0.9 or 6.9.12. Family 42 (icons) appears in 7.1.5 and 7.0.9 but not 6.9.12. The manifest records zero for absent families and the SDK must report their absence at runtime. A new, unmapped route causes the exporter to fail until the family classification is reviewed.
+
+Site-origin URLs inside WordPress schemas are replaced by `{SITE_ORIGIN}`, and pretty or plain-permalink REST URLs are replaced by `{REST_ROOT}`. A WordPress 7.0.9 plain-permalink fixture reproduced the same contract snapshot as the pretty-permalink fixture. Credentials and site-specific user data are not written to the manifest. The snapshot comparison runs in all six PHP/WordPress CI combinations and detects additions, removals and changes to methods, argument schemas or response schemas. A deliberate change to the post title response-schema type was rejected by `tools/check-fixture-inventory` during the JOOWP-14 audit.
+
+These files describe what WordPress advertises; they do **not** prove any SDK resource operation works. All 341 cross-protocol ledger rows remain unmapped to per-operation SDK contracts and behavior tests. The 49 families are grouping aids, not a substitute for one-by-one operation coverage. The manifest covers stock single-site WordPress only; custom post types, plugins, themes and multisite require their own runtime discovery and fixtures.
+
+To regenerate the current fixture:
+
+```bash
+tools/test-wordpress up
+tools/export-rest-contract
+make inventory-check operation-ledger-check
+tools/test-wordpress down
+```
+
+Use a separate ignored `WP_TEST_ENV_FILE`, port, project and image for the two older WordPress releases as documented in [testing.md](testing.md).

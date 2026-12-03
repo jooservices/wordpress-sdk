@@ -12,4 +12,4 @@ The SDK lets PHP applications outside WordPress use WordPress services through H
 
 The current foundation implements story 1 and parts of story 3 through a generic request. The remaining stories need resource APIs and broader verification before being claimed complete.
 
-WordPress remains the authority for permissions, sanitization, schemas and rendering. Core routes are the baseline; plugin routes, including SEO, require discovery and installed plugin fixtures. Direct database access and private WordPress PHP APIs are outside the SDK contract. The package is free and MIT licensed.
+WordPress remains the authority for permissions, sanitization, schemas and rendering. Built-in WordPress REST routes are the baseline; plugin routes, including SEO, require discovery and installed plugin fixtures. The SDK is independent of the separate JOOservices WordPress Core framework project. Direct database access and private WordPress PHP APIs are outside the SDK contract. The package is free and MIT licensed.

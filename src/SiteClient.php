@@ -11,6 +11,8 @@ use JOOservices\WordPressSdk\Dto\RestResponse;
 use JOOservices\WordPressSdk\Http\RequestExecutor;
 use JOOservices\WordPressSdk\Http\RestRootLocator;
 use JOOservices\WordPressSdk\Pagination\Paginator;
+use JOOservices\WordPressSdk\Resource\PagesClient;
+use JOOservices\WordPressSdk\Resource\PostsClient;
 use Psr\Http\Client\ClientInterface;
 
 final readonly class SiteClient
@@ -43,7 +45,7 @@ final readonly class SiteClient
     }
 
     /**
-     * @param array<string, scalar|null> $query
+     * @param array<string, mixed> $query
      * @param array<array-key, mixed>|null $body
      */
     public function request(string $method, string $route, array $query = [], ?array $body = null): RestResponse
@@ -56,9 +58,19 @@ final readonly class SiteClient
         return new SiteDiscovery($this->executor);
     }
 
-    /** @param array<string, scalar|null> $filters */
+    /** @param array<string, mixed> $filters */
     public function paginator(string $route, array $filters = []): Paginator
     {
         return new Paginator($this->executor, $route, $filters);
+    }
+
+    public function posts(): PostsClient
+    {
+        return new PostsClient($this->executor);
+    }
+
+    public function pages(): PagesClient
+    {
+        return new PagesClient($this->executor);
     }
 }

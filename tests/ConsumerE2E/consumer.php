@@ -6,6 +6,7 @@ require __DIR__ . '/vendor/autoload.php';
 require __DIR__ . '/IndependentVerifier.php';
 
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
+use JOOservices\WordPressSdk\Dto\ContentWrite;
 use JOOservices\WordPressSdk\Dto\RawRenderedField;
 use JOOservices\WordPressSdk\SiteClient;
 use JOOservices\WordPressSdk\Tests\ConsumerE2E\IndependentVerifier;
@@ -32,6 +33,7 @@ $sdk = SiteClient::withApplicationPassword(new SiteConfig($siteUrl, true), $user
 $marker = 'sdk-consumer-' . bin2hex(random_bytes(5));
 $content = '<!-- wp:heading {"level":2} --><h2>Xin chào SDK</h2><!-- /wp:heading -->';
 $postId = null;
+$typedIds = [];
 
 try {
     $created = $sdk->request('POST', 'wp/v2/posts', body: [
@@ -85,8 +87,47 @@ try {
         throw new RuntimeException('WordPress did not render the stored heading.');
     }
 
-    echo "Consumer package install, SDK write/read, independent raw/rendered REST check: OK\n";
+    foreach (['posts' => 'post', 'pages' => 'page'] as $resource => $type) {
+        $typed = $sdk->{$resource}()->create(new ContentWrite(
+            title: $marker . '-' . $type,
+            content: $content,
+            status: 'draft',
+        ));
+        $typedIds[$resource] = $typed->id;
+        if ($typed->type !== $type || $typed->status !== 'draft') {
+            throw new RuntimeException('Typed client returned an invalid draft.');
+        }
+        if ($sdk->{$resource}()->get($typed->id, 'edit')->content?->raw !== $content) {
+            throw new RuntimeException('Typed client lost raw block formatting.');
+        }
+        $published = $sdk->{$resource}()->update($typed->id, new ContentWrite(status: 'publish'));
+        if ($published->status !== 'publish' || ! is_string($published->link)) {
+            throw new RuntimeException('Typed client did not publish content.');
+        }
+        $listed = $sdk->{$resource}()->page(['include' => [$typed->id], 'status' => 'publish'])->items;
+        if (count($listed) !== 1 || $listed[0]->id !== $typed->id) {
+            throw new RuntimeException('Typed client did not list published content.');
+        }
+        $independent = IndependentVerifier::readResource($siteUrl, $user, $password, $resource, $typed->id);
+        $field = $independent['content'] ?? null;
+        if (! is_array($field) || ($field['raw'] ?? null) !== $content) {
+            throw new RuntimeException('Independent REST read did not preserve typed content formatting.');
+        }
+        $public = IndependentVerifier::readPublicHtml($siteUrl, $published->link);
+        if (! str_contains($public, '<h2') || ! str_contains($public, 'Xin chào SDK')) {
+            throw new RuntimeException('Published content is absent from the public WordPress view.');
+        }
+        if (! $sdk->{$resource}()->delete($typed->id, force: true)->permanent) {
+            throw new RuntimeException('Typed client did not permanently delete its content.');
+        }
+        unset($typedIds[$resource]);
+    }
+
+    echo "Consumer package install, generic and typed CRUD, independent REST and public view: OK\n";
 } finally {
+    foreach ($typedIds as $resource => $id) {
+        $sdk->{$resource}()->delete($id, force: true);
+    }
     if (is_int($postId)) {
         $sdk->request('DELETE', 'wp/v2/posts/' . $postId, ['force' => true]);
     }

@@ -14,6 +14,7 @@ use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 use RuntimeException;
+use stdClass;
 
 final class RequestExecutorTest extends TestCase
 {
@@ -160,5 +161,36 @@ final class RequestExecutorTest extends TestCase
             'https://example.test/?rest_route=/wp/v2/posts&page=2',
             (string) $http->request?->getUri(),
         );
+    }
+
+    public function testNestedWordPressFiltersAreEncodedWithoutLosingValues(): void
+    {
+        $http = new RecordingClient(new Response(200, [], '[]'));
+        (new RequestExecutor('https://example.test/wp-json/', $http))->request('GET', 'wp/v2/posts', [
+            'include' => [2, 3],
+            'categories' => ['terms' => [4, 5], 'operator' => 'AND'],
+        ]);
+
+        self::assertSame(
+            'https://example.test/wp-json/wp/v2/posts?include%5B0%5D=2&include%5B1%5D=3'
+                . '&categories%5Bterms%5D%5B0%5D=4&categories%5Bterms%5D%5B1%5D=5'
+                . '&categories%5Boperator%5D=AND',
+            (string) $http->request?->getUri(),
+        );
+    }
+
+    public function testQueryRejectsUnsupportedValuesBeforeNetwork(): void
+    {
+        foreach ([['include' => [new stdClass()]], ['score' => NAN]] as $query) {
+            $http = new RecordingClient(new Response(200, [], '[]'));
+            try {
+                (new RequestExecutor('https://example.test/wp-json/', $http))
+                    ->request('GET', 'wp/v2/posts', $query);
+                self::fail('Expected an invalid query exception.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame('wordpresssdk.request.invalid', $error->errorCode());
+                self::assertNull($http->request);
+            }
+        }
     }
 }

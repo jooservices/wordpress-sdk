@@ -15,9 +15,9 @@ Get the application password from a secret store or environment. The account nee
 
 The application-password factory disables automatic redirects so credentials and request bodies cannot be forwarded to a redirected origin or downgraded to HTTP. If you inject your own PSR-18 client through the constructor or `withDiscovery()`, configure it to reject redirects and preserve TLS verification. An HTTP error keeps its status category even when a proxy returns HTML instead of WordPress JSON; the response body is not copied into the exception message.
 
-`request()` accepts a relative REST route, scalar query values, and an optional array JSON body. It returns `RestResponse` (an `ApiResponse`) with `status`, decoded JSON `data`, `headers`, `total()` and `totalPages()`. `data` can be an object array, list, scalar or `null`; validate the shape before reading resource fields. An empty HTTP body becomes `[]`. Header names are case insensitive. It throws `WordPressSdkException` for invalid routes or bodies, transport failures, invalid JSON and HTTP errors. Inspect `errorCode()` for the stable category. Gutenberg block markup is passed in the body and preserved by JSON encoding.
+`request()` accepts a relative REST route, scalar or nested-array query values, and an optional array JSON body. Nested filters such as `include` and advanced taxonomy terms are encoded as WordPress-style bracketed query keys. Objects, resources and non-finite floats in query values fail before any network request. It returns `RestResponse` (an `ApiResponse`) with `status`, decoded JSON `data`, `headers`, `total()` and `totalPages()`. `data` can be an object array, list, scalar or `null`; validate the shape before reading resource fields. An empty HTTP body becomes `[]`. Header names are case insensitive. It throws `WordPressSdkException` for invalid routes or bodies, transport failures, invalid JSON and HTTP errors. Inspect `errorCode()` for the stable category. Gutenberg block markup is passed in the body and preserved by JSON encoding.
 
-For a paginated collection, use the shared paginator. Filters, including `search`, `status`, `context` and `per_page`, are sent on every page; pass the page number to `page()`, not in the filters. The paginator rejects both `page` and `offset` filters because `offset` would make successive page requests return the same slice. `pages()` starts at page 1 and stops at the final page. `Page` exposes `items`, `number`, optional `total` and `totalPages`, `nextPage`, `previousPage` and the original filters. A missing total header is represented by `null`; an invalid header or link raises `wordpresssdk.pagination.invalid`. Individual items are decoded arrays until a resource-specific DTO is available.
+For a paginated collection, use the shared paginator. Filters, including `search`, `status`, `context` and `per_page`, are sent on every page; pass the page number to `page()`, not in the filters. The paginator rejects both `page` and `offset` filters because `offset` would make successive page requests return the same slice. `pages()` starts at page 1 and stops at the final page. `Page` exposes `items`, `number`, optional `total` and `totalPages`, `nextPage`, `previousPage` and the original filters. A missing total header is represented by `null`; an invalid header or link raises `wordpresssdk.pagination.invalid`. The generic paginator keeps decoded item arrays. `posts()->page()` and `pages()->page()` map their items to `ContentRecord` DTOs.
 
 ```php
 $posts = $client->paginator('wp/v2/posts', ['per_page' => 10, 'search' => 'example']);
@@ -36,4 +36,28 @@ HTTP errors have stable SDK categories: `wordpresssdk.validation.failed` (400/42
 
 `inspect()` accepts either `wp/v2/posts` or the concrete `/wp/v2/posts` key returned by the index.
 
-Resource-specific resource DTOs and media upload are planned and are not in the current public API.
+## Posts and pages
+
+`posts()` and `pages()` expose typed clients for the built-in content routes. `ContentWrite` carries common `title`, `content`, `excerpt`, `status` and `slug` strings; use `additional` for WordPress type-specific fields such as `categories`, `tags`, `sticky`, `parent`, `menu_order`, `meta`, dates and template. The SDK sends those fields unchanged in JSON, and WordPress validates their schema and permissions. A duplicate common field in `additional` fails before the request. `ContentRecord` has typed `id`, `type`, optional `status`, `slug`, `link`, and `RawRenderedField` values for title, content and excerpt. `additional` preserves every other returned field, including custom registered fields. A malformed known field raises `wordpresssdk.response.invalid`.
+
+```php
+use JOOservices\WordPressSdk\Dto\ContentWrite;
+
+$post = $client->posts()->create(new ContentWrite(
+    title: 'Xin chào',
+    content: '<!-- wp:paragraph --><p>Xin chào</p><!-- /wp:paragraph -->',
+    status: 'draft',
+    additional: ['categories' => [3]],
+));
+$editing = $client->posts()->get($post->id, 'edit');
+$rawBlocks = $editing->content?->raw;
+$published = $client->posts()->update($post->id, new ContentWrite(status: 'publish')); // POST
+$client->posts()->replace($post->id, new ContentWrite(title: 'New title')); // PUT
+$client->posts()->patch($post->id, new ContentWrite(excerpt: 'Short summary')); // PATCH
+$matching = $client->posts()->page(['include' => [$post->id], 'status' => 'publish']);
+$deleted = $client->posts()->delete($post->id, force: true);
+```
+
+The same methods are available through `pages()`; its `additional` fields can include `parent` and `menu_order`. `page(filters, number)` returns a `Page<ContentRecord>` with one page of results. `delete()` without `force` moves content to Trash on a normal WordPress site; with `force: true`, WordPress permanently removes it. `ContentDeletion` reports the actual `permanent` result and previous/trashed `record`. API errors keep the shared stable categories. The default `get()` context is `view`; request `edit` to obtain `raw` fields with an identity authorized to edit the content.
+
+The current typed model covers common fields and preserves other fields in `additional`. Per-argument behavior across every WordPress version and the separate autosave/revision routes still need operation-level validation. Media upload and other resource clients remain planned.

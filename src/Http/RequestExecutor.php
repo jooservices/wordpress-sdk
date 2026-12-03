@@ -22,7 +22,7 @@ final readonly class RequestExecutor
     }
 
     /**
-     * @param array<string, scalar|null> $query
+     * @param array<string, mixed> $query
      * @param array<array-key, mixed>|null $body
      */
     public function request(string $method, string $route, array $query = [], ?array $body = null): RestResponse
@@ -36,12 +36,7 @@ final readonly class RequestExecutor
             throw new WordPressSdkException('Invalid REST route.', sdkCode: 'wordpresssdk.route.invalid');
         }
 
-        $uri = $this->restRoot . $route;
-        if ($query !== []) {
-            $uri .= (str_contains($uri, '?') ? '&' : '?') . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
-        }
-
-        $request = $this->factory->createRequest(strtoupper($method), $uri)
+        $request = $this->factory->createRequest(strtoupper($method), $this->uri($route, $query))
             ->withHeader('Accept', 'application/json');
         if ($body !== null) {
             try {
@@ -70,6 +65,38 @@ final readonly class RequestExecutor
         }
 
         return $this->decode($response, $route);
+    }
+
+    /** @param array<string, mixed> $query */
+    private function uri(string $route, array $query): string
+    {
+        $uri = $this->restRoot . $route;
+        if ($query === []) {
+            return $uri;
+        }
+        foreach ($query as $value) {
+            self::assertQueryValue($value);
+        }
+
+        return $uri . (str_contains($uri, '?') ? '&' : '?') . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+    }
+
+    private static function assertQueryValue(mixed $value): void
+    {
+        if (is_array($value)) {
+            foreach ($value as $nested) {
+                self::assertQueryValue($nested);
+            }
+
+            return;
+        }
+
+        if ($value !== null && ! is_scalar($value)) {
+            throw new WordPressSdkException('Invalid REST query value.', sdkCode: 'wordpresssdk.request.invalid');
+        }
+        if (is_float($value) && ! is_finite($value)) {
+            throw new WordPressSdkException('Invalid REST query value.', sdkCode: 'wordpresssdk.request.invalid');
+        }
     }
 
     private function decode(ResponseInterface $response, string $route): RestResponse

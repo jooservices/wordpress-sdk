@@ -33,6 +33,31 @@ final class WordPressPaginationTest extends TestCase
                 $ids[] = $id;
             }
 
+            $included = $client->request('GET', 'wp/v2/posts', [
+                'include' => $ids,
+                'context' => 'edit',
+                'status' => 'draft',
+            ]);
+            self::assertIsArray($included->data);
+            self::assertCount(2, $included->data);
+            $includedIds = array_column($included->data, 'id');
+            sort($includedIds);
+            $expectedIds = $ids;
+            sort($expectedIds);
+            self::assertSame($expectedIds, $includedIds);
+
+            $includedPages = iterator_to_array($client->paginator('wp/v2/posts', [
+                'include' => $ids,
+                'context' => 'edit',
+                'status' => 'draft',
+                'per_page' => 1,
+            ])->pages());
+            self::assertCount(2, $includedPages);
+            self::assertSame($ids, $includedPages[0]->filters['include']);
+            $paginatedIds = array_column(array_merge($includedPages[0]->items, $includedPages[1]->items), 'id');
+            sort($paginatedIds);
+            self::assertSame($expectedIds, $paginatedIds);
+
             $pages = iterator_to_array($client->paginator('wp/v2/posts', [
                 'search' => $marker,
                 'context' => 'edit',

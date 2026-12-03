@@ -1,0 +1,114 @@
+<?php
+
+declare(strict_types=1);
+
+namespace JOOservices\WordPressSdk\Resource;
+
+use JOOservices\WordPressSdk\Dto\ContentDeletion;
+use JOOservices\WordPressSdk\Dto\ContentRecord;
+use JOOservices\WordPressSdk\Dto\ContentWrite;
+use JOOservices\WordPressSdk\Dto\Page;
+use JOOservices\WordPressSdk\Dto\RestResponse;
+use JOOservices\WordPressSdk\Exception\WordPressSdkException;
+use JOOservices\WordPressSdk\Http\RequestExecutor;
+use JOOservices\WordPressSdk\Pagination\Paginator;
+
+/** Shared REST workflow for the two built-in content resources. */
+abstract readonly class ContentResourceClient
+{
+    protected function __construct(
+        private RequestExecutor $executor,
+        private string $route,
+        private string $type,
+    ) {
+    }
+
+    public function create(ContentWrite $write): ContentRecord
+    {
+        return $this->record($this->executor->request('POST', $this->route, body: $write->toBody()));
+    }
+
+    /**
+     * @param array<string, mixed> $filters
+     * @return Page<ContentRecord>
+     */
+    public function page(array $filters = [], int $number = 1): Page
+    {
+        $raw = (new Paginator($this->executor, $this->route, $filters))->page($number);
+        $items = [];
+        foreach ($raw->items as $item) {
+            $items[] = ContentRecord::fromWordPress($item, $this->type);
+        }
+
+        return new Page(
+            $items,
+            $raw->number,
+            $raw->total,
+            $raw->totalPages,
+            $raw->nextPage,
+            $raw->previousPage,
+            $raw->filters,
+        );
+    }
+
+    public function get(int $id, string $context = 'view'): ContentRecord
+    {
+        return $this->record($this->executor->request('GET', $this->itemRoute($id), ['context' => $context]));
+    }
+
+    public function update(int $id, ContentWrite $write): ContentRecord
+    {
+        return $this->write('POST', $id, $write);
+    }
+
+    public function replace(int $id, ContentWrite $write): ContentRecord
+    {
+        return $this->write('PUT', $id, $write);
+    }
+
+    public function patch(int $id, ContentWrite $write): ContentRecord
+    {
+        return $this->write('PATCH', $id, $write);
+    }
+
+    public function delete(int $id, bool $force = false): ContentDeletion
+    {
+        $response = $this->executor->request('DELETE', $this->itemRoute($id), $force ? ['force' => true] : []);
+        if (! is_array($response->data)) {
+            throw self::invalid();
+        }
+
+        return ContentDeletion::fromWordPress($response->data, $this->type);
+    }
+
+    private function itemRoute(int $id): string
+    {
+        if ($id < 1) {
+            throw new WordPressSdkException('Content ID must be positive.', sdkCode: 'wordpresssdk.request.invalid');
+        }
+
+        return $this->route . '/' . $id;
+    }
+
+    private function write(string $method, int $id, ContentWrite $write): ContentRecord
+    {
+        return $this->record($this->executor->request($method, $this->itemRoute($id), body: $write->toBody()));
+    }
+
+    private function record(RestResponse $response): ContentRecord
+    {
+        if (! is_array($response->data)) {
+            throw self::invalid();
+        }
+
+        return ContentRecord::fromWordPress($response->data, $this->type);
+    }
+
+    private static function invalid(): WordPressSdkException
+    {
+        return new WordPressSdkException(
+            'WordPress returned an invalid post or page.',
+            sdkCode: 'wordpresssdk.response.invalid',
+        );
+    }
+}

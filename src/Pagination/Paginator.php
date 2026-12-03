@@ -11,7 +11,7 @@ use JOOservices\WordPressSdk\Http\RequestExecutor;
 
 final readonly class Paginator
 {
-    /** @param array<string, scalar|null> $filters */
+    /** @param array<string, mixed> $filters */
     public function __construct(
         private RequestExecutor $executor,
         private string $route,

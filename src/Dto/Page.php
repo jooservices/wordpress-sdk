@@ -7,12 +7,12 @@ namespace JOOservices\WordPressSdk\Dto;
 use JOOservices\Dto\Core\Dto;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 
-/** @template T of array<array-key, mixed> */
+/** @template T */
 final class Page extends Dto
 {
     /**
      * @param list<T> $items
-     * @param array<string, scalar|null> $filters
+     * @param array<string, mixed> $filters
      */
     public function __construct(
         public readonly array $items,
@@ -26,7 +26,7 @@ final class Page extends Dto
     }
 
     /**
-     * @param array<string, scalar|null> $filters
+     * @param array<string, mixed> $filters
      * @return self<array<array-key, mixed>>
      */
     public static function fromResponse(RestResponse $response, int $number, array $filters): self

@@ -11,8 +11,22 @@ final class IndependentVerifier
     /** @return array<array-key, mixed> */
     public static function readPost(string $siteUrl, string $user, string $password, int $postId): array
     {
+        return self::readResource($siteUrl, $user, $password, 'posts', $postId);
+    }
+
+    /** @return array<array-key, mixed> */
+    public static function readResource(
+        string $siteUrl,
+        string $user,
+        string $password,
+        string $resource,
+        int $id,
+    ): array {
+        if (! in_array($resource, ['posts', 'pages'], true)) {
+            throw new RuntimeException('Unsupported independent verifier resource.');
+        }
         $root = self::restRoot($siteUrl);
-        $url = $root . 'wp/v2/posts/' . $postId . (str_contains($root, '?') ? '&' : '?') . 'context=edit';
+        $url = $root . 'wp/v2/' . $resource . '/' . $id . (str_contains($root, '?') ? '&' : '?') . 'context=edit';
         $handle = curl_init($url);
         if ($handle === false) {
             throw new RuntimeException('Could not initialize independent REST verifier.');
@@ -36,6 +50,32 @@ final class IndependentVerifier
         }
 
         return $decoded;
+    }
+
+    public static function readPublicHtml(string $siteUrl, string $link): string
+    {
+        $site = parse_url($siteUrl);
+        $target = parse_url($link);
+        if (
+            $site === false || $target === false
+            || ($site['scheme'] ?? null) !== ($target['scheme'] ?? null)
+            || ($site['host'] ?? null) !== ($target['host'] ?? null)
+            || ($site['port'] ?? null) !== ($target['port'] ?? null)
+        ) {
+            throw new RuntimeException('Public verifier URL must use the disposable site origin.');
+        }
+        $handle = curl_init($link);
+        if ($handle === false) {
+            throw new RuntimeException('Could not initialize independent public verifier.');
+        }
+        curl_setopt_array($handle, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10]);
+        $body = curl_exec($handle);
+        $status = curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
+        if (! is_string($body) || $status !== 200) {
+            throw new RuntimeException('Independent public verifier could not read the page.');
+        }
+
+        return $body;
     }
 
     private static function restRoot(string $siteUrl): string

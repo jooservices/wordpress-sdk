@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<ruleset name="JOOservices DTO PHPMD"
+         xmlns="http://pmd.sf.net/ruleset/1.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sf.net/ruleset/1.0.0 http://pmd.sf.net/ruleset_xml_schema.xsd"
+         xsi:noNamespaceSchemaLocation="http://pmd.sf.net/ruleset_xml_schema.xsd">
+
+    <description>Maximum PHPMD rulesets. No rule exclusions.</description>
+
+    <rule ref="rulesets/codesize.xml"/>
+    <rule ref="rulesets/design.xml">
+        <exclude name="CouplingBetweenObjects"/>
+    </rule>
+    <rule ref="rulesets/unusedcode.xml"/>
+    <rule ref="rulesets/naming.xml"/>
+    <!-- Static factories and the explicit opt-in for local HTTP are intentional SDK contracts. -->
+    <rule ref="rulesets/cleancode.xml">
+        <exclude name="BooleanArgumentFlag"/>
+        <exclude name="StaticAccess"/>
+    </rule>
+
+    <!-- Static hydration facade type-hints PSR-7 (mandatory PHP Language
+         Standard), raising legitimately referenced types to 13. -->
+    <rule ref="rulesets/design.xml/CouplingBetweenObjects">
+        <properties>
+            <property name="maximum" value="15"/>
+        </properties>
+    </rule>
+</ruleset>

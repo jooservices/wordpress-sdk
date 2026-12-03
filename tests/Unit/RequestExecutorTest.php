@@ -109,13 +109,13 @@ final class RequestExecutorTest extends TestCase
     {
         foreach (
             [
-            401 => 'wordpresssdk.auth.unauthorized',
-            400 => 'wordpresssdk.validation.failed',
-            404 => 'wordpresssdk.resource.missing',
-            422 => 'wordpresssdk.validation.failed',
-            429 => 'wordpresssdk.rate.limited',
-            409 => 'wordpresssdk.api.failed',
-            500 => 'wordpresssdk.server.failed',
+                401 => 'wordpresssdk.auth.unauthorized',
+                400 => 'wordpresssdk.validation.failed',
+                404 => 'wordpresssdk.resource.missing',
+                422 => 'wordpresssdk.validation.failed',
+                429 => 'wordpresssdk.rate.limited',
+                409 => 'wordpresssdk.api.failed',
+                500 => 'wordpresssdk.server.failed',
             ] as $status => $expected
         ) {
             $http = new RecordingClient(new Response($status, [], '{"code":"rest_error"}'));

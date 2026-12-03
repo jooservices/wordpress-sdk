@@ -31,6 +31,16 @@ final class Page extends Dto
      */
     public static function fromResponse(RestResponse $response, int $number, array $filters): self
     {
+        $items = self::checkedItems($response);
+        [$total, $totalPages] = self::checkedTotals($response, $number, $items);
+        [$next, $previous] = self::checkedLinks($response, $number, $totalPages);
+
+        return new self($items, $number, $total, $totalPages, $next, $previous, $filters);
+    }
+
+    /** @return list<array<array-key, mixed>> */
+    private static function checkedItems(RestResponse $response): array
+    {
         $items = $response->data;
         if (! is_array($items) || ! array_is_list($items)) {
             throw self::invalid('collection');
@@ -41,6 +51,15 @@ final class Page extends Dto
             }
         }
 
+        return $items;
+    }
+
+    /**
+     * @param list<array<array-key, mixed>> $items
+     * @return array{?int, ?int}
+     */
+    private static function checkedTotals(RestResponse $response, int $number, array $items): array
+    {
         $total = $response->total();
         $totalPages = $response->totalPages();
         if (
@@ -53,28 +72,39 @@ final class Page extends Dto
             throw self::invalid('page range');
         }
 
+        return [$total, $totalPages];
+    }
+
+    /** @return array{?int, ?int} */
+    private static function checkedLinks(RestResponse $response, int $number, ?int $totalPages): array
+    {
         $next = PaginationLinks::page($response, 'next');
         $previous = PaginationLinks::page($response, 'prev');
         $nextFromTotal = $totalPages !== null && $number < $totalPages ? $number + 1 : null;
-        if ($totalPages !== null && $next !== null && $next !== $nextFromTotal) {
-            throw self::invalid('next link');
-        }
-        if ($next !== null && $next <= $number) {
+        self::assertLinkDirection($next, $previous, $nextFromTotal, $number, $totalPages);
+
+        return [
+            $next ?? $nextFromTotal,
+            $previous ?? ($number > 1 ? $number - 1 : null),
+        ];
+    }
+
+    private static function assertLinkDirection(
+        ?int $next,
+        ?int $previous,
+        ?int $nextFromTotal,
+        int $number,
+        ?int $totalPages,
+    ): void {
+        if (
+            ($totalPages !== null && $next !== null && $next !== $nextFromTotal)
+            || ($next !== null && $next <= $number)
+        ) {
             throw self::invalid('next link');
         }
         if ($previous !== null && $previous >= $number) {
             throw self::invalid('previous link');
         }
-
-        return new self(
-            $items,
-            $number,
-            $total,
-            $totalPages,
-            $next ?? $nextFromTotal,
-            $previous ?? ($number > 1 ? $number - 1 : null),
-            $filters,
-        );
     }
 
     private static function invalid(string $part): WordPressSdkException

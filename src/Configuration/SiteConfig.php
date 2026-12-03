@@ -20,17 +20,7 @@ final readonly class SiteConfig
         if ($parts === false || ! isset($parts['scheme'], $parts['host'])) {
             throw new InvalidArgumentException('The site URL must be an absolute HTTP(S) URL.');
         }
-
-        $scheme = strtolower($parts['scheme']);
-        if ($scheme !== 'https' && ($scheme !== 'http' || ! $allowHttp)) {
-            throw new InvalidArgumentException(
-                'HTTPS is required unless HTTP is explicitly enabled for a disposable test site.',
-            );
-        }
-
-        if (isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment'])) {
-            throw new InvalidArgumentException('The site URL cannot contain credentials, query, or fragment.');
-        }
+        self::assertAllowedSiteParts($parts, $allowHttp);
 
         $this->siteUrl = rtrim($siteUrl, '/');
         if ($discoveredRestRoot !== null && ! self::sameOrigin($this->siteUrl, $discoveredRestRoot)) {
@@ -53,8 +43,28 @@ final readonly class SiteConfig
             && isset($expected['scheme'], $expected['host'], $actual['scheme'], $actual['host'])
             && strtolower($actual['scheme']) === strtolower($expected['scheme'])
             && strtolower($actual['host']) === strtolower($expected['host'])
-            && ($actual['port'] ?? (strtolower($actual['scheme']) === 'https' ? 443 : 80))
-                === ($expected['port'] ?? (strtolower($expected['scheme']) === 'https' ? 443 : 80))
+            && self::effectivePort($actual) === self::effectivePort($expected)
             && ! isset($actual['user']) && ! isset($actual['pass']) && ! isset($actual['fragment']);
+    }
+
+    /** @param array<string, int|string> $parts */
+    private static function assertAllowedSiteParts(array $parts, bool $allowHttp): void
+    {
+        $scheme = strtolower((string) $parts['scheme']);
+        if ($scheme !== 'https' && ($scheme !== 'http' || ! $allowHttp)) {
+            throw new InvalidArgumentException(
+                'HTTPS is required unless HTTP is explicitly enabled for a disposable test site.',
+            );
+        }
+
+        if (isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment'])) {
+            throw new InvalidArgumentException('The site URL cannot contain credentials, query, or fragment.');
+        }
+    }
+
+    /** @param array<string, int|string> $parts */
+    private static function effectivePort(array $parts): int
+    {
+        return (int) ($parts['port'] ?? (strtolower((string) $parts['scheme']) === 'https' ? 443 : 80));
     }
 }

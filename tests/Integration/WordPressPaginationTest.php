@@ -40,7 +40,7 @@ final class WordPressPaginationTest extends TestCase
                 'per_page' => 1,
             ])->pages());
             self::assertCount(2, $pages, json_encode(array_map(
-                static fn ($page): array => [$page->total, $page->totalPages, $page->nextPage],
+                static fn($page): array => [$page->total, $page->totalPages, $page->nextPage],
                 $pages,
             ), JSON_THROW_ON_ERROR));
             self::assertSame(2, $pages[0]->total);

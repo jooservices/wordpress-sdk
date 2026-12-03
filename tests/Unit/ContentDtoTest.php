@@ -109,6 +109,35 @@ final class ContentDtoTest extends TestCase
         }
     }
 
+    public function testWriteBodyPreservesRawTextObjectsAndRejectsMalformedObjects(): void
+    {
+        $write = new ContentWrite(
+            title: ['raw' => 'A title'],
+            content: ['raw' => '<!-- wp:paragraph --><p>Body</p><!-- /wp:paragraph -->'],
+            excerpt: ['raw' => 'Summary'],
+        );
+        self::assertSame([
+            'title' => ['raw' => 'A title'],
+            'content' => ['raw' => '<!-- wp:paragraph --><p>Body</p><!-- /wp:paragraph -->'],
+            'excerpt' => ['raw' => 'Summary'],
+        ], $write->toBody());
+
+        foreach (
+            [
+                new ContentWrite(title: []),
+                new ContentWrite(content: ['raw' => 7]),
+                new ContentWrite(excerpt: ['raw' => 'Summary', 'rendered' => 'Ignored']),
+            ] as $invalid
+        ) {
+            try {
+                $invalid->toBody();
+                self::fail('Expected malformed raw text object rejection.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame('wordpresssdk.request.invalid', $error->errorCode());
+            }
+        }
+    }
+
     public function testDeletionDistinguishesTrashFromPermanentRemoval(): void
     {
         $trash = ContentDeletion::fromWordPress(['id' => 9, 'status' => 'trash'], 'post');

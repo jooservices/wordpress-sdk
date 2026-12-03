@@ -127,6 +127,13 @@ try {
         if (! str_contains($public, '<h2') || ! str_contains($public, 'Xin chào SDK')) {
             throw new RuntimeException('Published content is absent from the public WordPress view.');
         }
+        $objectContent = '<!-- wp:paragraph --><p>Raw object via consumer</p><!-- /wp:paragraph -->';
+        $sdk->{$resource}()->update($typed->id, new ContentWrite(content: ['raw' => $objectContent]));
+        $objectRead = IndependentVerifier::readResource($siteUrl, $user, $password, $resource, $typed->id);
+        $objectField = $objectRead['content'] ?? null;
+        if (! is_array($objectField) || ($objectField['raw'] ?? null) !== $objectContent) {
+            throw new RuntimeException('Independent REST read lost a raw object write.');
+        }
         if (! $sdk->{$resource}()->delete($typed->id, force: true)->permanent) {
             throw new RuntimeException('Typed client did not permanently delete its content.');
         }

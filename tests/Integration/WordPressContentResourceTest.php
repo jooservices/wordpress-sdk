@@ -138,6 +138,75 @@ final class WordPressContentResourceTest extends TestCase
         }
     }
 
+    public function testTypedRawTextObjectsPersistOnCreateAndUpdate(): void
+    {
+        $fixture = TestWordPress::load();
+        $site = $fixture->client();
+        foreach (['posts', 'pages'] as $resource) {
+            $id = null;
+            try {
+                $first = '<!-- wp:paragraph --><p>Raw object first</p><!-- /wp:paragraph -->';
+                $created = $site->{$resource}()->create(new ContentWrite(
+                    title: ['raw' => 'Raw object ' . bin2hex(random_bytes(4))],
+                    content: ['raw' => $first],
+                    excerpt: ['raw' => 'Initial excerpt'],
+                    status: 'draft',
+                ));
+                $id = $created->id;
+                $stored = IndependentVerifier::readResource(
+                    $fixture->url,
+                    $fixture->user,
+                    $fixture->password,
+                    $resource,
+                    $id,
+                );
+                foreach (
+                    [
+                        'content' => $first,
+                        'excerpt' => 'Initial excerpt',
+                        'title' => $created->title?->raw,
+                    ] as $field => $expected
+                ) {
+                    $value = $stored[$field] ?? null;
+                    self::assertIsArray($value);
+                    self::assertSame($expected, $value['raw'] ?? null);
+                }
+
+                $second = '<!-- wp:heading {"level":3} --><h3>Raw object updated</h3><!-- /wp:heading -->';
+                $updated = $site->{$resource}()->update($id, new ContentWrite(
+                    title: ['raw' => 'Updated object title'],
+                    content: ['raw' => $second],
+                    excerpt: ['raw' => 'Updated excerpt'],
+                ));
+                self::assertSame('Updated object title', $updated->title?->raw);
+                self::assertSame($second, $updated->content?->raw);
+                self::assertSame('Updated excerpt', $updated->excerpt?->raw);
+                $stored = IndependentVerifier::readResource(
+                    $fixture->url,
+                    $fixture->user,
+                    $fixture->password,
+                    $resource,
+                    $id,
+                );
+                foreach (
+                    [
+                        'title' => 'Updated object title',
+                        'content' => $second,
+                        'excerpt' => 'Updated excerpt',
+                    ] as $field => $expected
+                ) {
+                    $value = $stored[$field] ?? null;
+                    self::assertIsArray($value);
+                    self::assertSame($expected, $value['raw'] ?? null);
+                }
+            } finally {
+                if (is_int($id)) {
+                    $site->{$resource}()->delete($id, force: true);
+                }
+            }
+        }
+    }
+
     public function testTypedOneShotListAndItemReadCoverRemainingNativeReadArguments(): void
     {
         $fixture = TestWordPress::load();

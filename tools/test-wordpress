@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
+cd "$project_root"
+
+compose=(docker compose --env-file .env.test -f compose.test.yaml)
+
+create_test_env() {
+  if [[ -f .env.test ]]; then
+    return
+  fi
+
+  umask 077
+  python3 - <<'PY'
+from pathlib import Path
+from secrets import token_urlsafe
+
+Path('.env.test').write_text(
+    'WP_TEST_PORT=18485\n'
+    'WP_TEST_ADMIN_USER=joowp_sdk_admin\n'
+    f'WP_TEST_ADMIN_PASSWORD="{token_urlsafe(32)}"\n'
+    f'WP_TEST_DB_PASSWORD="{token_urlsafe(32)}"\n'
+    f'WP_TEST_DB_ROOT_PASSWORD="{token_urlsafe(32)}"\n'
+)
+PY
+}
+
+load_test_env() {
+  set -a
+  # shellcheck disable=SC1091
+  source .env.test
+  set +a
+}
+
+start_site() {
+  create_test_env
+  load_test_env
+  "${compose[@]}" up -d db wordpress
+
+  for attempt in {1..60}; do
+    if curl --silent --fail --output /dev/null "http://127.0.0.1:${WP_TEST_PORT}/wp-json/"; then
+      break
+    fi
+    sleep 2
+  done
+
+  if ! curl --silent --fail --output /dev/null "http://127.0.0.1:${WP_TEST_PORT}/wp-json/"; then
+    echo 'WordPress REST index did not become ready.' >&2
+    exit 1
+  fi
+
+  if ! "${compose[@]}" run --rm wpcli wp core is-installed --quiet; then
+    "${compose[@]}" run --rm wpcli wp core install \
+      --url="http://127.0.0.1:${WP_TEST_PORT}" \
+      --title='SDK Integration Test' \
+      --admin_user="$WP_TEST_ADMIN_USER" \
+      --admin_password="$WP_TEST_ADMIN_PASSWORD" \
+      --admin_email='sdk-test@example.invalid' \
+      --skip-email --quiet
+  fi
+
+  # The default plain permalink mode exposes REST through ?rest_route=. Keep the
+  # test fixture on the documented /wp-json/ route while root discovery is built.
+  "${compose[@]}" run --rm wpcli wp rewrite structure '/%postname%/' --hard --quiet
+  "${compose[@]}" run --rm wpcli wp rewrite flush --hard --quiet
+
+  if ! rg -q '^WP_TEST_APP_PASSWORD=' .env.test; then
+    app_password="$("${compose[@]}" run --rm wpcli wp user application-password create \
+      "$WP_TEST_ADMIN_USER" 'SDK integration' --porcelain)"
+    printf 'WP_TEST_APP_PASSWORD="%s"\n' "$app_password" >> .env.test
+  fi
+
+  "${compose[@]}" run --rm wpcli wp core version
+  echo 'WordPress test site ready on loopback.'
+}
+
+case "${1:-}" in
+  up) start_site ;;
+  down)
+    create_test_env
+    "${compose[@]}" down --volumes --remove-orphans
+    rm -f .env.test
+    ;;
+  version)
+    create_test_env
+    "${compose[@]}" run --rm wpcli wp core version
+    ;;
+  *) echo 'Usage: tools/test-wordpress up|down|version' >&2; exit 2 ;;
+esac

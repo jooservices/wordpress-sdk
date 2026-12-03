@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
+if [[ ! -f "$project_root/.env.test" ]]; then
+  echo 'Run tools/test-wordpress up before consumer E2E.' >&2
+  exit 1
+fi
+
+consumer_dir="$(mktemp -d /tmp/joowp-sdk-consumer.XXXXXX)"
+trap 'rm -rf "$consumer_dir"' EXIT
+cp "$project_root/tests/ConsumerE2E/consumer.php" "$consumer_dir/consumer.php"
+cp "$project_root/tests/ConsumerE2E/IndependentVerifier.php" "$consumer_dir/IndependentVerifier.php"
+
+python3 - "$project_root" "$consumer_dir" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+root, consumer = sys.argv[1:]
+manifest = {
+    'name': 'jooservices/wordpress-sdk-consumer-e2e',
+    'private': True,
+    'repositories': [{'type': 'path', 'url': root, 'options': {'symlink': False}}],
+    'require': {'php': '^8.5', 'jooservices/wordpress-sdk': '@dev'},
+    'minimum-stability': 'dev',
+    'prefer-stable': True,
+}
+Path(consumer, 'composer.json').write_text(json.dumps(manifest, indent=2) + '\n')
+PY
+
+cd "$consumer_dir"
+composer install --no-interaction --prefer-dist --no-progress
+WP_TEST_ENV_FILE="$project_root/.env.test" php consumer.php

@@ -1,0 +1,43 @@
+<?php
+
+declare(strict_types=1);
+
+namespace JOOservices\WordPressSdk\Tests\Unit;
+
+use InvalidArgumentException;
+use JOOservices\WordPressSdk\Configuration\SiteConfig;
+use PHPUnit\Framework\TestCase;
+
+final class SiteConfigTest extends TestCase
+{
+    public function testSubdirectorySiteKeepsItsRestRoot(): void
+    {
+        self::assertSame(
+            'https://example.test/blog/wp-json/',
+            (new SiteConfig('https://example.test/blog/'))->restRoot,
+        );
+    }
+
+    public function testPlainHttpRequiresExplicitTestOptIn(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        new SiteConfig('http://localhost:8080');
+    }
+
+    public function testExplicitHttpIsAcceptedForDisposableSite(): void
+    {
+        self::assertSame('http://localhost:8080/wp-json/', (new SiteConfig('http://localhost:8080', true))->restRoot);
+    }
+
+    public function testCredentialsInSiteUrlAreRejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        new SiteConfig('https://user:password@example.test');
+    }
+
+    public function testInvalidSiteUrlIsRejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        new SiteConfig('/relative');
+    }
+}

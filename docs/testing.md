@@ -1,0 +1,14 @@
+# Testing
+
+The test stack uses the official WordPress PHP 8.5 Apache image, MariaDB and WordPress CLI in Docker. It binds to `127.0.0.1:18485` and does not target an external installation. The generated `.env.test` has disposable credentials and is Git ignored.
+
+```bash
+tools/test-wordpress up
+make precheck
+make verify
+tools/test-wordpress down
+```
+
+`make precheck` validates Composer, checks syntax/static types/style and runs unit tests. `make verify` adds dependency audit, PHPUnit unit/integration/smoke tests with per-file line coverage, and a consumer E2E. The E2E copies the package through a Composer path repository into a temporary PHP project, creates a Gutenberg-formatted draft via SDK, reads it independently through WordPress REST, compares raw and rendered content, then deletes the draft. It verifies stored API content; a browser-rendered page assertion is still planned.
+
+The coverage gate currently enforces 100% lines for every production file. It does not yet measure branches. A green foundation suite does not imply the planned resource families are implemented.

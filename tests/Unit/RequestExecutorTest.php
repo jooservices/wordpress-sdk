@@ -1,0 +1,130 @@
+<?php
+
+declare(strict_types=1);
+
+namespace JOOservices\WordPressSdk\Tests\Unit;
+
+use JOOservices\WordPressSdk\Exception\WordPressSdkException;
+use JOOservices\WordPressSdk\Http\RequestExecutor;
+use JOOservices\WordPressSdk\Tests\Fixtures\RecordingClient;
+use Nyholm\Psr7\Response;
+use PHPUnit\Framework\TestCase;
+use Psr\Http\Client\ClientExceptionInterface;
+use Psr\Http\Client\ClientInterface;
+use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
+use RuntimeException;
+
+final class RequestExecutorTest extends TestCase
+{
+    public function testRequestEncodesQueryAndPreservesUnicodeJson(): void
+    {
+        $http = new RecordingClient(new Response(201, ['X-WP-Total' => '2'], '{"id":42,"title":"Xin chào"}'));
+        $result = (new RequestExecutor('https://example.test/wp-json/', $http))
+            ->request('post', 'wp/v2/posts', ['search' => 'một hai'], ['title' => 'Xin chào']);
+
+        self::assertSame(201, $result->status);
+        self::assertSame(42, $result->data['id']);
+        self::assertSame(2, $result->total());
+        self::assertSame(
+            'https://example.test/wp-json/wp/v2/posts?search=m%E1%BB%99t%20hai',
+            (string) $http->request?->getUri(),
+        );
+        self::assertSame('{"title":"Xin chào"}', (string) $http->request?->getBody());
+        self::assertSame('application/json', $http->request?->getHeaderLine('Content-Type'));
+    }
+
+    public function testRouteCannotEscapeConfiguredRestRoot(): void
+    {
+        $http = new RecordingClient(new Response(200, [], '{}'));
+        $this->expectException(WordPressSdkException::class);
+        (new RequestExecutor('https://example.test/wp-json/', $http))->request('GET', '../secrets');
+    }
+
+    public function testPermissionFailureHasStableRedactedContext(): void
+    {
+        $http = new RecordingClient(new Response(403, [], '{"code":"rest_forbidden","message":"secret body"}'));
+        try {
+            (new RequestExecutor('https://example.test/wp-json/', $http))->request('GET', 'wp/v2/users');
+            self::fail('Expected a WordPress SDK exception.');
+        } catch (WordPressSdkException $error) {
+            self::assertSame('wordpresssdk.auth.forbidden', $error->errorCode());
+            self::assertSame('wp/v2/users', $error->getContext()['route']);
+            self::assertStringNotContainsString('secret body', $error->getMessage());
+        }
+    }
+
+    public function testInvalidResponseJsonFailsClearly(): void
+    {
+        $http = new RecordingClient(new Response(200, [], '<html>error</html>'));
+        $this->expectException(WordPressSdkException::class);
+        (new RequestExecutor('https://example.test/wp-json/', $http))->request('GET', 'wp/v2/posts');
+    }
+
+    public function testUnserializableBodyFailsBeforeNetwork(): void
+    {
+        $http = new RecordingClient(new Response(200, [], '{}'));
+        try {
+            (new RequestExecutor('https://example.test/wp-json/', $http))
+                ->request('POST', 'wp/v2/posts', body: ['broken' => NAN]);
+            self::fail('Expected a serialization error.');
+        } catch (WordPressSdkException $error) {
+            self::assertSame('wordpresssdk.request.invalid', $error->errorCode());
+            self::assertNull($http->request);
+        }
+    }
+
+    public function testTransportExceptionIsWrappedWithoutRequestBody(): void
+    {
+        $http = new class implements ClientInterface {
+            public function sendRequest(RequestInterface $request): ResponseInterface
+            {
+                throw new class ('Connection lost') extends RuntimeException implements ClientExceptionInterface {
+                };
+            }
+        };
+
+        try {
+            (new RequestExecutor('https://example.test/wp-json/', $http))->request('GET', 'wp/v2/posts');
+            self::fail('Expected a transport exception.');
+        } catch (WordPressSdkException $error) {
+            self::assertSame('wordpresssdk.transport.failed', $error->errorCode());
+            self::assertSame('wp/v2/posts', $error->getContext()['route']);
+        }
+    }
+
+    public function testScalarAndEmptyResponsesAreHandledSeparately(): void
+    {
+        $empty = new RecordingClient(new Response(204));
+        $result = (new RequestExecutor('https://example.test/wp-json/', $empty))->request('DELETE', 'wp/v2/posts/1');
+        self::assertSame([], $result->data);
+
+        $scalar = new RecordingClient(new Response(200, [], 'true'));
+        try {
+            (new RequestExecutor('https://example.test/wp-json/', $scalar))->request('GET', 'wp/v2/posts');
+            self::fail('Expected a response shape error.');
+        } catch (WordPressSdkException $error) {
+            self::assertSame('wordpresssdk.response.invalid', $error->errorCode());
+        }
+    }
+
+    public function testHttpFailureCategoriesAreStable(): void
+    {
+        foreach (
+            [
+            401 => 'wordpresssdk.auth.unauthorized',
+            404 => 'wordpresssdk.route.unavailable',
+            422 => 'wordpresssdk.api.failed',
+            ] as $status => $expected
+        ) {
+            $http = new RecordingClient(new Response($status, [], '{"code":"rest_error"}'));
+            try {
+                (new RequestExecutor('https://example.test/wp-json/', $http))->request('GET', 'wp/v2/posts');
+                self::fail('Expected an HTTP exception.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame($expected, $error->errorCode());
+                self::assertSame($status, $error->getCode());
+            }
+        }
+    }
+}

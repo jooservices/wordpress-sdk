@@ -1,0 +1,9 @@
+/vendor/
+/build/
+/coverage/
+/.phpunit.cache/
+/.env
+/.env.*
+!/.env.example
+/.idea/
+/.vscode/

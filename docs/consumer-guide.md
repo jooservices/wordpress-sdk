@@ -1,0 +1,18 @@
+# Consumer guide
+
+Install with Composer on PHP 8.5 or newer. The current client expects `/wp-json/` and does not yet discover alternative REST roots.
+
+```php
+use JOOservices\WordPressSdk\Configuration\SiteConfig;
+use JOOservices\WordPressSdk\SiteClient;
+
+$config = new SiteConfig('https://example.com');
+$client = SiteClient::withApplicationPassword($config, $username, $applicationPassword);
+$response = $client->request('GET', 'wp/v2/posts', ['per_page' => 5]);
+```
+
+Get the application password from a secret store or environment. The account needs the WordPress capability for each operation. For a disposable local fixture only, use `new SiteConfig('http://127.0.0.1:18485', allowHttp: true)`.
+
+`request()` accepts a relative REST route, scalar query values, and an optional array JSON body. It returns `RestResponse` with `status`, decoded `data`, `headers`, `total()` and `totalPages()`. It throws `WordPressSdkException` for invalid routes or bodies, transport failures, invalid JSON and HTTP errors. Inspect `errorCode()` for the stable category. Gutenberg block markup is passed in the body and preserved by JSON encoding.
+
+Resource-specific DTOs, pagination iterators, capability discovery and media upload are planned and are not in the current public API.

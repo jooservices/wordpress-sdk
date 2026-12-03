@@ -1,0 +1,71 @@
+{
+  "identity": {
+    "name": "Viet Vu",
+    "email": "jooservices@gmail.com",
+    "forbiddenTraces": [
+      "(?i)co-authored-by:.*(claude|anthropic|codex|openai|chatgpt|gpt|copilot|gemini|grok|opencode|deepseek|cursor)",
+      "(?i)generated (with|by)\\b",
+      "🤖",
+      "(?i)\\bclaude code\\b"
+    ],
+    "sshKey": "~/.ssh/github_ed25519",
+    "githubUser": "soulevilx"
+  },
+  "setup": [
+    {"name": "deps", "cmd": "composer install --no-interaction --prefer-dist", "cwd": "."}
+  ],
+  "stages": [
+    {
+      "name": "lint",
+      "group": "static",
+      "order": 1,
+      "cmd": "make lint",
+      "cwd": ".",
+      "when": [],
+      "parallel": "static",
+      "expectedSeconds": 30,
+      "requiresServices": []
+    },
+    {
+      "name": "unit",
+      "group": "test",
+      "order": 2,
+      "cmd": "make test",
+      "cwd": ".",
+      "when": ["src/**/*.php", "tests/Unit/**/*.php"],
+      "parallel": "",
+      "expectedSeconds": 30,
+      "requiresServices": []
+    },
+    {
+      "name": "integration",
+      "group": "test",
+      "order": 3,
+      "cmd": "make test-integration",
+      "cwd": ".",
+      "when": ["src/**/*.php", "tests/Integration/**/*.php"],
+      "parallel": "",
+      "expectedSeconds": 120,
+      "requiresServices": []
+    }
+  ],
+  "testGlobs": ["tests/**/*.php"],
+  "testNamePatterns": ["function (test[A-Za-z0-9_]+)"],
+  "commitMessage": {
+    "regex": "^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)\\([^()\\r\\n]+\\): [A-Z].*[^.] \\(JOOWP-[0-9]+\\)$",
+    "rules": {"requireTicketKeyMatch": true}
+  },
+  "protectedBranches": ["develop", "master"],
+  "ticketKeyRegex": "JOOWP-[0-9]+",
+  "forbiddenPatterns": ["@phpstan-ignore", "//\\s*NOSONAR", "//\\s*nolint"],
+  "mechanicalPaths": ["**/*.md", "docs/**"],
+  "skills": ["engineering-principles"],
+  "touchPoints": ["src/**", "tests/**", "tools/**", "docs/**", ".github/**"],
+  "environment": {
+    "runtimes": {"php": ">=8.5"},
+    "services": [],
+    "envFiles": [],
+    "databaseComment": "wordpress-sdk-disposable-docker",
+    "baselineStages": ["lint"]
+  }
+}

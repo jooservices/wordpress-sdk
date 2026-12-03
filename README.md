@@ -1,10 +1,33 @@
 # JOOservices WordPress SDK
 
-Standalone PHP SDK for the WordPress REST API. The package is being built in the
-[`JOOWP-1`](https://jooservices.atlassian.net/browse/JOOWP-1) Epic. Its public
-API, compatibility promises, and installation instructions will be documented
-as each phase is verified.
+Standalone PHP 8.5 package for applications that talk to WordPress over its REST API. It does not load WordPress or connect to its database. The project is developed under [JOOWP-1](https://jooservices.atlassian.net/browse/JOOWP-1) and is licensed under MIT.
 
-Development uses PHP 8.5 on the host and an isolated WordPress installation in
-Docker. The SDK communicates with WordPress over HTTP and does not connect to
-the WordPress database.
+The current foundation exposes a site client, application password authentication, a generic JSON request method, a response DTO, and categorized exceptions. Resource-specific APIs are still being developed. Do not treat this foundation as a complete WordPress API implementation.
+
+```bash
+composer require jooservices/wordpress-sdk
+```
+
+```php
+use JOOservices\WordPressSdk\Configuration\SiteConfig;
+use JOOservices\WordPressSdk\SiteClient;
+
+$site = new SiteConfig('https://example.com');
+$client = SiteClient::withApplicationPassword($site, $username, $applicationPassword);
+$posts = $client->request('GET', 'wp/v2/posts', ['per_page' => 10]);
+foreach ($posts->data as $post) {
+    echo $post['title']['rendered'] . PHP_EOL;
+}
+```
+
+The site must expose pretty REST routes at `/wp-json/`. Use HTTPS for real sites. `allowHttp: true` exists for disposable local tests only. Store application passwords outside source control. WordPress permissions and installed plugins determine which routes are available.
+
+## Documentation
+
+- [Business scope](docs/business.md)
+- [Consumer guide](docs/consumer-guide.md)
+- [Architecture](docs/architecture.md)
+- [Contributing](docs/contributing.md)
+- [Testing](docs/testing.md)
+
+The [delivery plan](https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24805448/SDK+Delivery+Plan+and+Decisions) tracks the planned phases. The documentation here describes implemented behavior unless explicitly marked as planned.

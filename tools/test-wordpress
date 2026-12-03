@@ -47,7 +47,7 @@ load_test_env() {
 start_site() {
   local requested_project="${WP_TEST_PROJECT:-joowp-sdk-test}"
   create_test_env
-  if ! rg -q '^WP_TEST_PROJECT=' "$test_env_file"; then
+  if ! grep -q '^WP_TEST_PROJECT=' "$test_env_file"; then
     echo 'Existing test environment has no project marker. Stop that fixture and recreate it before up.' >&2
     exit 2
   fi
@@ -87,7 +87,7 @@ start_site() {
   fi
   "${compose[@]}" run --rm wpcli wp rewrite flush --hard --quiet
 
-  if ! rg -q '^WP_TEST_APP_PASSWORD=' "$test_env_file"; then
+  if ! grep -q '^WP_TEST_APP_PASSWORD=' "$test_env_file"; then
     app_password="$("${compose[@]}" run --rm wpcli wp user application-password create \
       "$WP_TEST_ADMIN_USER" 'SDK integration' --porcelain)"
     printf 'WP_TEST_APP_PASSWORD="%s"\n' "$app_password" >> "$test_env_file"

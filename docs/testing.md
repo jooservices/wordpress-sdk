@@ -13,6 +13,8 @@ tools/test-wordpress down
 
 The coverage gate currently enforces 100% lines for every production file. It does not yet measure branches. A green foundation suite does not imply the planned resource families are implemented.
 
+Discovery unit tests cover index parsing, malformed data, registered versus allowed methods, permission and absence statuses, and server failures. Live integration tests compare an authenticated application-password identity with an anonymous identity. On the disposable WordPress fixture, `OPTIONS` for a missing route returns HTTP 200 and an empty JSON array; a regression test verifies the SDK classifies it as unavailable.
+
 The [compatibility decision](decisions/0001-compatibility.md) covers the latest stable WordPress feature release and two predecessors. CI currently proves only the latest branch; older-branch verification remains a release gate.
 
 The complete SDK release also requires a generated operation-level inventory for every WordPress-supplied external API. Each advertised REST method, Abilities operation and XML-RPC method must map to a public SDK contract and passing success, permission, error and independent live-site scenarios. Current tests verify only the foundation, so this gate is open.

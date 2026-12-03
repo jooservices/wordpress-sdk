@@ -4,7 +4,7 @@ Standalone PHP 8.5 package for applications that talk to WordPress through its e
 
 This SDK is independent of the separate JOOservices WordPress Core framework project. References to WordPress built-in REST routes mean APIs shipped by WordPress itself.
 
-The current foundation exposes a REST site client, application password authentication, a generic JSON request method, a response DTO, and categorized exceptions. Resource-specific REST APIs, the WordPress Abilities API and XML-RPC are still being developed. Do not treat this foundation as a complete WordPress API implementation.
+The current foundation exposes a REST site client, application password authentication, a generic JSON request method, REST index and route discovery, response DTOs, and categorized exceptions. Resource-specific REST APIs, the WordPress Abilities API and XML-RPC are still being developed. Do not treat this foundation as a complete WordPress API implementation.
 
 ```bash
 composer require jooservices/wordpress-sdk
@@ -19,6 +19,12 @@ $client = SiteClient::withApplicationPassword($site, $username, $applicationPass
 $posts = $client->request('GET', 'wp/v2/posts', ['per_page' => 10]);
 foreach ($posts->data as $post) {
     echo $post['title']['rendered'] . PHP_EOL;
+}
+
+$index = $client->discovery()->index();
+$postsRoute = $client->discovery()->inspect('wp/v2/posts');
+if ($index->hasRoute('/wp/v2/posts') && $postsRoute->allows('GET')) {
+    // This identity can read the posts route on this installation.
 }
 ```
 

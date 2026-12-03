@@ -6,6 +6,7 @@ namespace JOOservices\WordPressSdk;
 
 use JOOservices\Client\Client\ClientBuilder;
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
+use JOOservices\WordPressSdk\Discovery\SiteDiscovery;
 use JOOservices\WordPressSdk\Dto\RestResponse;
 use JOOservices\WordPressSdk\Http\RequestExecutor;
 use JOOservices\WordPressSdk\Http\RestRootLocator;
@@ -46,5 +47,10 @@ final readonly class SiteClient
     public function request(string $method, string $route, array $query = [], ?array $body = null): RestResponse
     {
         return $this->executor->request($method, $route, $query, $body);
+    }
+
+    public function discovery(): SiteDiscovery
+    {
+        return new SiteDiscovery($this->executor);
     }
 }

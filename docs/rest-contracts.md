@@ -16,6 +16,8 @@ Site-origin URLs inside WordPress schemas are replaced by `{SITE_ORIGIN}`, and p
 
 These files describe what WordPress advertises; they do **not** prove any SDK resource operation works. The 341-row ledger records the posts and pages item GET and DELETE identities as `implemented`, 10 other posts/pages CRUD identities as `partial`, and 327 identities as `unmapped`. The item GET cases cover the three `context` values, ID in the route, password-protected content, `excerpt_length`, and the global `_fields` projection. The item DELETE cases cover ID in the route, default Trash behavior, `force=true` permanent removal, repeated Trash errors, permissions and missing resources. Independent raw REST checks, consumer E2E and the three-version CI matrix verify these four identities. The remaining `partial` identities still lack exhaustive argument and version behavior. The 49 families are grouping aids, not a substitute for one-by-one operation coverage. The manifest covers stock single-site WordPress only; custom post types, plugins, themes and multisite require their own runtime discovery and fixtures.
 
+`WordPressCollectionFiltersTest` checks the names of all 27 posts and 22 pages collection GET arguments against each versioned contract. On a disposable site it sends every argument through the typed client and an independent raw REST reader, compares returned IDs, and verifies selected filter results. It also exercises the array and advanced object forms of built-in taxonomy filters. These collection operations remain `partial`: parity on these fixtures does not establish every value, permission, error and interaction of the advertised filters.
+
 To regenerate the current fixture:
 
 ```bash

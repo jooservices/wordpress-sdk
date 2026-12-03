@@ -34,3 +34,4 @@ The application-password factory discovers the site's REST root, including plain
 - [Compatibility decision](docs/decisions/0001-compatibility.md)
 
 The [delivery plan](https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24805448/SDK+Delivery+Plan+and+Decisions) tracks the planned phases. The documentation here describes implemented behavior unless explicitly marked as planned.
+The [external API scope contract](https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24871163/SDK+External+API+Scope+and+Delivery+Contract) defines the 100% WordPress operation release gate and linked developer tickets.

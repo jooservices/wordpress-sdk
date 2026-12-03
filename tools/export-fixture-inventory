@@ -16,3 +16,7 @@ php tools/export-rest-inventory.php \
   "http://127.0.0.1:${WP_TEST_PORT}" \
   "$version" \
   "resources/wordpress/${version}-rest.json"
+php tools/export-xmlrpc-inventory.php \
+  "http://127.0.0.1:${WP_TEST_PORT}" \
+  "$version" \
+  "resources/wordpress/${version}-xmlrpc.json"

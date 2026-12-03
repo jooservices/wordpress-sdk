@@ -18,6 +18,8 @@ These files describe what WordPress advertises; they do **not** prove any SDK re
 
 `WordPressCollectionFiltersTest` checks the names of all 27 posts and 22 pages collection GET arguments against each versioned contract. On a disposable site it sends every argument through the typed client and an independent raw REST reader, compares returned IDs, and verifies selected filter results. It also exercises the array and advanced object forms of built-in taxonomy filters. These collection operations remain `partial`: parity on these fixtures does not establish every value, permission, error and interaction of the advertised filters.
 
+`WordPressContentCreateArgumentsTest` checks all 18 posts and 16 pages collection POST argument names against the same three contracts. It creates one isolated resource per argument through `ContentWrite`, then reads the persisted field through independent raw REST. The scenarios include the registered `footnotes` meta field, dates, a tag, the default category and a page parent. The two create operations remain `partial`: the representative values do not yet cover every schema variant, invalid input, capability boundary or cross-field interaction.
+
 To regenerate the current fixture:
 
 ```bash

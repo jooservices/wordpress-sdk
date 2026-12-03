@@ -53,7 +53,8 @@ final readonly class SiteConfig
             && isset($expected['scheme'], $expected['host'], $actual['scheme'], $actual['host'])
             && strtolower($actual['scheme']) === strtolower($expected['scheme'])
             && strtolower($actual['host']) === strtolower($expected['host'])
-            && ($actual['port'] ?? null) === ($expected['port'] ?? null)
+            && ($actual['port'] ?? (strtolower($actual['scheme']) === 'https' ? 443 : 80))
+                === ($expected['port'] ?? (strtolower($expected['scheme']) === 'https' ? 443 : 80))
             && ! isset($actual['user']) && ! isset($actual['pass']) && ! isset($actual['fragment']);
     }
 }

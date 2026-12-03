@@ -31,6 +31,19 @@ final class RestRootLocatorTest extends TestCase
         self::assertSame('HEAD', $http->request?->getMethod());
     }
 
+    public function testRelationAfterAnotherLinkParameterIsDiscovered(): void
+    {
+        $http = new RecordingClient(new Response(200, [
+            'Link' => '<https://example.test/feed>; rel="alternate", '
+                . '<https://example.test/wp-json/>; type="application/json"; rel="https://api.w.org/"',
+        ]));
+
+        self::assertSame(
+            'https://example.test/wp-json/',
+            (new RestRootLocator($http))->locate('https://example.test'),
+        );
+    }
+
     public function testMissingLinkRaisesDiscoveryError(): void
     {
         $http = new RecordingClient(new Response(200, ['Link' => '<https://example.test/feed>; rel="alternate"']));

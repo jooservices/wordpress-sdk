@@ -21,7 +21,8 @@ if (! in_array($host, ['127.0.0.1', 'localhost', '::1'], true)) {
 }
 
 $config = new SiteConfig($url, allowHttp: true);
-$index = (new SiteClient($config, ClientBuilder::create()->build()))->discovery()->index();
+$index = SiteClient::withDiscovery($config, ClientBuilder::create()->withRedirects(false)->build())
+    ->discovery()->index();
 $namespaces = $index->namespaces;
 sort($namespaces, SORT_STRING);
 $routes = $index->routes;

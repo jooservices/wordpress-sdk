@@ -79,6 +79,15 @@ final class SiteDiscoveryTest extends TestCase
         self::assertSame(['type' => 'object'], $capability->schema);
     }
 
+    public function testInspectAcceptsConcreteRouteKeyFromIndex(): void
+    {
+        $discovery = $this->withResponse(new Response(200, ['Allow' => 'GET'], '{"endpoints":[{"methods":["GET"]}]}'));
+        $capability = $discovery->inspect('/wp/v2/posts');
+
+        self::assertSame('/wp/v2/posts', $capability->route);
+        self::assertTrue($capability->allows('GET'));
+    }
+
     public function testAbsentAndForbiddenRoutesHaveDistinctStatuses(): void
     {
         $emptyOptions = $this->withResponse(new Response(200, [], '[]'));

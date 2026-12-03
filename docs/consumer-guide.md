@@ -19,4 +19,6 @@ The application-password factory disables automatic redirects so credentials and
 
 `discovery()->index()` reads the live REST index and returns `RestIndex` with advertised namespaces and routes. `hasNamespace()` and `hasRoute()` check that snapshot. `discovery()->inspect('wp/v2/posts')` sends an `OPTIONS` request and returns `RouteCapability`: `registeredMethods` are the route methods reported by WordPress, `allowedMethods` come from the response's `Allow` header for this identity, `deniedMethods()` computes the difference, and `allows('POST')` checks one method. `schema` contains the raw route schema when WordPress supplies one. Status can be `available`, `unavailable`, `forbidden`, or `unauthorized`. An absent route may return HTTP 200 with an empty array; the SDK reports that as `unavailable`. Discovery makes a fresh request each time, so use the result for the current site and identity; it does not grant permissions or guarantee a later write succeeds. Other HTTP errors and malformed discovery responses still raise `WordPressSdkException`.
 
+`inspect()` accepts either `wp/v2/posts` or the concrete `/wp/v2/posts` key returned by the index.
+
 Resource-specific DTOs, pagination iterators and media upload are planned and are not in the current public API.

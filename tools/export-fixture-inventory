@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+version="$(tools/test-wordpress version)"
+if [[ ! "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  echo 'Cannot determine the running WordPress version.' >&2
+  exit 1
+fi
+
+set -a
+# shellcheck disable=SC1091
+source .env.test
+set +a
+php tools/export-rest-inventory.php \
+  "http://127.0.0.1:${WP_TEST_PORT}" \
+  "$version" \
+  "resources/wordpress/${version}-rest.json"

@@ -55,4 +55,24 @@ final class SiteConfigTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         (new SiteConfig('https://example.test'))->withDiscoveredRestRoot('https://other.test/wp-json/');
     }
+
+    public function testExplicitDefaultPortMatchesImplicitOriginPort(): void
+    {
+        self::assertSame(
+            'https://example.test/wp-json/',
+            (new SiteConfig('https://example.test:443'))
+                ->withDiscoveredRestRoot('https://example.test/wp-json/')->restRoot,
+        );
+        self::assertSame(
+            'http://localhost/wp-json/',
+            (new SiteConfig('http://localhost:80', true))
+                ->withDiscoveredRestRoot('http://localhost/wp-json/')->restRoot,
+        );
+    }
+
+    public function testDifferentNonDefaultOriginPortIsRejected(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        (new SiteConfig('https://example.test:8443'))->withDiscoveredRestRoot('https://example.test/wp-json/');
+    }
 }

@@ -46,8 +46,9 @@ final readonly class SiteDiscovery
 
     public function inspect(string $route): RouteCapability
     {
+        $requestRoute = str_starts_with($route, '/') ? substr($route, 1) : $route;
         try {
-            $response = $this->executor->request('OPTIONS', $route);
+            $response = $this->executor->request('OPTIONS', $requestRoute);
         } catch (WordPressSdkException $error) {
             $status = match ($error->errorCode()) {
                 'wordpresssdk.route.unavailable' => 'unavailable',

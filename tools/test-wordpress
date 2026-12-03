@@ -71,7 +71,10 @@ start_site() {
     printf 'WP_TEST_APP_PASSWORD="%s"\n' "$app_password" >> .env.test
   fi
 
-  "${compose[@]}" run --rm wpcli wp core version
+  wp_version="$("${compose[@]}" run --rm wpcli wp core version)"
+  sed -i '/^WP_TEST_WP_VERSION=/d' .env.test
+  printf 'WP_TEST_WP_VERSION="%s"\n' "$wp_version" >> .env.test
+  printf '%s\n' "$wp_version"
   echo 'WordPress test site ready on loopback.'
 }
 

@@ -14,11 +14,13 @@ final class WordPressDiscoveryTest extends TestCase
 {
     public function testStockRestRouteMethodInventoryHasNoUnrecordedOperations(): void
     {
-        $json = file_get_contents(dirname(__DIR__, 2) . '/resources/wordpress/7.1.5-rest.json');
+        $site = TestWordPress::load();
+        $json = file_get_contents(dirname(__DIR__, 2) . '/resources/wordpress/' . $site->version . '-rest.json');
         self::assertIsString($json);
         $inventory = json_decode($json, true, 512, JSON_THROW_ON_ERROR);
         self::assertIsArray($inventory);
-        $routes = TestWordPress::load()->client()->discovery()->index()->routes;
+        self::assertSame($site->version, $inventory['wordpress_version']);
+        $routes = $site->client()->discovery()->index()->routes;
         ksort($routes, SORT_STRING);
         foreach ($routes as &$methods) {
             sort($methods, SORT_STRING);

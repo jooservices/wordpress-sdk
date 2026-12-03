@@ -14,6 +14,7 @@ final readonly class TestWordPress
         public string $url,
         public string $user,
         public string $password,
+        public string $version,
     ) {
     }
 
@@ -32,11 +33,12 @@ final readonly class TestWordPress
         $port = $env['WP_TEST_PORT'] ?? null;
         $user = $env['WP_TEST_ADMIN_USER'] ?? null;
         $password = $env['WP_TEST_APP_PASSWORD'] ?? null;
-        if (! is_string($port) || ! is_string($user) || ! is_string($password)) {
+        $version = $env['WP_TEST_WP_VERSION'] ?? null;
+        if (! is_string($port) || ! is_string($user) || ! is_string($password) || ! is_string($version)) {
             throw new RuntimeException('The WordPress test environment is incomplete.');
         }
 
-        return new self('http://127.0.0.1:' . $port, $user, $password);
+        return new self('http://127.0.0.1:' . $port, $user, $password, $version);
     }
 
     public function client(): SiteClient

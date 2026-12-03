@@ -30,8 +30,11 @@ final readonly class RestRootLocator
         }
 
         foreach ($response->getHeader('Link') as $header) {
-            if (preg_match('~<([^>]+)>\s*;\s*rel="?https://api\.w\.org/"?~i', $header, $match) === 1) {
-                return $match[1];
+            preg_match_all('~<([^>]+)>([^<]*)~', $header, $links, PREG_SET_ORDER);
+            foreach ($links as $link) {
+                if (preg_match('~(?:^|;)\s*rel\s*=\s*"?https://api\.w\.org/"?\s*(?:;|,|$)~i', $link[2]) === 1) {
+                    return $link[1];
+                }
             }
         }
 

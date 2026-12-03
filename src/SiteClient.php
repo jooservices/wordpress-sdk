@@ -28,6 +28,7 @@ final readonly class SiteClient
     ): self {
         $http = ClientBuilder::create()
             ->withBasicAuth($username, $applicationPassword)
+            ->withRedirects(false)
             ->build();
 
         return self::withDiscovery($config, $http);

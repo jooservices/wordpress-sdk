@@ -28,7 +28,7 @@ BOT_BLOCK = re.compile(
 )  # the review bot appends its summary to the description; the guard reads only what a person wrote
 PLACEHOLDER_KEY = re.compile(r"\b[A-Z][A-Z0-9]*-0+\b")
 PLACEHOLDER_CONTENT = re.compile(r"(?im)^\s*(?:[-*]\s*)?(?:TODO|TBD)\b")  # a section that only promises content
-TEMPLATE_SHA256 = "87845b8594cf11edd5877deac4dfa5f6a71c7f2b3fb83568c16bcd0887cadaa7"  # sha256 of pr_template.md; a test keeps them equal
+TEMPLATE_SHA256 = "87845b8594cf11edd5877deac4dfa5f6a71c7f2b3fb83568c16bcd0887cadaa7"  # sha256 of pull_request_template.md
 JIRA_BASE = re.compile(r"^Ticket:\s*\[[^\]]+\]\((https?://\S*?)[A-Z][A-Z0-9]*-0+\)\s*$", re.MULTILINE)
 TICKET_LINE = re.compile(r"^Ticket:\s*\[([^\]]+)\]\((https?://[^)\s]+)\)\s*$", re.MULTILINE)
 
@@ -135,15 +135,16 @@ def sync(project: Path, check_only: bool) -> list[str]:
     """Put the canonical template, this guard and the workflow that runs it into the project's .github; report what differs."""
     github = project / ".github"
     targets = {
-        HERE / "pr_template.md": github / TEMPLATE_NAME,
+        HERE / TEMPLATE_NAME: github / TEMPLATE_NAME,
         Path(__file__).resolve(): github / GUARD_NAME,
-        HERE / "pr_guard_workflow.yml": github / "workflows" / WORKFLOW_NAME,
+        HERE / "workflows" / WORKFLOW_NAME: github / "workflows" / WORKFLOW_NAME,
     }
     differing = [str(target) for source, target in targets.items() if not target.is_file() or target.read_bytes() != source.read_bytes()]
     if not check_only:
         for source, target in targets.items():
             target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
+            if source.resolve() != target.resolve():
+                shutil.copyfile(source, target)
     return differing
 
 

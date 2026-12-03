@@ -39,13 +39,13 @@ start_site() {
   "${compose[@]}" up -d db wordpress
 
   for attempt in {1..60}; do
-    if curl --silent --fail --output /dev/null "http://127.0.0.1:${WP_TEST_PORT}/wp-json/"; then
+    if curl --silent --fail --max-time 5 --output /dev/null "http://127.0.0.1:${WP_TEST_PORT}/wp-json/"; then
       break
     fi
     sleep 2
   done
 
-  if ! curl --silent --fail --output /dev/null "http://127.0.0.1:${WP_TEST_PORT}/wp-json/"; then
+  if ! curl --silent --fail --max-time 5 --output /dev/null "http://127.0.0.1:${WP_TEST_PORT}/wp-json/"; then
     echo 'WordPress REST index did not become ready.' >&2
     exit 1
   fi

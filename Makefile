@@ -2,7 +2,7 @@
 
 precheck: validate lint test
 
-verify: validate lint audit test-coverage coverage-check e2e
+verify: validate lint audit coverage-check e2e
 
 validate:
 	composer validate --strict
@@ -25,7 +25,7 @@ e2e:
 test-coverage:
 	composer test:coverage
 
-coverage-check:
+coverage-check: test-coverage
 	composer coverage:check
 
 audit:

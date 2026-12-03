@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "875132ed59c5c9ccc40ced3f3094e03c",
+    "content-hash": "58c20081fcac0e5ede43998cfeed3097",
     "packages": [
         {
             "name": "jooservices/client",
@@ -2491,6 +2491,7 @@
     "prefer-lowest": false,
     "platform": {
         "php": "^8.5",
+        "ext-ctype": "*",
         "ext-json": "*"
     },
     "platform-dev": {},

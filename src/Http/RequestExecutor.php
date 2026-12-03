@@ -75,6 +75,31 @@ final readonly class RequestExecutor
     private function decode(ResponseInterface $response, string $route): RestResponse
     {
         $raw = (string) $response->getBody();
+        if ($response->getStatusCode() >= 400) {
+            try {
+                $errorBody = json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
+            } catch (JsonException) {
+                $errorBody = null;
+            }
+
+            $category = match ($response->getStatusCode()) {
+                401 => 'wordpresssdk.auth.unauthorized',
+                403 => 'wordpresssdk.auth.forbidden',
+                404 => 'wordpresssdk.route.unavailable',
+                default => 'wordpresssdk.api.failed',
+            };
+
+            throw (new WordPressSdkException(
+                'WordPress rejected the request.',
+                $response->getStatusCode(),
+                sdkCode: $category,
+            ))->withContext([
+                'route' => $route,
+                'status' => $response->getStatusCode(),
+                'wp_code' => is_array($errorBody) ? ($errorBody['code'] ?? null) : null,
+            ]);
+        }
+
         try {
             $decoded = $raw === '' ? [] : json_decode($raw, true, 512, JSON_THROW_ON_ERROR);
         } catch (JsonException $error) {
@@ -92,25 +117,6 @@ final readonly class RequestExecutor
                 sdkCode: 'wordpresssdk.response.invalid',
             ))
                 ->withContext(['route' => $route, 'status' => $response->getStatusCode()]);
-        }
-
-        if ($response->getStatusCode() >= 400) {
-            $category = match ($response->getStatusCode()) {
-                401 => 'wordpresssdk.auth.unauthorized',
-                403 => 'wordpresssdk.auth.forbidden',
-                404 => 'wordpresssdk.route.unavailable',
-                default => 'wordpresssdk.api.failed',
-            };
-
-            throw (new WordPressSdkException(
-                'WordPress rejected the request.',
-                $response->getStatusCode(),
-                sdkCode: $category,
-            ))->withContext([
-                'route' => $route,
-                'status' => $response->getStatusCode(),
-                'wp_code' => $decoded['code'] ?? null,
-            ]);
         }
 
         $headers = [];

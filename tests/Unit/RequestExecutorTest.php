@@ -128,6 +128,27 @@ final class RequestExecutorTest extends TestCase
         }
     }
 
+    public function testNonJsonHttpErrorsKeepPermissionCategory(): void
+    {
+        foreach (
+            [
+                [401, '<html>proxy login</html>', 'wordpresssdk.auth.unauthorized'],
+                [403, 'true', 'wordpresssdk.auth.forbidden'],
+            ] as [$status, $body, $expected]
+        ) {
+            $http = new RecordingClient(new Response($status, [], $body));
+            try {
+                (new RequestExecutor('https://example.test/wp-json/', $http))->request('GET', 'wp/v2/posts');
+                self::fail('Expected an HTTP exception.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame($expected, $error->errorCode());
+                self::assertSame($status, $error->getCode());
+                self::assertNull($error->getContext()['wp_code']);
+                self::assertStringNotContainsString($body, $error->getMessage());
+            }
+        }
+    }
+
     public function testQueryStyleRestRootKeepsRouteAndAdditionalParameters(): void
     {
         $http = new RecordingClient(new Response(200, [], '{}'));

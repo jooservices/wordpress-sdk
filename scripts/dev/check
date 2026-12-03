@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+if [[ "${1:-}" != final || "$#" -ne 1 ]]; then
+  echo 'Usage: scripts/dev/check final' >&2
+  exit 2
+fi
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")/../.."
+exec make verify

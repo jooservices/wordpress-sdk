@@ -11,5 +11,6 @@ and the [SDK architecture](https://jooservices.atlassian.net/wiki/spaces/JOOWP/p
   `jooservices/exceptions` rather than duplicating their contracts.
 - Run `make precheck` before a PR and `make verify` before merge. A PR merges
   only when every required check is green and valid review feedback is resolved.
-- Follow `/home/joos/Workspaces/standards/engineering-principles.md`.
+- Follow the engineering principles and public contribution rules in
+  [docs/contributing.md](docs/contributing.md).
 - Never commit credentials or target a production WordPress site in tests.

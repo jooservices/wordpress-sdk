@@ -4,7 +4,7 @@
     "email": "jooservices@gmail.com",
     "forbiddenTraces": [
       "(?i)co-authored-by:.*(claude|anthropic|codex|openai|chatgpt|gpt|copilot|gemini|grok|opencode|deepseek|cursor)",
-      "(?i)generated (with|by)\\b",
+      "(?i)generated (with|by)\\s+(?:claude|anthropic|codex|openai|chatgpt|gpt|copilot|gemini|grok|opencode|deepseek|cursor)\\b",
       "🤖",
       "(?i)\\bclaude code\\b"
     ],

@@ -35,6 +35,12 @@ jobs:
       - name: Run all local quality gates
         run: docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --network host --volume "$PWD:/app" --workdir /app joowp-sdk-php make verify
 
+      - name: Diagnose disposable WordPress startup
+        if: failure()
+        run: |
+          docker compose --env-file .env.test -f compose.test.yaml ps --all
+          docker compose --env-file .env.test -f compose.test.yaml logs --no-color --tail=100 db
+
       - name: Stop disposable WordPress
         if: always()
         run: tools/test-wordpress down

@@ -20,6 +20,8 @@ These files describe what WordPress advertises; they do **not** prove any SDK re
 
 `WordPressContentCreateArgumentsTest` checks all 18 posts and 16 pages collection POST argument names against the same three contracts. It creates one isolated resource per argument through `ContentWrite`, then reads the persisted field through independent raw REST. The scenarios include the registered `footnotes` meta field, dates, a tag, the default category and a page parent. The two create operations remain `partial`: the representative values do not yet cover every schema variant, invalid input, capability boundary or cross-field interaction.
 
+`WordPressContentUpdateArgumentsTest` checks all 19 posts and 17 pages item write arguments, including the path ID, for each of `POST`, `PUT` and `PATCH` against all three contracts. For every verb and field it creates an isolated draft, sends the typed write, reads the persisted value through independent raw REST, and cleans up. The cases include a new category, tag and page parent. All six item write identities remain `partial`: accepted no-op values such as `featured_media=0`, `template=''` and the unchanged author ID do not prove non-default mutations, and the matrix does not exhaust schema variants, invalid values, permission boundaries or field interactions.
+
 To regenerate the current fixture:
 
 ```bash

@@ -109,6 +109,9 @@ jobs:
           WP_TEST_EXPECT_VERSION: ${{ matrix.wordpress.version }}
         run: tools/test-wordpress up
 
+      - name: Verify registered core callbacks against WordPress source
+        run: tools/check-core-source-map
+
       - name: Validate, lint, test, compare API inventories, and run consumer E2E
         env:
           SDK_PHP_VERSION: ${{ matrix.php }}

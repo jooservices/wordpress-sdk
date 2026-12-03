@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+test_env_file="${WP_TEST_ENV_FILE:-.env.test}"
+if [[ ! -f "$test_env_file" ]]; then
+  echo 'Start a disposable WordPress fixture first.' >&2
+  exit 2
+fi
+
+set -a
+# shellcheck disable=SC1091
+source "$test_env_file"
+set +a
+
+output="${1:-resources/wordpress/${WP_TEST_WP_VERSION}-core-source.json}"
+docker compose --env-file "$test_env_file" -f compose.test.yaml run --rm -T \
+  --volume "$PWD/tools/export-core-source-map.php:/tmp/export-core-source-map.php:ro" \
+  wpcli wp eval-file /tmp/export-core-source-map.php > "$output"
+
+python3 - "$output" "$WP_TEST_WP_VERSION" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+path, version = sys.argv[1:]
+data = json.loads(Path(path).read_text())
+if data['wordpress_version'] != version:
+    raise SystemExit(f"Core source map version mismatch: {data['wordpress_version']} != {version}")
+print(f"Exported {data['rest']['operation_count']} REST, {data['xmlrpc']['registered_method_count']} XML-RPC and {data['abilities']['registered_count']} Ability source references for WordPress {version}.")
+PY

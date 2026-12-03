@@ -37,6 +37,7 @@ The application-password factory discovers the site's REST root, including plain
 - [Architecture](docs/architecture.md)
 - [Contributing](docs/contributing.md)
 - [Testing](docs/testing.md)
+- [WordPress API audit](docs/api-audit.md)
 - [Compatibility decision](docs/decisions/0001-compatibility.md)
 - [CI/CD and merge gate](docs/ci-cd.md)
 

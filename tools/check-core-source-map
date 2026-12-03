@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+test_env_file="${WP_TEST_ENV_FILE:-.env.test}"
+if [[ ! -f "$test_env_file" ]]; then
+  echo 'Start a disposable WordPress fixture first.' >&2
+  exit 2
+fi
+
+set -a
+# shellcheck disable=SC1091
+source "$test_env_file"
+set +a
+
+temporary_file="$(mktemp /tmp/joowp-core-source.XXXXXX)"
+trap 'rm -f "$temporary_file"' EXIT
+WP_TEST_ENV_FILE="$test_env_file" tools/export-core-source-map "$temporary_file"
+expected="resources/wordpress/${WP_TEST_WP_VERSION}-core-source.json"
+if [[ ! -f "$expected" ]] || ! cmp -s "$expected" "$temporary_file"; then
+  echo "Core source map differs from $expected" >&2
+  if [[ -f "$expected" ]]; then
+    diff -u "$expected" "$temporary_file" | head -100 || true
+  fi
+  exit 1
+fi
+echo "Core source map matches WordPress ${WP_TEST_WP_VERSION}: OK"

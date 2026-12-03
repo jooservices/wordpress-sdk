@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+if command -v actionlint >/dev/null 2>&1; then
+  exec actionlint
+fi
+
+temporary_dir="$(mktemp -d /tmp/joowp-sdk-actionlint.XXXXXX)"
+trap 'rm -rf "$temporary_dir"' EXIT
+archive="$temporary_dir/actionlint.tar.gz"
+curl --fail --location --silent --show-error \
+  https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz \
+  --output "$archive"
+printf '%s  %s\n' '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8' "$archive" \
+  | sha256sum --check --status
+tar -xzf "$archive" -C "$temporary_dir" actionlint
+"$temporary_dir/actionlint"

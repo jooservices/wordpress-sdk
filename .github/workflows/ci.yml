@@ -18,8 +18,11 @@ jobs:
     name: Security scans
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: read
+      pull-requests: read
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -27,6 +30,57 @@ jobs:
         run: tools/scan-secrets
       - name: Scan PHP source for vulnerabilities
         run: tools/scan-sast
+      - name: Review dependency changes
+        if: github.event_name == 'pull_request'
+        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+
+  workflow-audit:
+    name: Workflow audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Lint GitHub Actions workflows
+        run: tools/scan-workflows
+      - name: Audit GitHub Actions security
+        uses: zizmorcore/zizmor-action@53290badfa369cb0bf7ad16342cb62c2fa47ac7b # v0.8.0
+        with:
+          format: sarif
+          output: zizmor.sarif
+      - name: Upload workflow security findings
+        if: always() && hashFiles('zizmor.sarif') != ''
+        uses: github/codeql-action/upload-sarif@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          sarif_file: zizmor.sarif
+          category: zizmor
+
+  codeql-actions:
+    name: CodeQL GitHub Actions
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          languages: actions
+          build-mode: none
+      - name: Analyze GitHub Actions
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934 # v4.39.5
+        with:
+          category: /language:actions
 
   compatibility:
     name: PHP ${{ matrix.php }} / WordPress ${{ matrix.wordpress.version }}
@@ -41,7 +95,7 @@ jobs:
           - {version: '7.0.4', image: 'wordpress:7.0.4-php8.5-apache'}
           - {version: '6.9.4', image: 'wordpress:6.9.4-php8.5-apache'}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
@@ -82,12 +136,16 @@ jobs:
     name: SDK quality gate
     runs-on: ubuntu-latest
     if: always()
-    needs: [security, compatibility]
+    needs: [security, workflow-audit, codeql-actions, compatibility]
     steps:
       - name: Require every security and compatibility job
         env:
           SECURITY_RESULT: ${{ needs.security.result }}
+          WORKFLOW_AUDIT_RESULT: ${{ needs.workflow-audit.result }}
+          CODEQL_ACTIONS_RESULT: ${{ needs.codeql-actions.result }}
           COMPATIBILITY_RESULT: ${{ needs.compatibility.result }}
         run: |
           test "$SECURITY_RESULT" = success
+          test "$WORKFLOW_AUDIT_RESULT" = success
+          test "$CODEQL_ACTIONS_RESULT" = success
           test "$COMPATIBILITY_RESULT" = success

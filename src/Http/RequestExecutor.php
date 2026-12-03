@@ -82,10 +82,16 @@ final readonly class RequestExecutor
                 $errorBody = null;
             }
 
-            $category = match ($response->getStatusCode()) {
-                401 => 'wordpresssdk.auth.unauthorized',
-                403 => 'wordpresssdk.auth.forbidden',
-                404 => 'wordpresssdk.route.unavailable',
+            $wpCode = is_array($errorBody) && is_string($errorBody['code'] ?? null)
+                ? $errorBody['code'] : null;
+            $category = match (true) {
+                in_array($response->getStatusCode(), [400, 422], true) => 'wordpresssdk.validation.failed',
+                $response->getStatusCode() === 401 => 'wordpresssdk.auth.unauthorized',
+                $response->getStatusCode() === 403 => 'wordpresssdk.auth.forbidden',
+                $response->getStatusCode() === 404 && $wpCode === 'rest_no_route' => 'wordpresssdk.route.unavailable',
+                $response->getStatusCode() === 404 => 'wordpresssdk.resource.missing',
+                $response->getStatusCode() === 429 => 'wordpresssdk.rate.limited',
+                $response->getStatusCode() >= 500 => 'wordpresssdk.server.failed',
                 default => 'wordpresssdk.api.failed',
             };
 
@@ -96,7 +102,7 @@ final readonly class RequestExecutor
             ))->withContext([
                 'route' => $route,
                 'status' => $response->getStatusCode(),
-                'wp_code' => is_array($errorBody) ? ($errorBody['code'] ?? null) : null,
+                'wp_code' => $wpCode,
             ]);
         }
 
@@ -106,14 +112,6 @@ final readonly class RequestExecutor
             throw (new WordPressSdkException(
                 'WordPress returned invalid JSON.',
                 previous: $error,
-                sdkCode: 'wordpresssdk.response.invalid',
-            ))
-                ->withContext(['route' => $route, 'status' => $response->getStatusCode()]);
-        }
-
-        if (! is_array($decoded)) {
-            throw (new WordPressSdkException(
-                'WordPress returned an unexpected response.',
                 sdkCode: 'wordpresssdk.response.invalid',
             ))
                 ->withContext(['route' => $route, 'status' => $response->getStatusCode()]);

@@ -16,6 +16,7 @@ final class WordPressConnectionTest extends TestCase
         $response = $client->request('GET', 'wp/v2/users/me');
 
         self::assertSame(200, $response->status);
+        self::assertIsArray($response->data);
         self::assertSame($site->user, $response->data['slug']);
     }
 }

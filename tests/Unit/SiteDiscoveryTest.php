@@ -40,6 +40,7 @@ final class SiteDiscoveryTest extends TestCase
     {
         foreach (
             [
+                true,
                 [],
                 ['namespaces' => 'wp/v2', 'routes' => []],
                 ['namespaces' => [7], 'routes' => []],
@@ -94,7 +95,8 @@ final class SiteDiscoveryTest extends TestCase
         self::assertSame('unavailable', $emptyOptions->inspect('wp/v2/missing')->status);
 
         foreach ([404 => 'unavailable', 403 => 'forbidden', 401 => 'unauthorized'] as $code => $status) {
-            $discovery = $this->withResponse(new Response($code, [], '{"code":"rest_error"}'));
+            $wpCode = $code === 404 ? 'rest_no_route' : 'rest_error';
+            $discovery = $this->withResponse(new Response($code, [], '{"code":"' . $wpCode . '"}'));
             $capability = $discovery->inspect('wp/v2/private');
             self::assertSame($status, $capability->status);
             self::assertSame([], $capability->allowedMethods);
@@ -113,6 +115,7 @@ final class SiteDiscoveryTest extends TestCase
     {
         foreach (
             [
+                true,
                 ['unexpected' => true],
                 ['endpoints' => 'wrong'],
                 ['endpoints' => ['wrong']],

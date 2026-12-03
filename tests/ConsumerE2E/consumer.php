@@ -6,6 +6,7 @@ require __DIR__ . '/vendor/autoload.php';
 require __DIR__ . '/IndependentVerifier.php';
 
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
+use JOOservices\WordPressSdk\Dto\RawRenderedField;
 use JOOservices\WordPressSdk\SiteClient;
 use JOOservices\WordPressSdk\Tests\ConsumerE2E\IndependentVerifier;
 
@@ -38,14 +39,36 @@ try {
         'content' => $content,
         'status' => 'draft',
     ]);
+    if (! is_array($created->data)) {
+        throw new RuntimeException('SDK returned a malformed created post.');
+    }
     $postId = $created->data['id'] ?? null;
     if (! is_int($postId) || $created->status !== 201) {
         throw new RuntimeException('SDK did not create a draft post.');
     }
 
     $read = $sdk->request('GET', 'wp/v2/posts/' . $postId, ['context' => 'edit']);
-    if (($read->data['id'] ?? null) !== $postId) {
+    if (! is_array($read->data) || ($read->data['id'] ?? null) !== $postId) {
         throw new RuntimeException('SDK did not read its created post.');
+    }
+
+    $page = $sdk->paginator('wp/v2/posts', [
+        'search' => $marker,
+        'status' => 'draft',
+        'context' => 'edit',
+        'per_page' => 1,
+    ])->page();
+    $listed = $page->items[0] ?? null;
+    if (! is_array($listed) || ($listed['id'] ?? null) !== $postId) {
+        throw new RuntimeException('SDK paginator did not find its draft post.');
+    }
+    $field = $listed['content'] ?? null;
+    if (! is_array($field)) {
+        throw new RuntimeException('SDK paginator returned malformed post content.');
+    }
+    $formatted = RawRenderedField::fromWordPress($field);
+    if (! is_string($formatted->raw) || ! str_contains($formatted->raw, '<!-- wp:heading')) {
+        throw new RuntimeException('SDK paginator lost raw Gutenberg formatting.');
     }
 
     $raw = IndependentVerifier::readPost($siteUrl, $user, $password, $postId);

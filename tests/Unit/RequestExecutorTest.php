@@ -24,6 +24,7 @@ final class RequestExecutorTest extends TestCase
             ->request('post', 'wp/v2/posts', ['search' => 'một hai'], ['title' => 'Xin chào']);
 
         self::assertSame(201, $result->status);
+        self::assertIsArray($result->data);
         self::assertSame(42, $result->data['id']);
         self::assertSame(2, $result->total());
         self::assertSame(
@@ -100,12 +101,8 @@ final class RequestExecutorTest extends TestCase
         self::assertSame([], $result->data);
 
         $scalar = new RecordingClient(new Response(200, [], 'true'));
-        try {
-            (new RequestExecutor('https://example.test/wp-json/', $scalar))->request('GET', 'wp/v2/posts');
-            self::fail('Expected a response shape error.');
-        } catch (WordPressSdkException $error) {
-            self::assertSame('wordpresssdk.response.invalid', $error->errorCode());
-        }
+        self::assertTrue((new RequestExecutor('https://example.test/wp-json/', $scalar))
+            ->request('GET', 'wp/v2/abilities/example/run')->data);
     }
 
     public function testHttpFailureCategoriesAreStable(): void
@@ -113,8 +110,12 @@ final class RequestExecutorTest extends TestCase
         foreach (
             [
             401 => 'wordpresssdk.auth.unauthorized',
-            404 => 'wordpresssdk.route.unavailable',
-            422 => 'wordpresssdk.api.failed',
+            400 => 'wordpresssdk.validation.failed',
+            404 => 'wordpresssdk.resource.missing',
+            422 => 'wordpresssdk.validation.failed',
+            429 => 'wordpresssdk.rate.limited',
+            409 => 'wordpresssdk.api.failed',
+            500 => 'wordpresssdk.server.failed',
             ] as $status => $expected
         ) {
             $http = new RecordingClient(new Response($status, [], '{"code":"rest_error"}'));

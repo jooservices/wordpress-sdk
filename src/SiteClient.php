@@ -10,6 +10,7 @@ use JOOservices\WordPressSdk\Discovery\SiteDiscovery;
 use JOOservices\WordPressSdk\Dto\RestResponse;
 use JOOservices\WordPressSdk\Http\RequestExecutor;
 use JOOservices\WordPressSdk\Http\RestRootLocator;
+use JOOservices\WordPressSdk\Pagination\Paginator;
 use Psr\Http\Client\ClientInterface;
 
 final readonly class SiteClient
@@ -53,5 +54,11 @@ final readonly class SiteClient
     public function discovery(): SiteDiscovery
     {
         return new SiteDiscovery($this->executor);
+    }
+
+    /** @param array<string, scalar|null> $filters */
+    public function paginator(string $route, array $filters = []): Paginator
+    {
+        return new Paginator($this->executor, $route, $filters);
     }
 }

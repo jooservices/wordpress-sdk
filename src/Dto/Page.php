@@ -1,0 +1,87 @@
+<?php
+
+declare(strict_types=1);
+
+namespace JOOservices\WordPressSdk\Dto;
+
+use JOOservices\Dto\Core\Dto;
+use JOOservices\WordPressSdk\Exception\WordPressSdkException;
+
+/** @template T of array<array-key, mixed> */
+final class Page extends Dto
+{
+    /**
+     * @param list<T> $items
+     * @param array<string, scalar|null> $filters
+     */
+    public function __construct(
+        public readonly array $items,
+        public readonly int $number,
+        public readonly ?int $total,
+        public readonly ?int $totalPages,
+        public readonly ?int $nextPage,
+        public readonly ?int $previousPage,
+        public readonly array $filters,
+    ) {
+    }
+
+    /**
+     * @param array<string, scalar|null> $filters
+     * @return self<array<array-key, mixed>>
+     */
+    public static function fromResponse(RestResponse $response, int $number, array $filters): self
+    {
+        $items = $response->data;
+        if (! is_array($items) || ! array_is_list($items)) {
+            throw self::invalid('collection');
+        }
+        foreach ($items as $item) {
+            if (! is_array($item)) {
+                throw self::invalid('collection item');
+            }
+        }
+
+        $total = $response->total();
+        $totalPages = $response->totalPages();
+        if (
+            ($response->header('X-WP-Total') !== null && $total === null)
+            || ($response->header('X-WP-TotalPages') !== null && $totalPages === null)
+        ) {
+            throw self::invalid('pagination headers');
+        }
+        if ($totalPages !== null && ($number > max(1, $totalPages) || ($totalPages === 0 && $items !== []))) {
+            throw self::invalid('page range');
+        }
+
+        $next = PaginationLinks::page($response, 'next');
+        $previous = PaginationLinks::page($response, 'prev');
+        $nextFromTotal = $totalPages !== null && $number < $totalPages ? $number + 1 : null;
+        if ($totalPages !== null && $next !== null && $next !== $nextFromTotal) {
+            throw self::invalid('next link');
+        }
+        if ($next !== null && $next <= $number) {
+            throw self::invalid('next link');
+        }
+        if ($previous !== null && $previous >= $number) {
+            throw self::invalid('previous link');
+        }
+
+        return new self(
+            $items,
+            $number,
+            $total,
+            $totalPages,
+            $next ?? $nextFromTotal,
+            $previous ?? ($number > 1 ? $number - 1 : null),
+            $filters,
+        );
+    }
+
+    private static function invalid(string $part): WordPressSdkException
+    {
+        return new WordPressSdkException(
+            'WordPress returned invalid ' . $part . '.',
+            sdkCode: 'wordpresssdk.pagination.invalid',
+        );
+    }
+}

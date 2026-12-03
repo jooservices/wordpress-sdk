@@ -17,11 +17,13 @@ final class WordPressSmokeTest extends TestCase
             'content' => 'Smoke test content',
             'status' => 'draft',
         ]);
+        self::assertIsArray($created->data);
         $id = $created->data['id'] ?? null;
         self::assertIsInt($id);
 
         try {
             $read = $client->request('GET', 'wp/v2/posts/' . $id, ['context' => 'edit']);
+            self::assertIsArray($read->data);
             self::assertSame($id, $read->data['id']);
             $content = $read->data['content'] ?? null;
             self::assertIsArray($content);

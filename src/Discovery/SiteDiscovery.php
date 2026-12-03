@@ -19,6 +19,9 @@ final readonly class SiteDiscovery
     public function index(): RestIndex
     {
         $data = $this->executor->request('GET', '')->data;
+        if (! is_array($data)) {
+            throw self::invalid('REST index');
+        }
         $namespaces = $data['namespaces'] ?? null;
         $routes = $data['routes'] ?? null;
         if (! is_array($namespaces) || ! is_array($routes)) {
@@ -70,6 +73,10 @@ final readonly class SiteDiscovery
     {
         if ($response->data === []) {
             return new RouteCapability($route, 'unavailable', [], [], null);
+        }
+
+        if (! is_array($response->data)) {
+            throw self::invalid('REST OPTIONS endpoints');
         }
 
         $endpoints = $response->data['endpoints'] ?? null;

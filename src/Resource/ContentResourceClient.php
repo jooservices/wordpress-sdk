@@ -34,7 +34,7 @@ abstract readonly class ContentResourceClient
      */
     public function page(array $filters = [], int $number = 1): Page
     {
-        $raw = (new Paginator($this->executor, $this->route, $filters))->page($number);
+        $raw = (new Paginator($this->executor, $this->route, self::withIdentityField($filters)))->page($number);
         $items = [];
         foreach ($raw->items as $item) {
             $items[] = ContentRecord::fromWordPress($item, $this->type);
@@ -47,8 +47,29 @@ abstract readonly class ContentResourceClient
             $raw->totalPages,
             $raw->nextPage,
             $raw->previousPage,
-            $raw->filters,
+            $filters,
         );
+    }
+
+    /** @param array<string, mixed> $filters
+     *  @return array<string, mixed>
+     */
+    private static function withIdentityField(array $filters): array
+    {
+        $fields = $filters['_fields'] ?? null;
+        if (is_string($fields) && $fields !== '') {
+            $names = array_map('trim', explode(',', $fields));
+            if (! in_array('id', $names, true)) {
+                $filters['_fields'] = $fields . ',id';
+            }
+        } elseif (is_array($fields) && $fields !== []) {
+            if (! in_array('id', $fields, true)) {
+                $fields[] = 'id';
+                $filters['_fields'] = $fields;
+            }
+        }
+
+        return $filters;
     }
 
     public function get(int $id, string $context = 'view'): ContentRecord

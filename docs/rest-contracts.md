@@ -19,10 +19,14 @@ These files describe what WordPress advertises; they do **not** prove any SDK re
 To regenerate the current fixture:
 
 ```bash
-tools/test-wordpress up
-tools/export-rest-contract
-make inventory-check operation-ledger-check
-tools/test-wordpress down
+fixture_dir="$(mktemp -d /tmp/joowp-contract-715.XXXXXX)"
+WP_TEST_ENV_FILE="$fixture_dir/.env.test" WP_TEST_PROJECT=joowp-sdk-contract-715 \
+  WP_TEST_PORT=18486 WP_TEST_WORDPRESS_IMAGE=wordpress:7.1.5-php8.5-apache \
+  WP_TEST_EXPECT_VERSION=7.1.5 tools/test-wordpress up
+WP_TEST_ENV_FILE="$fixture_dir/.env.test" tools/export-rest-contract
+WP_TEST_ENV_FILE="$fixture_dir/.env.test" make inventory-check operation-ledger-check
+WP_TEST_ENV_FILE="$fixture_dir/.env.test" tools/test-wordpress down
+rmdir "$fixture_dir"
 ```
 
-Use a separate ignored `WP_TEST_ENV_FILE`, port, project and image for the two older WordPress releases as documented in [testing.md](testing.md).
+Choose an unused loopback port for the fresh fixture. `tools/export-rest-contract` independently checks the running WordPress version before atomically replacing the snapshot. Use a separate ignored `WP_TEST_ENV_FILE`, port, project and image for the two older WordPress releases as documented in [testing.md](testing.md).

@@ -81,11 +81,14 @@ final readonly class RequestExecutor
         return $uri . (str_contains($uri, '?') ? '&' : '?') . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
     }
 
-    private static function assertQueryValue(mixed $value): void
+    private static function assertQueryValue(mixed $value, int $depth = 0): void
     {
+        if ($depth > 32) {
+            throw new WordPressSdkException('REST query nesting is too deep.', sdkCode: 'wordpresssdk.request.invalid');
+        }
         if (is_array($value)) {
             foreach ($value as $nested) {
-                self::assertQueryValue($nested);
+                self::assertQueryValue($nested, $depth + 1);
             }
 
             return;

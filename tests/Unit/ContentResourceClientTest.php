@@ -97,6 +97,26 @@ final class ContentResourceClientTest extends TestCase
         );
     }
 
+    public function testTypedPageKeepsItsRequiredIdWhenFieldsAreProjected(): void
+    {
+        foreach (['title', ['title'], 'title,id', ['title', 'id']] as $projection) {
+            $http = new RecordingClient(new Response(200, [], '[{"id":3,"title":{"rendered":"Hello"}}]'));
+            $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+            $filters = ['_fields' => $projection];
+            $page = $site->posts()->page($filters);
+
+            self::assertSame(3, $page->items[0]->id);
+            self::assertSame('Hello', $page->items[0]->title?->rendered);
+            self::assertSame($filters, $page->filters);
+            self::assertNotNull($http->request);
+            parse_str($http->request->getUri()->getQuery(), $sent);
+            self::assertSame(
+                is_string($projection) ? 'title,id' : ['title', 'id'],
+                $sent['_fields'] ?? null,
+            );
+        }
+    }
+
     public function testInvalidIdsAndMalformedResponsesFailWithStableCodes(): void
     {
         $http = new RecordingClient(new Response(200, [], 'true'));

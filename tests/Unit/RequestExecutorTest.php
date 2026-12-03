@@ -193,4 +193,25 @@ final class RequestExecutorTest extends TestCase
             }
         }
     }
+
+    public function testRecursiveAndExcessivelyNestedQueriesFailBeforeNetwork(): void
+    {
+        $recursive = ['search' => 'hello'];
+        $recursive['loop'] = &$recursive;
+        $deep = 'hello';
+        for ($level = 0; $level < 34; $level++) {
+            $deep = ['nested' => $deep];
+        }
+        foreach ([$recursive, ['deep' => $deep]] as $query) {
+            $http = new RecordingClient(new Response(200, [], '[]'));
+            try {
+                (new RequestExecutor('https://example.test/wp-json/', $http))
+                    ->request('GET', 'wp/v2/posts', $query);
+                self::fail('Expected an invalid nested query exception.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame('wordpresssdk.request.invalid', $error->errorCode());
+                self::assertNull($http->request);
+            }
+        }
+    }
 }

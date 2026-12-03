@@ -13,7 +13,9 @@ tools/test-wordpress down
 
 The coverage gate currently enforces 100% lines for every production file. It does not yet measure branches. A green foundation suite does not imply the planned resource families are implemented.
 
-The default application-password transport has redirects disabled. Unit tests verify that HTML and scalar bodies on 401/403 still map to their permission categories without echoing the body. The Docker readiness checks bound each HTTP request to five seconds.
+The default application-password transport has redirects disabled. Unit tests verify that HTML and scalar bodies on 401/403 still map to their permission categories without echoing the body. The Docker readiness checks bound each HTTP request to five seconds. Recursive REST query arrays and nesting deeper than 32 levels are rejected before transport.
+
+REST contract exporter regression tests run with `make test-tools` in local verification and every PHP/WordPress CI cell. They cover live version reading, refusal to replace a reviewed snapshot when versions differ, preservation of the old snapshot on a failed atomic replacement, and a successful replacement. The exporter reads `software_version` from the same disposable site's authenticated XML-RPC API before writing, checks the requested version, then replaces the snapshot from a completed same-directory temporary file.
 
 Discovery unit tests cover index parsing, malformed data, registered versus allowed methods, permission and absence statuses, and server failures. Live integration tests compare an authenticated application-password identity with an anonymous identity. On the disposable WordPress fixture, `OPTIONS` for a missing route returns HTTP 200 and an empty JSON array; a regression test verifies the SDK classifies it as unavailable.
 

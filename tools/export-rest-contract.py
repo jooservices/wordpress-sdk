@@ -8,8 +8,10 @@ import os
 from pathlib import Path
 import re
 import sys
+import tempfile
 import urllib.error
 import urllib.request
+import xmlrpc.client
 
 
 def family_for_route(route: str) -> int:
@@ -145,6 +147,45 @@ def get_json(opener, url: str, method: str, auth: str):
         return json.load(response)
 
 
+def live_wordpress_version(opener, origin: str, username: str, password: str) -> str:
+    body = xmlrpc.client.dumps(
+        (0, username, password, ["software_version"]),
+        methodname="wp.getOptions",
+    ).encode()
+    request = urllib.request.Request(
+        origin + "/xmlrpc.php",
+        data=body,
+        headers={"Content-Type": "text/xml"},
+        method="POST",
+    )
+    with opener.open(request, timeout=10) as response:
+        values, _ = xmlrpc.client.loads(response.read())
+    options = values[0]
+    version = options.get("software_version", {}).get("value") if isinstance(options, dict) else None
+    if not isinstance(version, str):
+        raise ValueError("Disposable WordPress did not report its software version.")
+
+    return version
+
+
+def write_snapshot(output: Path, content: str) -> None:
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            mode="w", encoding="utf-8", dir=output.parent,
+            prefix=output.name + ".tmp.", delete=False,
+        ) as handle:
+            temporary = Path(handle.name)
+            handle.write(content)
+            handle.flush()
+            os.fsync(handle.fileno())
+        temporary.chmod(0o644)
+        os.replace(temporary, output)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def normalize(value, origin: str):
     if isinstance(value, str):
         return (value.replace(origin + "/wp-json/", "{REST_ROOT}")
@@ -174,6 +215,9 @@ def main() -> int:
     origin = f"http://127.0.0.1:{port}"
     auth = "Basic " + base64.b64encode(f"{username}:{password}".encode()).decode()
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}), NoRedirect)
+    observed_version = live_wordpress_version(opener, origin, username, password)
+    if observed_version != version:
+        raise ValueError(f"WordPress fixture version mismatch: expected {version}, got {observed_version}.")
     index = get_json(opener, origin + "/?rest_route=/", "GET", auth)
     routes = index.get("routes")
     if not isinstance(routes, dict):
@@ -212,7 +256,7 @@ def main() -> int:
         },
         "routes": entries,
     }
-    Path(sys.argv[1]).write_text(json.dumps(manifest, sort_keys=True, indent=2, ensure_ascii=False) + "\n")
+    write_snapshot(Path(sys.argv[1]), json.dumps(manifest, sort_keys=True, indent=2, ensure_ascii=False) + "\n")
     print(f"Exported {manifest['route_count']} REST contracts with {manifest['schema_count']} schemas.")
     return 0
 

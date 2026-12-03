@@ -60,6 +60,13 @@ final class WordPressContentResourceTest extends TestCase
                 self::assertSame($id, $page->items[0]->id);
                 self::assertSame($markup, $page->items[0]->content?->raw);
 
+                foreach (['title', ['title']] as $projection) {
+                    $projected = $site->{$resource}()->page(['include' => [$id], '_fields' => $projection]);
+                    self::assertCount(1, $projected->items);
+                    self::assertSame($id, $projected->items[0]->id);
+                    self::assertSame('Replaced SDK title', $projected->items[0]->title?->rendered);
+                }
+
                 $independentList = IndependentVerifier::listResources(
                     $fixture->url,
                     $fixture->user,

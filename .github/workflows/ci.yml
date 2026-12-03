@@ -86,8 +86,8 @@ jobs:
         php: ['8.5', '8.6']
         wordpress:
           - {version: '7.1.5', image: 'wordpress:7.1.5-php8.5-apache'}
-          - {version: '7.0.4', image: 'wordpress:7.0.4-php8.5-apache'}
-          - {version: '6.9.4', image: 'wordpress:6.9.4-php8.5-apache'}
+          - {version: '7.0.9', image: 'joowp-sdk-wordpress:7.0.9'}
+          - {version: '6.9.12', image: 'joowp-sdk-wordpress:6.9.12'}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -100,9 +100,13 @@ jobs:
       - name: Install Composer dependencies
         run: docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/app" --workdir /app joowp-sdk-php composer install --no-interaction --prefer-dist --no-progress
 
+      - name: Prepare reviewed WordPress ${{ matrix.wordpress.version }} fixture
+        run: tools/build-wordpress-fixture "${{ matrix.wordpress.version }}"
+
       - name: Start disposable WordPress ${{ matrix.wordpress.version }}
         env:
           WP_TEST_WORDPRESS_IMAGE: ${{ matrix.wordpress.image }}
+          WP_TEST_EXPECT_VERSION: ${{ matrix.wordpress.version }}
         run: tools/test-wordpress up
 
       - name: Validate, lint, test, compare API inventories, and run consumer E2E
@@ -114,7 +118,7 @@ jobs:
           else
             suite=(test test-integration smoke)
           fi
-          docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --network host --volume "$PWD:/app" --workdir /app joowp-sdk-php make validate lint audit "${suite[@]}" inventory-check e2e
+          docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --network host --volume "$PWD:/app" --workdir /app joowp-sdk-php make validate lint audit "${suite[@]}" inventory-check operation-ledger-check e2e
 
       - name: Diagnose disposable WordPress startup
         if: failure()

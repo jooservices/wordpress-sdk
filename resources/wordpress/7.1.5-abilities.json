@@ -1,0 +1,10 @@
+{
+    "wordpress_version": "7.1.5",
+    "fixture": "stock WordPress, no plugins; authenticated administrator",
+    "ability_count": 3,
+    "abilities": [
+        "core/get-environment-info",
+        "core/get-site-info",
+        "core/get-user-info"
+    ]
+}

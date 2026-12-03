@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+case "${1:-}" in
+  7.1.5)
+    echo 'WordPress 7.1.5 uses the official versioned image.'
+    exit 0
+    ;;
+  7.0.9)
+    checksum=786bf2fc7b2dfa0e2cc5d7833b1e360bfec304d56bae841626b5bb9863e5ac8c
+    ;;
+  6.9.12)
+    checksum=9a3c0b04cb05186f6b2cad955bd6b0d709ea21985476c8ace425ffd336fcb513
+    ;;
+  *)
+    echo 'Use a reviewed WordPress fixture version: 7.1.5, 7.0.9 or 6.9.12.' >&2
+    exit 2
+    ;;
+esac
+
+docker build \
+  --build-arg "WORDPRESS_VERSION=$1" \
+  --build-arg "WORDPRESS_SHA256=$checksum" \
+  --file docker/wordpress/Dockerfile \
+  --tag "joowp-sdk-wordpress:$1" \
+  .

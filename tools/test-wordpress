@@ -21,7 +21,8 @@ import sys
 
 path, port, image, permalink_style, project = sys.argv[1:]
 if (not port.isdigit() or permalink_style not in ('pretty', 'plain')
-        or not image.startswith('wordpress:') or not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', project)):
+        or not (image.startswith('wordpress:') or image.startswith('joowp-sdk-wordpress:'))
+        or not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', project)):
     raise SystemExit('Invalid disposable WordPress fixture configuration.')
 
 Path(path).write_text(
@@ -94,6 +95,10 @@ start_site() {
   fi
 
   wp_version="$("${compose[@]}" run --rm wpcli wp core version)"
+  if [[ -n "${WP_TEST_EXPECT_VERSION:-}" && "$wp_version" != "$WP_TEST_EXPECT_VERSION" ]]; then
+    echo "WordPress fixture version mismatch: expected $WP_TEST_EXPECT_VERSION, got $wp_version." >&2
+    exit 1
+  fi
   sed -i '/^WP_TEST_WP_VERSION=/d' "$test_env_file"
   printf 'WP_TEST_WP_VERSION="%s"\n' "$wp_version" >> "$test_env_file"
   printf '%s\n' "$wp_version"

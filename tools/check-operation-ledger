@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Generate or verify the versioned WordPress operation audit ledger."""
+
+import argparse
+import csv
+import io
+import json
+from pathlib import Path
+import sys
+
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSIONS = ("7.1.5", "7.0.9", "6.9.12")
+LEDGER = ROOT / "resources/wordpress/operation-ledger.csv"
+FIELDS = (
+    "protocol", "operation", "versions", "sdk_contract", "success_test",
+    "permission_test", "error_test", "live_site_test", "status",
+)
+
+
+def build() -> str:
+    operations: dict[tuple[str, str], set[str]] = {}
+    reviewed = {}
+    if LEDGER.exists():
+        with LEDGER.open(newline="") as file:
+            for row in csv.DictReader(file):
+                reviewed[(row["protocol"], row["operation"])] = row
+    for version in VERSIONS:
+        rest = json.loads((ROOT / f"resources/wordpress/{version}-rest.json").read_text())
+        xmlrpc = json.loads((ROOT / f"resources/wordpress/{version}-xmlrpc.json").read_text())
+        abilities = json.loads((ROOT / f"resources/wordpress/{version}-abilities.json").read_text())
+        for route, methods in rest["routes"].items():
+            for method in methods:
+                operations.setdefault(("REST", f"{method} {route}"), set()).add(version)
+        for method in xmlrpc["methods"]:
+            operations.setdefault(("XML-RPC", method), set()).add(version)
+        for ability in abilities["abilities"]:
+            operations.setdefault(("Ability", ability), set()).add(version)
+
+    output = io.StringIO()
+    writer = csv.DictWriter(output, fieldnames=FIELDS, lineterminator="\n")
+    writer.writeheader()
+    for (protocol, operation), versions in sorted(operations.items()):
+        row = {
+            "protocol": protocol,
+            "operation": operation,
+            "versions": ";".join(v for v in VERSIONS if v in versions),
+            "sdk_contract": "",
+            "success_test": "",
+            "permission_test": "",
+            "error_test": "",
+            "live_site_test": "",
+            "status": "unmapped",
+        }
+        prior = reviewed.get((protocol, operation), {})
+        for field in FIELDS[3:]:
+            row[field] = prior.get(field, row[field])
+        if row["status"] not in ("unmapped", "implemented", "unavailable"):
+            raise ValueError(f"Invalid status for {protocol} {operation}")
+        if row["status"] == "implemented" and not all(row[field] for field in FIELDS[3:8]):
+            raise ValueError(f"Missing SDK contract or test evidence for {protocol} {operation}")
+        writer.writerow(row)
+    return output.getvalue()
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    expected = build()
+    if args.write:
+        LEDGER.write_text(expected)
+        print(f"Wrote {LEDGER.relative_to(ROOT)}")
+        return 0
+    if not LEDGER.exists() or LEDGER.read_text() != expected:
+        print("Operation ledger differs from versioned API snapshots.", file=sys.stderr)
+        return 1
+    print(f"Operation ledger matches snapshots: {len(expected.splitlines()) - 1} rows")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

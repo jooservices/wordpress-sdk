@@ -19,8 +19,9 @@ trap 'rm -rf "$temporary_dir"' EXIT
 site_url="http://127.0.0.1:${WP_TEST_PORT}"
 php tools/export-rest-inventory.php "$site_url" "$WP_TEST_WP_VERSION" "$temporary_dir/rest.json"
 php tools/export-xmlrpc-inventory.php "$site_url" "$WP_TEST_WP_VERSION" "$temporary_dir/xmlrpc.json"
+php tools/export-abilities-inventory.php "$site_url" "$WP_TEST_WP_VERSION" "$temporary_dir/abilities.json"
 
-for protocol in rest xmlrpc; do
+for protocol in rest xmlrpc abilities; do
   expected="resources/wordpress/${WP_TEST_WP_VERSION}-${protocol}.json"
   if [[ ! -f "$expected" ]]; then
     echo "Missing reviewed ${protocol} inventory for WordPress ${WP_TEST_WP_VERSION}: $expected" >&2
@@ -33,4 +34,4 @@ for protocol in rest xmlrpc; do
   fi
 done
 
-echo "REST and XML-RPC inventory match WordPress ${WP_TEST_WP_VERSION}: OK"
+echo "REST, XML-RPC and exposed Abilities inventory match WordPress ${WP_TEST_WP_VERSION}: OK"

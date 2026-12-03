@@ -1,8 +1,8 @@
-.PHONY: precheck verify validate test test-integration smoke e2e lint test-coverage coverage-check audit inventory-check scan-secrets scan-sast scan-workflows
+.PHONY: precheck verify validate test test-integration smoke e2e lint test-coverage coverage-check audit inventory-check operation-ledger-check scan-secrets scan-sast scan-workflows
 
 precheck: validate lint test scan-secrets
 
-verify: validate lint audit scan-secrets scan-sast scan-workflows coverage-check inventory-check e2e
+verify: validate lint audit scan-secrets scan-sast scan-workflows coverage-check inventory-check operation-ledger-check e2e
 
 validate:
 	composer validate --strict
@@ -33,6 +33,9 @@ audit:
 
 inventory-check:
 	tools/check-fixture-inventory
+
+operation-ledger-check:
+	tools/check-operation-ledger
 
 scan-secrets:
 	tools/scan-secrets

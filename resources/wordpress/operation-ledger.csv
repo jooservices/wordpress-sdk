@@ -1,0 +1,342 @@
+protocol,operation,versions,sdk_contract,success_test,permission_test,error_test,live_site_test,status
+Ability,core/get-environment-info,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+Ability,core/get-site-info,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+Ability,core/get-user-info,7.1.5,,,,,,unmapped
+REST,DELETE /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/blocks/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/navigation/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/pages/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/posts/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"DELETE /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"DELETE /wp/v2/template-parts/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"DELETE /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"DELETE /wp/v2/templates/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/users/me,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /oembed/1.0,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /oembed/1.0/embed,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /oembed/1.0/proxy,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-abilities/v1,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-abilities/v1/abilities,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-abilities/v1/categories,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-abilities/v1/categories/(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-block-editor/v1,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-block-editor/v1/export,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-block-editor/v1/navigation-fallback,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-block-editor/v1/url-details,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-site-health/v1,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-site-health/v1/directory-sizes,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-site-health/v1/tests/authorization-header,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-site-health/v1/tests/background-updates,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-site-health/v1/tests/dotorg-communication,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-site-health/v1/tests/https-status,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-site-health/v1/tests/loopback-requests,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp-site-health/v1/tests/page-cache,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/block-directory/search,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/block-patterns/categories,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/block-patterns/patterns,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/block-renderer/(?P<name>[a-z0-9-]+/[a-z0-9-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/block-types,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+)/(?P<name>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/blocks,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/blocks/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/blocks/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/blocks/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/blocks/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/categories,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/comments,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/font-collections,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/font-collections/(?P<slug>[\/\w-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/font-families,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/global-styles/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/global-styles/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/global-styles/themes/(?P<stylesheet>[\/\s%\w\.\(\)\[\]\@_\-]+)/variations,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"GET /wp/v2/global-styles/themes/(?P<stylesheet>[^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/icon-collections,7.1.5,,,,,,unmapped
+REST,GET /wp/v2/icon-collections/(?P<slug>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?),7.1.5,,,,,,unmapped
+REST,GET /wp/v2/icons,7.1.5;7.0.9,,,,,,unmapped
+REST,GET /wp/v2/icons/(?P<collection>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?),7.1.5,,,,,,unmapped
+REST,GET /wp/v2/icons/(?P<name>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?/[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?),7.1.5,,,,,,unmapped
+REST,GET /wp/v2/icons/(?P<name>[a-z][a-z0-9-]*/[a-z][a-z0-9-]*),7.0.9,,,,,,unmapped
+REST,GET /wp/v2/media,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/menu-items,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/menu-items/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/menu-items/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/menu-locations,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/menu-locations/(?P<location>[\w-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/menus,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/navigation,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/navigation/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/navigation/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/navigation/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/navigation/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/pages,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/pages/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/pages/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/pages/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/pages/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/pattern-directory/patterns,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/plugins,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/posts,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/posts/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/posts/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/posts/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/posts/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/search,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/settings,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/sidebars,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/statuses,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/statuses/(?P<status>[\w-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/tags,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/taxonomies,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/taxonomies/(?P<taxonomy>[\w-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/template-parts,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"GET /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"GET /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"GET /wp/v2/template-parts/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"GET /wp/v2/template-parts/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"GET /wp/v2/template-parts/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/template-parts/lookup,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/templates,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"GET /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"GET /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"GET /wp/v2/templates/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"GET /wp/v2/templates/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"GET /wp/v2/templates/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/templates/lookup,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/themes,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"GET /wp/v2/themes/(?P<stylesheet>[^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/types,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/types/(?P<type>[\w-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/users,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/introspect,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/users/me,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/view-config,7.1.5,,,,,,unmapped
+REST,GET /wp/v2/widget-types,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/widgets,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/wp_pattern_category,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/settings,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"PATCH /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"PATCH /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/users/me,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /batch/v1,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/block-renderer/(?P<name>[a-z0-9-]+/[a-z0-9-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/blocks,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/blocks/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/categories,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/comments,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/font-families,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/media,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/media/(?P<id>[\d]+)/edit,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/media/(?P<id>[\d]+)/post-process,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/menu-items,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/menu-items/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/menus,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/navigation,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/navigation/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/pages,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/pages/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/plugins,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/posts,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/posts/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/settings,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/tags,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/template-parts,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"POST /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"POST /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/templates,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"POST /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"POST /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/users,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/users/me,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+)/encode,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+)/render,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/widgets,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/wp_pattern_category,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/settings,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"PUT /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,"PUT /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/users/me,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,blogger.deletePost,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,blogger.editPost,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,blogger.getPost,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,blogger.getRecentPosts,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,blogger.getUserInfo,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,blogger.getUsersBlogs,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,blogger.newPost,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,demo.addTwoNumbers,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,demo.sayHello,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,metaWeblog.deletePost,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,metaWeblog.editPost,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,metaWeblog.getCategories,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,metaWeblog.getPost,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,metaWeblog.getRecentPosts,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,metaWeblog.getUsersBlogs,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,metaWeblog.newMediaObject,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,metaWeblog.newPost,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,mt.getCategoryList,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,mt.getPostCategories,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,mt.getRecentPostTitles,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,mt.getTrackbackPings,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,mt.publishPost,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,mt.setPostCategories,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,mt.supportedMethods,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,mt.supportedTextFilters,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,pingback.extensions.getPingbacks,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,pingback.ping,7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,system.getCapabilities,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,system.listMethods,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,system.multicall,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.deleteCategory,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.deleteComment,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.deleteFile,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.deletePage,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.deletePost,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.deleteTerm,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.editComment,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.editPage,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.editPost,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.editProfile,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.editTerm,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getAuthors,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getCategories,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getComment,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getCommentCount,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getCommentStatusList,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getComments,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getMediaItem,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getMediaLibrary,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getOptions,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getPage,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getPageList,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getPageStatusList,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getPageTemplates,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getPages,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getPost,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getPostFormats,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getPostStatusList,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getPostType,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getPostTypes,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getPosts,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getProfile,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getRevisions,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getTags,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getTaxonomies,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getTaxonomy,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getTerm,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getTerms,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getUser,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getUsers,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.getUsersBlogs,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.newCategory,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.newComment,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.newPage,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.newPost,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.newTerm,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.restoreRevision,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.setOptions,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.suggestCategories,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+XML-RPC,wp.uploadFile,7.1.5;7.0.9;6.9.12,,,,,,unmapped

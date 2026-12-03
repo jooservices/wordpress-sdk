@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+test_env_file="${WP_TEST_ENV_FILE:-.env.test}"
+if [[ ! -f "$test_env_file" ]]; then
+  echo 'Run tools/test-wordpress up before checking the API inventory.' >&2
+  exit 1
+fi
+
+set -a
+# shellcheck disable=SC1091
+source "$test_env_file"
+set +a
+
+temporary_dir="$(mktemp -d /tmp/joowp-sdk-inventory.XXXXXX)"
+trap 'rm -rf "$temporary_dir"' EXIT
+
+site_url="http://127.0.0.1:${WP_TEST_PORT}"
+php tools/export-rest-inventory.php "$site_url" "$WP_TEST_WP_VERSION" "$temporary_dir/rest.json"
+php tools/export-xmlrpc-inventory.php "$site_url" "$WP_TEST_WP_VERSION" "$temporary_dir/xmlrpc.json"
+
+for protocol in rest xmlrpc; do
+  expected="resources/wordpress/${WP_TEST_WP_VERSION}-${protocol}.json"
+  if [[ ! -f "$expected" ]]; then
+    echo "Missing reviewed ${protocol} inventory for WordPress ${WP_TEST_WP_VERSION}: $expected" >&2
+    exit 1
+  fi
+  if ! cmp -s "$expected" "$temporary_dir/${protocol}.json"; then
+    echo "WordPress ${WP_TEST_WP_VERSION} ${protocol} inventory differs from $expected" >&2
+    diff -u "$expected" "$temporary_dir/${protocol}.json" | head -100 || true
+    exit 1
+  fi
+done
+
+echo "REST and XML-RPC inventory match WordPress ${WP_TEST_WP_VERSION}: OK"

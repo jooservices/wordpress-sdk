@@ -1,8 +1,8 @@
-.PHONY: precheck verify validate test test-integration smoke e2e lint test-coverage coverage-check audit
+.PHONY: precheck verify validate test test-integration smoke e2e lint test-coverage coverage-check audit inventory-check scan-secrets scan-sast
 
-precheck: validate lint test
+precheck: validate lint test scan-secrets
 
-verify: validate lint audit coverage-check e2e
+verify: validate lint audit scan-secrets scan-sast coverage-check inventory-check e2e
 
 validate:
 	composer validate --strict
@@ -30,3 +30,12 @@ coverage-check: test-coverage
 
 audit:
 	composer audit --locked
+
+inventory-check:
+	tools/check-fixture-inventory
+
+scan-secrets:
+	tools/scan-secrets
+
+scan-sast:
+	tools/scan-sast

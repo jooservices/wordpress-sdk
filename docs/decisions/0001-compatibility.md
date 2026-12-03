@@ -6,4 +6,4 @@ The SDK targets the latest stable WordPress feature release and the two precedin
 
 WordPress integration uses the REST API over HTTP(S). The owner's earlier WebSocket remark meant direct testing against a running WordPress site; no WebSocket transport or feature is required.
 
-The current CI tests the latest stable WordPress Docker image. Compatibility with the two earlier branches is a release gate that still needs automated verification. The choice of release-blocking third-party adapters remains pending; this ADR does not grant scope to a particular SEO plugin or WordPress.com/WooCommerce adapter.
+CI tests the package on PHP 8.5 and 8.6 against WordPress 7.1.5, 7.0.4 and 6.9.4 using the newest observed maintenance release in each selected branch. The WordPress server image uses PHP 8.5 in every combination; the SDK consumer runtime is the PHP matrix axis. When a new stable WordPress feature or maintenance release ships, update the fixture inventories and matrix together. The choice of release-blocking third-party adapters remains pending; this ADR does not grant scope to a particular SEO plugin or WordPress.com/WooCommerce adapter.

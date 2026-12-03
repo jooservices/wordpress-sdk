@@ -36,7 +36,7 @@ final class WordPressDiscoveryTest extends TestCase
     {
         $site = TestWordPress::load();
         $admin = $site->client();
-        $anonymous = new SiteClient(
+        $anonymous = SiteClient::withDiscovery(
             new SiteConfig($site->url, true),
             ClientBuilder::create()->build(),
         );

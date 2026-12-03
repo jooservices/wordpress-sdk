@@ -1,6 +1,6 @@
 {
     "name": "jooservices/wordpress-sdk",
-    "description": "Standalone PHP 8.5 SDK for WordPress REST APIs",
+    "description": "Standalone PHP 8.5+ SDK for WordPress APIs",
     "type": "library",
     "license": "MIT",
     "keywords": ["wordpress", "sdk", "rest-api"],

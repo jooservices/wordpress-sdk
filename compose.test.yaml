@@ -1,4 +1,4 @@
-name: joowp-sdk-test
+name: ${WP_TEST_PROJECT:-joowp-sdk-test}
 
 services:
   db:
@@ -17,7 +17,7 @@ services:
       - db_data:/var/lib/mysql
 
   wordpress:
-    image: wordpress:php8.5-apache
+    image: ${WP_TEST_WORDPRESS_IMAGE:-wordpress:php8.5-apache}
     environment:
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_NAME: joowp_sdk_test

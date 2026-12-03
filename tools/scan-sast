@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+exec docker run --rm \
+  --volume "$PWD:/src:ro" --workdir /src \
+  semgrep/semgrep@sha256:67319956da3dcb58baf5b322899c15458e3963e7018a86aeeb5cd224e69cb77a \
+  semgrep scan --config p/php --error --metrics off --exclude vendor --exclude build src

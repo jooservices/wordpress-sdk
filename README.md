@@ -1,6 +1,6 @@
 # JOOservices WordPress SDK
 
-Standalone PHP 8.5 package for applications that talk to WordPress through its externally callable APIs. It does not load WordPress or connect to its database. The project is developed under [JOOWP-1](https://jooservices.atlassian.net/browse/JOOWP-1) and is licensed under MIT.
+Standalone PHP 8.5+ package for applications that talk to WordPress through its externally callable APIs. It does not load WordPress or connect to its database. The project is developed under [JOOWP-1](https://jooservices.atlassian.net/browse/JOOWP-1) and is licensed under MIT.
 
 This SDK is independent of the separate JOOservices WordPress Core framework project. References to WordPress built-in REST routes mean APIs shipped by WordPress itself.
 

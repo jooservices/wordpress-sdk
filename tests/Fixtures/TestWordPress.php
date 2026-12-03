@@ -20,7 +20,7 @@ final readonly class TestWordPress
 
     public static function load(): self
     {
-        $path = dirname(__DIR__, 2) . '/.env.test';
+        $path = getenv('WP_TEST_ENV_FILE') ?: dirname(__DIR__, 2) . '/.env.test';
         if (! is_file($path)) {
             throw new RuntimeException('Run tools/test-wordpress up before the real WordPress test suites.');
         }

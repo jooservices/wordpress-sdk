@@ -2,7 +2,7 @@ name: CI
 
 on:
   pull_request:
-    branches: [develop, master]
+    branches: [develop]
   push:
     branches: [develop]
 
@@ -14,26 +14,59 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  verify:
-    name: Verify SDK
+  security:
+    name: Security scans
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan source and Git history for secrets
+        run: tools/scan-secrets
+      - name: Scan PHP source for vulnerabilities
+        run: tools/scan-sast
+
+  compatibility:
+    name: PHP ${{ matrix.php }} / WordPress ${{ matrix.wordpress.version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.5', '8.6']
+        wordpress:
+          - {version: '7.1.5', image: 'wordpress:7.1.5-php8.5-apache'}
+          - {version: '7.0.4', image: 'wordpress:7.0.4-php8.5-apache'}
+          - {version: '6.9.4', image: 'wordpress:6.9.4-php8.5-apache'}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
           persist-credentials: false
 
-      - name: Build PHP 8.5 test image
-        run: docker build --file docker/php/Dockerfile --tag joowp-sdk-php .
+      - name: Build PHP ${{ matrix.php }} test image
+        run: docker build --build-arg PHP_VERSION=${{ matrix.php }} --file docker/php/Dockerfile --tag joowp-sdk-php .
 
       - name: Install Composer dependencies
         run: docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/app" --workdir /app joowp-sdk-php composer install --no-interaction --prefer-dist --no-progress
 
-      - name: Start disposable WordPress
+      - name: Start disposable WordPress ${{ matrix.wordpress.version }}
+        env:
+          WP_TEST_WORDPRESS_IMAGE: ${{ matrix.wordpress.image }}
         run: tools/test-wordpress up
 
-      - name: Run all local quality gates
-        run: docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --network host --volume "$PWD:/app" --workdir /app joowp-sdk-php make verify
+      - name: Validate, lint, test, compare API inventories, and run consumer E2E
+        env:
+          SDK_PHP_VERSION: ${{ matrix.php }}
+        run: |
+          if [ "$SDK_PHP_VERSION" = '8.5' ]; then
+            suite=(coverage-check)
+          else
+            suite=(test test-integration smoke)
+          fi
+          docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --network host --volume "$PWD:/app" --workdir /app joowp-sdk-php make validate lint audit "${suite[@]}" inventory-check e2e
 
       - name: Diagnose disposable WordPress startup
         if: failure()
@@ -44,3 +77,17 @@ jobs:
       - name: Stop disposable WordPress
         if: always()
         run: tools/test-wordpress down
+
+  quality-gate:
+    name: SDK quality gate
+    runs-on: ubuntu-latest
+    if: always()
+    needs: [security, compatibility]
+    steps:
+      - name: Require every security and compatibility job
+        env:
+          SECURITY_RESULT: ${{ needs.security.result }}
+          COMPATIBILITY_RESULT: ${{ needs.compatibility.result }}
+        run: |
+          test "$SECURITY_RESULT" = success
+          test "$COMPATIBILITY_RESULT" = success

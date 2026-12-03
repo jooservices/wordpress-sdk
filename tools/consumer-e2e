@@ -2,7 +2,11 @@
 set -Eeuo pipefail
 
 project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-if [[ ! -f "$project_root/.env.test" ]]; then
+test_env_file="${WP_TEST_ENV_FILE:-.env.test}"
+if [[ "$test_env_file" != /* ]]; then
+  test_env_file="$project_root/$test_env_file"
+fi
+if [[ ! -f "$test_env_file" ]]; then
   echo 'Run tools/test-wordpress up before consumer E2E.' >&2
   exit 1
 fi
@@ -31,4 +35,4 @@ PY
 
 cd "$consumer_dir"
 composer install --no-interaction --prefer-dist --no-progress
-WP_TEST_ENV_FILE="$project_root/.env.test" php consumer.php
+WP_TEST_ENV_FILE="$test_env_file" php consumer.php

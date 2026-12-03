@@ -11,7 +11,9 @@ final class IndependentVerifier
     /** @return array<array-key, mixed> */
     public static function readPost(string $siteUrl, string $user, string $password, int $postId): array
     {
-        $handle = curl_init($siteUrl . '/wp-json/wp/v2/posts/' . $postId . '?context=edit');
+        $root = self::restRoot($siteUrl);
+        $url = $root . 'wp/v2/posts/' . $postId . (str_contains($root, '?') ? '&' : '?') . 'context=edit';
+        $handle = curl_init($url);
         if ($handle === false) {
             throw new RuntimeException('Could not initialize independent REST verifier.');
         }
@@ -34,5 +36,30 @@ final class IndependentVerifier
         }
 
         return $decoded;
+    }
+
+    private static function restRoot(string $siteUrl): string
+    {
+        $handle = curl_init($siteUrl);
+        if ($handle === false) {
+            throw new RuntimeException('Could not initialize independent REST discovery.');
+        }
+
+        curl_setopt_array($handle, [
+            CURLOPT_NOBODY => true,
+            CURLOPT_HEADER => true,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 10,
+        ]);
+        $headers = curl_exec($handle);
+        if (! is_string($headers)) {
+            throw new RuntimeException('Independent REST discovery failed.');
+        }
+
+        if (preg_match('~<([^>]+)>\s*;\s*rel="?https://api\.w\.org/"?~i', $headers, $match) !== 1) {
+            throw new RuntimeException('WordPress did not advertise an independent REST root.');
+        }
+
+        return $match[1];
     }
 }

@@ -4,20 +4,28 @@ set -Eeuo pipefail
 project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 cd "$project_root"
 
-compose=(docker compose --env-file .env.test -f compose.test.yaml)
+test_env_file="${WP_TEST_ENV_FILE:-.env.test}"
+compose=(docker compose --env-file "$test_env_file" -f compose.test.yaml)
 
 create_test_env() {
-  if [[ -f .env.test ]]; then
+  if [[ -f "$test_env_file" ]]; then
     return
   fi
 
   umask 077
-  python3 - <<'PY'
+  python3 - "$test_env_file" "${WP_TEST_PORT:-18485}" "${WP_TEST_WORDPRESS_IMAGE:-wordpress:php8.5-apache}" "${WP_TEST_PERMALINK_STYLE:-pretty}" <<'PY'
 from pathlib import Path
 from secrets import token_urlsafe
+import sys
 
-Path('.env.test').write_text(
-    'WP_TEST_PORT=18485\n'
+path, port, image, permalink_style = sys.argv[1:]
+if not port.isdigit() or permalink_style not in ('pretty', 'plain') or not image.startswith('wordpress:'):
+    raise SystemExit('Invalid disposable WordPress fixture configuration.')
+
+Path(path).write_text(
+    f'WP_TEST_PORT={port}\n'
+    f'WP_TEST_WORDPRESS_IMAGE={image}\n'
+    f'WP_TEST_PERMALINK_STYLE={permalink_style}\n'
     'WP_TEST_ADMIN_USER=joowp_sdk_admin\n'
     f'WP_TEST_ADMIN_PASSWORD="{token_urlsafe(32)}"\n'
     f'WP_TEST_DB_PASSWORD="{token_urlsafe(32)}"\n'
@@ -29,7 +37,7 @@ PY
 load_test_env() {
   set -a
   # shellcheck disable=SC1091
-  source .env.test
+  source "$test_env_file"
   set +a
 }
 
@@ -39,14 +47,14 @@ start_site() {
   "${compose[@]}" up -d db wordpress
 
   for attempt in {1..60}; do
-    if curl --silent --fail --max-time 5 --output /dev/null "http://127.0.0.1:${WP_TEST_PORT}/wp-json/"; then
+    if curl --silent --fail --location --max-time 5 --output /dev/null "http://127.0.0.1:${WP_TEST_PORT}/"; then
       break
     fi
     sleep 2
   done
 
-  if ! curl --silent --fail --max-time 5 --output /dev/null "http://127.0.0.1:${WP_TEST_PORT}/wp-json/"; then
-    echo 'WordPress REST index did not become ready.' >&2
+  if ! curl --silent --fail --location --max-time 5 --output /dev/null "http://127.0.0.1:${WP_TEST_PORT}/"; then
+    echo 'WordPress did not become ready.' >&2
     exit 1
   fi
 
@@ -60,20 +68,22 @@ start_site() {
       --skip-email --quiet
   fi
 
-  # The default plain permalink mode exposes REST through ?rest_route=. Keep the
-  # test fixture on the documented /wp-json/ route while root discovery is built.
-  "${compose[@]}" run --rm wpcli wp rewrite structure '/%postname%/' --hard --quiet
+  if [[ "${WP_TEST_PERMALINK_STYLE:-pretty}" == pretty ]]; then
+    "${compose[@]}" run --rm wpcli wp rewrite structure '/%postname%/' --hard --quiet
+  else
+    "${compose[@]}" run --rm wpcli wp rewrite structure '' --hard --quiet
+  fi
   "${compose[@]}" run --rm wpcli wp rewrite flush --hard --quiet
 
-  if ! rg -q '^WP_TEST_APP_PASSWORD=' .env.test; then
+  if ! rg -q '^WP_TEST_APP_PASSWORD=' "$test_env_file"; then
     app_password="$("${compose[@]}" run --rm wpcli wp user application-password create \
       "$WP_TEST_ADMIN_USER" 'SDK integration' --porcelain)"
-    printf 'WP_TEST_APP_PASSWORD="%s"\n' "$app_password" >> .env.test
+    printf 'WP_TEST_APP_PASSWORD="%s"\n' "$app_password" >> "$test_env_file"
   fi
 
   wp_version="$("${compose[@]}" run --rm wpcli wp core version)"
-  sed -i '/^WP_TEST_WP_VERSION=/d' .env.test
-  printf 'WP_TEST_WP_VERSION="%s"\n' "$wp_version" >> .env.test
+  sed -i '/^WP_TEST_WP_VERSION=/d' "$test_env_file"
+  printf 'WP_TEST_WP_VERSION="%s"\n' "$wp_version" >> "$test_env_file"
   printf '%s\n' "$wp_version"
   echo 'WordPress test site ready on loopback.'
 }
@@ -83,7 +93,7 @@ case "${1:-}" in
   down)
     create_test_env
     "${compose[@]}" down --volumes --remove-orphans
-    rm -f .env.test
+    rm -f "$test_env_file"
     ;;
   version)
     create_test_env

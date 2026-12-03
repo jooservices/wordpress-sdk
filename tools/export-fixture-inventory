@@ -10,7 +10,7 @@ fi
 
 set -a
 # shellcheck disable=SC1091
-source .env.test
+source "${WP_TEST_ENV_FILE:-.env.test}"
 set +a
 php tools/export-rest-inventory.php \
   "http://127.0.0.1:${WP_TEST_PORT}" \

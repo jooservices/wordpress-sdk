@@ -1,6 +1,6 @@
 # Testing
 
-The test stack uses WordPress PHP 8.5 Apache, MariaDB and WordPress CLI in Docker. It binds to `127.0.0.1:18485` and does not target an external installation. The generated `.env.test` has disposable credentials and is Git ignored. The 7.0.9 and 6.9.12 fixtures use `tools/build-wordpress-fixture` to build from official release archives with verified checksums. A read-only must-use plugin under `resources/wordpress/fixture-plugins` registers a post/page template solely for non-default template integration tests; its public template prints a fixed marker. It adds no REST route and is never installed by SDK consumers.
+The test stack uses WordPress PHP 8.5 Apache, MariaDB and WordPress CLI in Docker. It binds to `127.0.0.1:18485` and does not target an external installation. The generated `.env.test` has disposable credentials and is Git ignored. The 7.0.9 and 6.9.12 fixtures use `tools/build-wordpress-fixture` to build from official release archives with verified checksums. A read-only must-use plugin under `resources/wordpress/fixture-plugins` registers a post/page template solely for non-default template tests; its public template prints a fixed marker. The integration suite and independent Composer consumer both verify that rendered marker through SDK writes and public HTML reads. The plugin adds no REST route and is never installed by SDK consumers.
 
 ```bash
 tools/test-wordpress up

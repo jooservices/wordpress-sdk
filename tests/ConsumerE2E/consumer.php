@@ -131,6 +131,31 @@ try {
         if (! str_contains($public, '<h2') || ! str_contains($public, 'Xin chào SDK')) {
             throw new RuntimeException('Published content is absent from the public WordPress view.');
         }
+        $template = 'sdk-fixture-template.php';
+        $replaced = $sdk->{$resource}()->replace($typed->id, new ContentWrite(
+            additional: ['template' => $template],
+        ));
+        $templateRead = IndependentVerifier::readResource($siteUrl, $user, $password, $resource, $typed->id);
+        $templateHtml = IndependentVerifier::readPublicHtml($siteUrl, $published->link);
+        if (
+            $replaced->id !== $typed->id || ($templateRead['template'] ?? null) !== $template
+            || ! str_contains($templateHtml, 'data-sdk-template="fixture"')
+            || ! str_contains($templateHtml, 'Xin chào SDK')
+        ) {
+            throw new RuntimeException('Typed replace did not select and render the registered template.');
+        }
+        $patched = $sdk->{$resource}()->patch($typed->id, new ContentWrite(
+            additional: ['template' => ''],
+        ));
+        $defaultRead = IndependentVerifier::readResource($siteUrl, $user, $password, $resource, $typed->id);
+        $defaultHtml = IndependentVerifier::readPublicHtml($siteUrl, $published->link);
+        if (
+            $patched->id !== $typed->id || ($defaultRead['template'] ?? null) !== ''
+            || str_contains($defaultHtml, 'data-sdk-template="fixture"')
+            || ! str_contains($defaultHtml, 'Xin chào SDK')
+        ) {
+            throw new RuntimeException('Typed patch did not restore the default template and content.');
+        }
         $objectContent = '<!-- wp:paragraph --><p>Raw object via consumer</p><!-- /wp:paragraph -->';
         $sdk->{$resource}()->update($typed->id, new ContentWrite(content: ['raw' => $objectContent]));
         $objectRead = IndependentVerifier::readResource($siteUrl, $user, $password, $resource, $typed->id);
@@ -155,7 +180,7 @@ try {
         unset($typedIds[$resource]);
     }
 
-    echo "Consumer package install, generic and typed CRUD, independent REST and public view: OK\n";
+    echo "Consumer package install, typed CRUD and template writes, independent REST and public view: OK\n";
 } finally {
     foreach ($typedIds as $resource => $id) {
         $sdk->{$resource}()->delete($id, force: true);

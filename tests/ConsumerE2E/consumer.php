@@ -138,8 +138,19 @@ try {
         if (! is_array($objectField) || ($objectField['raw'] ?? null) !== $objectContent) {
             throw new RuntimeException('Independent REST read lost a raw object write.');
         }
+        $trashed = $sdk->{$resource}()->delete($typed->id);
+        $trashedRead = IndependentVerifier::readResource($siteUrl, $user, $password, $resource, $typed->id);
+        if (
+            $trashed->permanent || $trashed->record->status !== 'trash'
+            || ($trashedRead['status'] ?? null) !== 'trash'
+        ) {
+            throw new RuntimeException('Typed client did not move content to Trash.');
+        }
         if (! $sdk->{$resource}()->delete($typed->id, force: true)->permanent) {
             throw new RuntimeException('Typed client did not permanently delete its content.');
+        }
+        if (IndependentVerifier::resourceStatus($siteUrl, $user, $password, $resource, $typed->id) !== 404) {
+            throw new RuntimeException('Independent REST read still finds permanently deleted content.');
         }
         unset($typedIds[$resource]);
     }

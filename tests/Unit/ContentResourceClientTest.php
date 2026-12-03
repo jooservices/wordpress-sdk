@@ -74,6 +74,34 @@ final class ContentResourceClientTest extends TestCase
                 'https://example.test/wp-json/wp/v2/' . $resource . '/8?force=1',
                 (string) $http->request->getUri(),
             );
+
+            $http = new RecordingClient(new Response(
+                200,
+                [],
+                '{"id":8,"type":"' . $type . '","status":"trash"}',
+            ));
+            $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+            self::assertFalse($site->{$resource}()->delete(8)->permanent);
+            self::assertNotNull($http->request);
+            self::assertSame(
+                'https://example.test/wp-json/wp/v2/' . $resource . '/8',
+                (string) $http->request->getUri(),
+            );
+        }
+    }
+
+    public function testDeleteRejectsInvalidIdBeforeNetwork(): void
+    {
+        foreach (['posts', 'pages'] as $resource) {
+            $http = new RecordingClient(new Response(200, [], '{}'));
+            $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+            try {
+                $site->{$resource}()->delete(0, force: true);
+                self::fail('Expected an invalid content ID.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame('wordpresssdk.request.invalid', $error->errorCode());
+                self::assertNull($http->request);
+            }
         }
     }
 

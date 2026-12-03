@@ -117,24 +117,56 @@ final class WordPressContentResourceTest extends TestCase
         }
     }
 
-    public function testDeleteWithoutForceMovesContentToTrash(): void
+    public function testDeleteTrashAndForceBehaviorMatchesIndependentRestForPostsAndPages(): void
     {
         $fixture = TestWordPress::load();
         $site = $fixture->client();
-        $id = $site->posts()->create(new ContentWrite(title: 'SDK trash ' . bin2hex(random_bytes(5))))->id;
-        try {
-            $trashed = $site->posts()->delete($id);
-            self::assertFalse($trashed->permanent);
-            self::assertSame('trash', $trashed->record->status);
-            self::assertSame('trash', IndependentVerifier::readResource(
-                $fixture->url,
-                $fixture->user,
-                $fixture->password,
-                'posts',
-                $id,
-            )['status'] ?? null);
-        } finally {
-            $site->posts()->delete($id, force: true);
+        foreach (['posts', 'pages'] as $resource) {
+            $id = null;
+            try {
+                $id = $site->{$resource}()->create(new ContentWrite(
+                    title: 'SDK trash ' . bin2hex(random_bytes(5)),
+                    status: 'publish',
+                ))->id;
+                $trashed = $site->{$resource}()->delete($id);
+                self::assertFalse($trashed->permanent);
+                self::assertSame($id, $trashed->record->id);
+                self::assertSame('trash', $trashed->record->status);
+                $independent = IndependentVerifier::readResource(
+                    $fixture->url,
+                    $fixture->user,
+                    $fixture->password,
+                    $resource,
+                    $id,
+                );
+                self::assertSame('trash', $independent['status'] ?? null);
+
+                try {
+                    $site->{$resource}()->delete($id);
+                    self::fail('Expected a repeated Trash request to fail.');
+                } catch (WordPressSdkException $error) {
+                    self::assertSame(410, $error->getCode());
+                    self::assertSame('wordpresssdk.api.failed', $error->errorCode());
+                    self::assertSame('rest_already_trashed', $error->getContext()['wp_code']);
+                }
+
+                $deleted = $site->{$resource}()->delete($id, force: true);
+                self::assertTrue($deleted->permanent);
+                self::assertSame($id, $deleted->record->id);
+                self::assertSame('trash', $deleted->record->status);
+                self::assertSame(404, IndependentVerifier::resourceStatus(
+                    $fixture->url,
+                    $fixture->user,
+                    $fixture->password,
+                    $resource,
+                    $id,
+                ));
+                $id = null;
+            } finally {
+                if (is_int($id)) {
+                    $site->{$resource}()->delete($id, force: true);
+                }
+            }
         }
     }
 

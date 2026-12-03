@@ -1,0 +1,35 @@
+# CI/CD and merge gate
+
+The SDK is a public PHP 8.5+ Composer package. [PR #1](https://github.com/jooservices/wordpress-sdk/pull/1) remains open at the owner's request. Passing CI does not authorize merge or release.
+
+## Pull request pipeline
+
+| Gate | Checks | Failure behavior |
+| --- | --- | --- |
+| PR guard | Ticket, PR template and commit identity | Blocks the required PR guard check. |
+| Security scans | Gitleaks on current tracked/untracked source and Git history, Semgrep PHP SAST, Dependency Review on PR | Any finding or scanner failure fails the job. Composer audit also runs in every PHP/WordPress matrix job. |
+| Workflow audit | actionlint v1.7.12 and Zizmor v1.30.1 | Invalid workflow syntax or a failing workflow security audit fails the job. |
+| CodeQL GitHub Actions | CodeQL analyzes Actions workflow code | Analysis failure fails the job. CodeQL does not analyze PHP; Semgrep owns PHP SAST. |
+| Compatibility | PHP 8.5 and 8.6 × WordPress 7.1.5, 7.0.4 and 6.9.4 | Any combination fails the matrix job. `fail-fast: false` preserves evidence from all combinations. |
+| SDK quality gate | Requires success from security, workflow audit, CodeQL and the complete compatibility matrix | A failed, cancelled or skipped dependency fails the aggregate check. |
+
+Each compatibility job builds its own PHP consumer image, installs locked Composer dependencies and starts stock WordPress plus MariaDB in disposable Docker containers. It runs Composer validation, syntax/style/static lint, dependency audit, unit/integration/smoke tests, exact REST and XML-RPC inventory comparison, and an independent Composer consumer E2E. The E2E writes a formatted draft through the installed SDK, verifies stored raw/rendered content with a separate REST client, and cleans up. A browser formatting assertion is still open under JOOWP-37. Exact inventory equality detects API drift; it does not prove every operation has an SDK contract. The per-operation mapping remains open.
+
+PHP 8.5 uses PCOV to enforce 100% line coverage for every production file; this exceeds the owner's 85% minimum. PHP 8.6 runs the same functional suites without coverage because PCOV 1.0.12 does not compile against PHP 8.6. Branch coverage remains an open release gate. The WordPress server images use PHP 8.5 in all six combinations, so the matrix changes only the external SDK consumer runtime.
+
+## Local reproduction
+
+```bash
+tools/test-wordpress up
+make precheck
+make verify
+tools/test-wordpress down
+```
+
+`make verify` runs the local security, workflow, coverage, inventory and consumer gates. CI uses its own job boundaries so the PHP consumer containers do not need to run Docker scanners from inside a container. To test a specific WordPress release, set `WP_TEST_ENV_FILE`, `WP_TEST_PORT`, `WP_TEST_PROJECT` and `WP_TEST_WORDPRESS_IMAGE` when starting its fixture, then pass `WP_TEST_ENV_FILE` to the test command. See `tools/test-wordpress` and [testing.md](testing.md).
+
+## Branch and release controls
+
+`develop` requires a PR, successful `SDK quality gate` and `Template, ticket and identity` checks, and resolution of review conversations. Admins are subject to the same rule. The repository Dependency Graph and vulnerability alerts are enabled for Dependency Review. PR review feedback must be resolved or answered in its thread; CI success alone does not settle a review.
+
+There is no tag-driven release workflow yet. JOOWP-40 owns final release evidence; publishing, tagging and merging need a separate owner decision after the SDK's API and behavioral coverage are complete. The current public package exposes a generic REST foundation and does not yet implement every WordPress-supplied operation.

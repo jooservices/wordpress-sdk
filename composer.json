@@ -30,7 +30,7 @@
         "test": "phpunit --no-coverage",
         "test:coverage": "php -d pcov.enabled=1 vendor/bin/phpunit --coverage-clover build/coverage.xml",
         "coverage:check": "php tools/check-coverage.php build/coverage.xml 100",
-        "lint:syntax": "find src tests tools -name '*.php' -print0 | xargs -0 -n1 php -l",
+        "lint:syntax": "find src tests tools resources/wordpress/fixture-plugins -name '*.php' -print0 | xargs -0 -n1 php -l",
         "lint:pint": "pint --test",
         "lint:pint:fix": "pint",
         "lint:phpstan": "phpstan analyse --configuration=phpstan.neon --memory-limit=512M",

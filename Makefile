@@ -1,4 +1,4 @@
-.PHONY: precheck verify validate test test-integration smoke e2e lint test-coverage coverage-check audit inventory-check source-map-check operation-ledger-check scan-secrets scan-sast scan-workflows
+.PHONY: precheck verify validate test test-integration smoke e2e lint lint-compat test-coverage coverage-check audit inventory-check source-map-check operation-ledger-check scan-secrets scan-sast scan-workflows
 
 precheck: validate lint test scan-secrets
 
@@ -9,6 +9,9 @@ validate:
 
 lint:
 	composer lint
+
+lint-compat:
+	composer lint:compat
 
 test:
 	vendor/bin/phpunit --testsuite Unit --no-coverage

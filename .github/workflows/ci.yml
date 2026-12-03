@@ -118,10 +118,12 @@ jobs:
         run: |
           if [ "$SDK_PHP_VERSION" = '8.5' ]; then
             suite=(coverage-check)
+            lint_target=lint
           else
             suite=(test test-integration smoke)
+            lint_target=lint-compat
           fi
-          docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --network host --volume "$PWD:/app" --workdir /app joowp-sdk-php make validate lint audit "${suite[@]}" inventory-check operation-ledger-check e2e
+          docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --network host --volume "$PWD:/app" --workdir /app joowp-sdk-php make validate "$lint_target" audit "${suite[@]}" inventory-check operation-ledger-check e2e
 
       - name: Diagnose disposable WordPress startup
         if: failure()

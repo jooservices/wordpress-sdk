@@ -138,6 +138,74 @@ final class WordPressContentResourceTest extends TestCase
         }
     }
 
+    public function testTypedOneShotListAndItemReadCoverRemainingNativeReadArguments(): void
+    {
+        $fixture = TestWordPress::load();
+        $site = $fixture->client();
+        foreach (['posts', 'pages'] as $resource) {
+            $ids = [];
+            try {
+                foreach (['first', 'second'] as $label) {
+                    $ids[] = $site->{$resource}()->create(new ContentWrite(
+                        title: 'SDK offset ' . $label . ' ' . bin2hex(random_bytes(4)),
+                        status: 'publish',
+                    ))->id;
+                }
+                $filters = [
+                    'include' => $ids,
+                    'orderby' => 'include',
+                    'offset' => 1,
+                    'per_page' => 1,
+                    'context' => 'edit',
+                ];
+                $slice = $site->{$resource}()->list($filters);
+                self::assertCount(1, $slice->items);
+                self::assertSame($ids[1], $slice->items[0]->id);
+                $independent = IndependentVerifier::listFilteredResources(
+                    $fixture->url,
+                    $fixture->user,
+                    $fixture->password,
+                    $resource,
+                    $filters,
+                );
+                self::assertCount(1, $independent);
+                self::assertSame($ids[1], $independent[0]['id'] ?? null);
+
+                $protectedId = $site->{$resource}()->create(new ContentWrite(
+                    title: 'SDK protected ' . bin2hex(random_bytes(4)),
+                    content: '<!-- wp:paragraph --><p>One two three four five six seven eight.</p>'
+                        . '<!-- /wp:paragraph -->',
+                    status: 'publish',
+                    additional: ['password' => 'sdk-secret'],
+                ))->id;
+                $ids[] = $protectedId;
+                $record = $site->{$resource}()->get(
+                    $protectedId,
+                    'view',
+                    password: 'sdk-secret',
+                    excerptLength: 3,
+                    fields: ['excerpt'],
+                );
+                $raw = IndependentVerifier::readResource(
+                    $fixture->url,
+                    $fixture->user,
+                    $fixture->password,
+                    $resource,
+                    $protectedId,
+                    ['context' => 'view', 'password' => 'sdk-secret', 'excerpt_length' => 3,
+                        '_fields' => ['excerpt', 'id']],
+                );
+                self::assertSame($protectedId, $record->id);
+                self::assertIsArray($raw['excerpt'] ?? null);
+                self::assertSame($raw['excerpt']['rendered'] ?? null, $record->excerpt?->rendered);
+            } finally {
+                foreach ($ids as $id) {
+                    $site->{$resource}()->delete($id, force: true);
+                }
+            }
+        }
+    }
+
     public function testTypedClientsPreserveValidationAndPermissionErrors(): void
     {
         $fixture = TestWordPress::load();

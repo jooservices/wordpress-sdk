@@ -14,17 +14,25 @@ final class IndependentVerifier
         return self::readResource($siteUrl, $user, $password, 'posts', $postId);
     }
 
-    /** @return array<array-key, mixed> */
+    /**
+     * @param array<string, mixed> $query
+     * @return array<array-key, mixed>
+     */
     public static function readResource(
         string $siteUrl,
         string $user,
         string $password,
         string $resource,
         int $id,
+        array $query = ['context' => 'edit'],
     ): array {
         self::assertContentResource($resource);
         $root = self::restRoot($siteUrl);
-        $url = $root . 'wp/v2/' . $resource . '/' . $id . (str_contains($root, '?') ? '&' : '?') . 'context=edit';
+        $parameters = http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+        $url = $root . 'wp/v2/' . $resource . '/' . $id;
+        if ($parameters !== '') {
+            $url .= (str_contains($root, '?') ? '&' : '?') . $parameters;
+        }
         [$status, $body] = self::get($url, $user, $password);
         if ($status !== 200) {
             throw new RuntimeException('Independent REST verifier could not read content.');
@@ -46,10 +54,27 @@ final class IndependentVerifier
         string $resource,
         int $id,
     ): array {
+        return self::listFilteredResources($siteUrl, $user, $password, $resource, [
+            'context' => 'edit',
+            'include' => [$id],
+        ]);
+    }
+
+    /**
+     * @param array<string, mixed> $query
+     * @return list<array<array-key, mixed>>
+     */
+    public static function listFilteredResources(
+        string $siteUrl,
+        string $user,
+        string $password,
+        string $resource,
+        array $query,
+    ): array {
         self::assertContentResource($resource);
         $root = self::restRoot($siteUrl);
-        $query = http_build_query(['context' => 'edit', 'include' => [$id]], '', '&', PHP_QUERY_RFC3986);
-        $url = $root . 'wp/v2/' . $resource . (str_contains($root, '?') ? '&' : '?') . $query;
+        $parameters = http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+        $url = $root . 'wp/v2/' . $resource . (str_contains($root, '?') ? '&' : '?') . $parameters;
         [$status, $body] = self::get($url, $user, $password);
         if ($status !== 200) {
             throw new RuntimeException('Independent REST verifier could not list content.');

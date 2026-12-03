@@ -117,6 +117,55 @@ final class ContentResourceClientTest extends TestCase
         }
     }
 
+    public function testOneShotListAcceptsOffsetAndPageFilters(): void
+    {
+        $http = new RecordingClient(new Response(200, ['X-WP-Total' => '2'], '[{"id":9,"type":"post"}]'));
+        $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+        $filters = ['offset' => 1, 'per_page' => 1, 'page' => 1, '_fields' => 'title'];
+        $result = $site->posts()->list($filters);
+
+        self::assertSame(9, $result->items[0]->id);
+        self::assertSame(1, $result->number);
+        self::assertSame(2, $result->total);
+        self::assertSame($filters, $result->filters);
+        self::assertNotNull($http->request);
+        parse_str($http->request->getUri()->getQuery(), $sent);
+        self::assertSame(['offset' => '1', 'per_page' => '1', 'page' => '1', '_fields' => 'title,id'], $sent);
+
+        $http = new RecordingClient(new Response(200, [], '[]'));
+        $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+        self::assertSame(2, $site->posts()->list(['page' => '2'])->number);
+        self::assertSame('page=2', $http->request?->getUri()->getQuery());
+
+        $http = new RecordingClient(new Response(200, [], '[]'));
+        $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+        try {
+            $site->posts()->list(['page' => 0]);
+            self::fail('Expected invalid page number.');
+        } catch (WordPressSdkException $error) {
+            self::assertSame('wordpresssdk.pagination.invalid', $error->errorCode());
+            self::assertNull($http->request);
+        }
+    }
+
+    public function testItemReadExposesPasswordExcerptLengthAndFieldProjection(): void
+    {
+        $http = new RecordingClient(new Response(200, [], '{"id":8,"excerpt":{"rendered":"Short"}}'));
+        $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+        $record = $site->posts()->get(8, 'view', password: 'secret', excerptLength: 3, fields: ['excerpt']);
+
+        self::assertSame(8, $record->id);
+        self::assertSame('Short', $record->excerpt?->rendered);
+        self::assertNotNull($http->request);
+        parse_str($http->request->getUri()->getQuery(), $sent);
+        self::assertSame([
+            'context' => 'view',
+            'password' => 'secret',
+            'excerpt_length' => '3',
+            '_fields' => ['excerpt', 'id'],
+        ], $sent);
+    }
+
     public function testInvalidIdsAndMalformedResponsesFailWithStableCodes(): void
     {
         $http = new RecordingClient(new Response(200, [], 'true'));

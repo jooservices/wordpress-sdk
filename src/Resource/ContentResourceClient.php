@@ -35,6 +35,28 @@ abstract readonly class ContentResourceClient
     public function page(array $filters = [], int $number = 1): Page
     {
         $raw = (new Paginator($this->executor, $this->route, self::withIdentityField($filters)))->page($number);
+        return $this->typedPage($raw, $filters);
+    }
+
+    /**
+     * Fetch one collection slice with WordPress's complete query surface, including offset.
+     * @param array<string, mixed> $filters
+     * @return Page<ContentRecord>
+     */
+    public function list(array $filters = []): Page
+    {
+        $number = self::requestedPageNumber($filters);
+        $response = $this->executor->request('GET', $this->route, self::withIdentityField($filters));
+        return $this->typedPage(Page::fromResponse($response, $number, $filters), $filters);
+    }
+
+    /**
+     * @param Page<array<array-key, mixed>> $raw
+     * @param array<string, mixed> $filters
+     * @return Page<ContentRecord>
+     */
+    private function typedPage(Page $raw, array $filters): Page
+    {
         $items = [];
         foreach ($raw->items as $item) {
             $items[] = ContentRecord::fromWordPress($item, $this->type);
@@ -49,6 +71,23 @@ abstract readonly class ContentResourceClient
             $raw->previousPage,
             $filters,
         );
+    }
+
+    /** @param array<string, mixed> $filters */
+    private static function requestedPageNumber(array $filters): int
+    {
+        $number = $filters['page'] ?? 1;
+        if (is_string($number) && ctype_digit($number)) {
+            $number = (int) $number;
+        }
+        if (! is_int($number) || $number < 1) {
+            throw new WordPressSdkException(
+                'Page number must be positive.',
+                sdkCode: 'wordpresssdk.pagination.invalid',
+            );
+        }
+
+        return $number;
     }
 
     /** @param array<string, mixed> $filters
@@ -72,9 +111,26 @@ abstract readonly class ContentResourceClient
         return $filters;
     }
 
-    public function get(int $id, string $context = 'view'): ContentRecord
-    {
-        return $this->record($this->executor->request('GET', $this->itemRoute($id), ['context' => $context]));
+    /** @param list<string>|string|null $fields */
+    public function get(
+        int $id,
+        string $context = 'view',
+        ?string $password = null,
+        ?int $excerptLength = null,
+        array | string | null $fields = null,
+    ): ContentRecord {
+        $query = ['context' => $context];
+        if ($password !== null) {
+            $query['password'] = $password;
+        }
+        if ($excerptLength !== null) {
+            $query['excerpt_length'] = $excerptLength;
+        }
+        if ($fields !== null) {
+            $query['_fields'] = $fields;
+        }
+
+        return $this->record($this->executor->request('GET', $this->itemRoute($id), self::withIdentityField($query)));
     }
 
     public function update(int $id, ContentWrite $write): ContentRecord

@@ -108,6 +108,16 @@ try {
         if (count($listed) !== 1 || $listed[0]->id !== $typed->id) {
             throw new RuntimeException('Typed client did not list published content.');
         }
+        $oneShot = $sdk->{$resource}()->list([
+            'include' => [$typed->id], 'offset' => 0, '_fields' => 'title',
+        ]);
+        if (count($oneShot->items) !== 1 || $oneShot->items[0]->id !== $typed->id) {
+            throw new RuntimeException('Typed one-shot list lost the projected content ID.');
+        }
+        $projected = $sdk->{$resource}()->get($typed->id, fields: ['title'], excerptLength: 3);
+        if ($projected->id !== $typed->id || $projected->title?->rendered !== $marker . '-' . $type) {
+            throw new RuntimeException('Typed item read lost the projected title.');
+        }
         $independent = IndependentVerifier::readResource($siteUrl, $user, $password, $resource, $typed->id);
         $field = $independent['content'] ?? null;
         if (! is_array($field) || ($field['raw'] ?? null) !== $content) {

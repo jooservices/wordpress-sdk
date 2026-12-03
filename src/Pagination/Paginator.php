@@ -17,9 +17,9 @@ final readonly class Paginator
         private string $route,
         private array $filters = [],
     ) {
-        if (array_key_exists('page', $filters)) {
+        if (array_key_exists('page', $filters) || array_key_exists('offset', $filters)) {
             throw new WordPressSdkException(
-                'Pass the page number to page().',
+                'Page and offset filters cannot be used with Paginator; pass the page number to page().',
                 sdkCode: 'wordpresssdk.pagination.invalid',
             );
         }

@@ -5,7 +5,7 @@ project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 cd "$project_root"
 
 test_env_file="${WP_TEST_ENV_FILE:-.env.test}"
-compose=(docker compose --env-file "$test_env_file" -f compose.test.yaml)
+compose=()
 
 create_test_env() {
   if [[ -f "$test_env_file" ]]; then
@@ -43,6 +43,7 @@ load_test_env() {
   # shellcheck disable=SC1091
   source "$test_env_file"
   set +a
+  compose=(docker compose --project-name "$WP_TEST_PROJECT" --env-file "$test_env_file" -f compose.test.yaml)
 }
 
 start_site() {

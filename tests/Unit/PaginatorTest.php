@@ -68,11 +68,13 @@ final class PaginatorTest extends TestCase
                 self::assertSame('wordpresssdk.pagination.invalid', $error->errorCode());
             }
         }
-        try {
-            new Paginator($executor, 'wp/v2/posts', ['page' => 2]);
-            self::fail('Expected ambiguous page filter.');
-        } catch (WordPressSdkException $error) {
-            self::assertSame('wordpresssdk.pagination.invalid', $error->errorCode());
+        foreach ([['page' => 2], ['offset' => 1]] as $filters) {
+            try {
+                new Paginator($executor, 'wp/v2/posts', $filters);
+                self::fail('Expected ambiguous pagination filter.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame('wordpresssdk.pagination.invalid', $error->errorCode());
+            }
         }
     }
 }

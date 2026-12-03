@@ -13,7 +13,7 @@ if ($argc !== 4) {
 }
 
 [, $url, $version, $output] = $argv;
-if (! in_array(parse_url($url, PHP_URL_HOST), ['127.0.0.1', 'localhost', '::1'], true)) {
+if (! in_array(parse_url($url, PHP_URL_HOST), ['127.0.0.1', 'localhost', '::1', '[::1]'], true)) {
     fwrite(STDERR, "Ability inventory export is restricted to a disposable loopback WordPress fixture.\n");
     exit(2);
 }

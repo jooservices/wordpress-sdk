@@ -100,6 +100,10 @@ try {
         if ($sdk->{$resource}()->get($typed->id, 'edit')->content?->raw !== $content) {
             throw new RuntimeException('Typed client lost raw block formatting.');
         }
+        $embedded = $sdk->{$resource}()->get($typed->id, 'embed');
+        if ($embedded->id !== $typed->id || $embedded->content !== null || $embedded->title?->rendered === null) {
+            throw new RuntimeException('Typed item embed context did not respect WordPress fields.');
+        }
         $published = $sdk->{$resource}()->update($typed->id, new ContentWrite(status: 'publish'));
         if ($published->status !== 'publish' || ! is_string($published->link)) {
             throw new RuntimeException('Typed client did not publish content.');

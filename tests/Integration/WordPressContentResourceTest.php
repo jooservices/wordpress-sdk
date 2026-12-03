@@ -248,6 +248,10 @@ final class WordPressContentResourceTest extends TestCase
                     additional: ['password' => 'sdk-secret'],
                 ))->id;
                 $ids[] = $protectedId;
+                $withoutPassword = $site->{$resource}()->get($protectedId, fields: ['content', 'excerpt']);
+                self::assertNotNull($withoutPassword->content);
+                self::assertTrue($withoutPassword->content->protected);
+                self::assertSame('', $withoutPassword->content->rendered);
                 $record = $site->{$resource}()->get(
                     $protectedId,
                     'view',
@@ -266,9 +270,112 @@ final class WordPressContentResourceTest extends TestCase
                 );
                 self::assertSame($protectedId, $record->id);
                 self::assertIsArray($raw['excerpt'] ?? null);
-                self::assertSame($raw['excerpt']['rendered'] ?? null, $record->excerpt?->rendered);
+                self::assertNotNull($record->excerpt);
+                self::assertSame($raw['excerpt']['rendered'] ?? null, $record->excerpt->rendered);
+                self::assertStringContainsString('One two three', $record->excerpt->rendered ?? '');
             } finally {
                 foreach ($ids as $id) {
+                    $site->{$resource}()->delete($id, force: true);
+                }
+            }
+        }
+    }
+
+    public function testItemReadContextsExcerptLengthAndProjectionMatchIndependentRest(): void
+    {
+        $fixture = TestWordPress::load();
+        $site = $fixture->client();
+        $markup = '<!-- wp:paragraph --><p>Alpha Beta Gamma Delta Epsilon Zeta Eta Theta</p><!-- /wp:paragraph -->';
+
+        foreach (['posts', 'pages'] as $resource) {
+            $id = null;
+            try {
+                $id = $site->{$resource}()->create(new ContentWrite(
+                    title: 'SDK item contexts ' . bin2hex(random_bytes(4)),
+                    content: $markup,
+                    status: 'publish',
+                ))->id;
+
+                $view = $site->{$resource}()->get($id);
+                self::assertSame($id, $view->id);
+                self::assertNotNull($view->content);
+                self::assertNull($view->content->raw);
+                self::assertStringContainsString('Alpha Beta Gamma', $view->content->rendered ?? '');
+                $independentView = IndependentVerifier::readResource(
+                    $fixture->url,
+                    $fixture->user,
+                    $fixture->password,
+                    $resource,
+                    $id,
+                    ['context' => 'view'],
+                );
+                $viewContent = $independentView['content'] ?? null;
+                self::assertIsArray($viewContent);
+                self::assertArrayNotHasKey('raw', $viewContent);
+                self::assertSame($viewContent['rendered'] ?? null, $view->content->rendered);
+
+                $edit = $site->{$resource}()->get($id, 'edit');
+                self::assertSame($markup, $edit->content?->raw);
+                $independentEdit = IndependentVerifier::readResource(
+                    $fixture->url,
+                    $fixture->user,
+                    $fixture->password,
+                    $resource,
+                    $id,
+                );
+                $editContent = $independentEdit['content'] ?? null;
+                self::assertIsArray($editContent);
+                self::assertSame($markup, $editContent['raw'] ?? null);
+
+                $embed = $site->{$resource}()->get($id, 'embed');
+                self::assertSame($id, $embed->id);
+                self::assertNull($embed->content);
+                self::assertNotNull($embed->title?->rendered);
+                $independentEmbed = IndependentVerifier::readResource(
+                    $fixture->url,
+                    $fixture->user,
+                    $fixture->password,
+                    $resource,
+                    $id,
+                    ['context' => 'embed'],
+                );
+                self::assertArrayNotHasKey('content', $independentEmbed);
+                $embedTitle = $independentEmbed['title'] ?? null;
+                self::assertIsArray($embedTitle);
+                self::assertSame($embedTitle['rendered'] ?? null, $embed->title->rendered);
+
+                $short = $site->{$resource}()->get($id, excerptLength: 3);
+                $independentShort = IndependentVerifier::readResource(
+                    $fixture->url,
+                    $fixture->user,
+                    $fixture->password,
+                    $resource,
+                    $id,
+                    ['context' => 'view', 'excerpt_length' => 3],
+                );
+                $rawExcerpt = $independentShort['excerpt'] ?? null;
+                self::assertIsArray($rawExcerpt);
+                self::assertNotNull($short->excerpt);
+                self::assertSame($rawExcerpt['rendered'] ?? null, $short->excerpt->rendered);
+                self::assertStringContainsString('Alpha Beta Gamma', $short->excerpt->rendered ?? '');
+                self::assertStringNotContainsString('Delta', $short->excerpt->rendered ?? '');
+
+                $projected = $site->{$resource}()->get($id, fields: 'title');
+                $independentProjected = IndependentVerifier::readResource(
+                    $fixture->url,
+                    $fixture->user,
+                    $fixture->password,
+                    $resource,
+                    $id,
+                    ['context' => 'view', '_fields' => 'title,id'],
+                );
+                self::assertSame($id, $projected->id);
+                self::assertNull($projected->status);
+                $projectedTitle = $independentProjected['title'] ?? null;
+                self::assertIsArray($projectedTitle);
+                self::assertSame($projectedTitle['rendered'] ?? null, $projected->title?->rendered);
+            } finally {
+                if (is_int($id)) {
                     $site->{$resource}()->delete($id, force: true);
                 }
             }

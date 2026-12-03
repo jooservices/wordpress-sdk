@@ -60,6 +60,16 @@ final class WordPressContentResourceTest extends TestCase
                 self::assertSame($id, $page->items[0]->id);
                 self::assertSame($markup, $page->items[0]->content?->raw);
 
+                $independentList = IndependentVerifier::listResources(
+                    $fixture->url,
+                    $fixture->user,
+                    $fixture->password,
+                    $resource,
+                    $id,
+                );
+                self::assertCount(1, $independentList);
+                self::assertSame($id, $independentList[0]['id'] ?? null);
+
                 $independent = IndependentVerifier::readResource(
                     $fixture->url,
                     $fixture->user,
@@ -79,10 +89,18 @@ final class WordPressContentResourceTest extends TestCase
                 self::assertIsArray($excerpt);
                 self::assertSame('Replaced SDK title', $title['raw'] ?? null);
                 self::assertSame('Patched SDK excerpt', $excerpt['raw'] ?? null);
+                self::assertSame('publish', $independent['status'] ?? null);
 
                 $deleted = $site->{$resource}()->delete($id, force: true);
                 self::assertTrue($deleted->permanent);
                 self::assertSame($id, $deleted->record->id);
+                self::assertSame(404, IndependentVerifier::resourceStatus(
+                    $fixture->url,
+                    $fixture->user,
+                    $fixture->password,
+                    $resource,
+                    $id,
+                ));
                 $id = null;
             } finally {
                 if (is_int($id)) {
@@ -94,12 +112,20 @@ final class WordPressContentResourceTest extends TestCase
 
     public function testDeleteWithoutForceMovesContentToTrash(): void
     {
-        $site = TestWordPress::load()->client();
+        $fixture = TestWordPress::load();
+        $site = $fixture->client();
         $id = $site->posts()->create(new ContentWrite(title: 'SDK trash ' . bin2hex(random_bytes(5))))->id;
         try {
             $trashed = $site->posts()->delete($id);
             self::assertFalse($trashed->permanent);
             self::assertSame('trash', $trashed->record->status);
+            self::assertSame('trash', IndependentVerifier::readResource(
+                $fixture->url,
+                $fixture->user,
+                $fixture->password,
+                'posts',
+                $id,
+            )['status'] ?? null);
         } finally {
             $site->posts()->delete($id, force: true);
         }
@@ -124,6 +150,10 @@ final class WordPressContentResourceTest extends TestCase
                 'wordpresssdk.validation.failed',
             );
             $this->assertSdkError(
+                static fn() => $anonymous->{$resource}()->page(['context' => 'edit']),
+                'wordpresssdk.auth.unauthorized',
+            );
+            $this->assertSdkError(
                 static fn() => $anonymous->{$resource}()->create(new ContentWrite(title: 'Forbidden')),
                 'wordpresssdk.auth.unauthorized',
             );
@@ -136,6 +166,10 @@ final class WordPressContentResourceTest extends TestCase
                 $this->assertSdkError(
                     static fn() => $anonymous->{$resource}()->get($id, 'edit'),
                     'wordpresssdk.auth.unauthorized',
+                );
+                $this->assertSdkError(
+                    static fn() => $admin->{$resource}()->get($id, 'invalid-context'),
+                    'wordpresssdk.validation.failed',
                 );
                 foreach (['update', 'replace', 'patch'] as $method) {
                     $this->assertSdkError(

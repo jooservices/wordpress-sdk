@@ -103,9 +103,9 @@ def build() -> str:
         prior = reviewed.get((protocol, operation), {})
         for field in FIELDS[4:]:
             row[field] = prior.get(field, row[field])
-        if row["status"] not in ("unmapped", "implemented", "unavailable"):
+        if row["status"] not in ("unmapped", "partial", "implemented", "unavailable"):
             raise ValueError(f"Invalid status for {protocol} {operation}")
-        if row["status"] == "implemented" and not all(row[field] for field in FIELDS[4:9]):
+        if row["status"] in ("partial", "implemented") and not all(row[field] for field in FIELDS[4:9]):
             raise ValueError(f"Missing SDK contract or test evidence for {protocol} {operation}")
         writer.writerow(row)
     return output.getvalue()

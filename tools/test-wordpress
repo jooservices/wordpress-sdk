@@ -13,16 +13,19 @@ create_test_env() {
   fi
 
   umask 077
-  python3 - "$test_env_file" "${WP_TEST_PORT:-18485}" "${WP_TEST_WORDPRESS_IMAGE:-wordpress:php8.5-apache}" "${WP_TEST_PERMALINK_STYLE:-pretty}" <<'PY'
+  python3 - "$test_env_file" "${WP_TEST_PORT:-18485}" "${WP_TEST_WORDPRESS_IMAGE:-wordpress:php8.5-apache}" "${WP_TEST_PERMALINK_STYLE:-pretty}" "${WP_TEST_PROJECT:-joowp-sdk-test}" <<'PY'
 from pathlib import Path
 from secrets import token_urlsafe
+import re
 import sys
 
-path, port, image, permalink_style = sys.argv[1:]
-if not port.isdigit() or permalink_style not in ('pretty', 'plain') or not image.startswith('wordpress:'):
+path, port, image, permalink_style, project = sys.argv[1:]
+if (not port.isdigit() or permalink_style not in ('pretty', 'plain')
+        or not image.startswith('wordpress:') or not re.fullmatch(r'[a-z0-9][a-z0-9_-]*', project)):
     raise SystemExit('Invalid disposable WordPress fixture configuration.')
 
 Path(path).write_text(
+    f'WP_TEST_PROJECT={project}\n'
     f'WP_TEST_PORT={port}\n'
     f'WP_TEST_WORDPRESS_IMAGE={image}\n'
     f'WP_TEST_PERMALINK_STYLE={permalink_style}\n'
@@ -42,8 +45,17 @@ load_test_env() {
 }
 
 start_site() {
+  local requested_project="${WP_TEST_PROJECT:-joowp-sdk-test}"
   create_test_env
+  if ! rg -q '^WP_TEST_PROJECT=' "$test_env_file"; then
+    echo 'Existing test environment has no project marker. Stop that fixture and recreate it before up.' >&2
+    exit 2
+  fi
   load_test_env
+  if [[ "$WP_TEST_PROJECT" != "$requested_project" ]]; then
+    echo 'WP_TEST_PROJECT differs from the existing test environment. Use a separate WP_TEST_ENV_FILE.' >&2
+    exit 2
+  fi
   "${compose[@]}" up -d db wordpress
 
   for attempt in {1..60}; do
@@ -92,11 +104,13 @@ case "${1:-}" in
   up) start_site ;;
   down)
     create_test_env
+    load_test_env
     "${compose[@]}" down --volumes --remove-orphans
     rm -f "$test_env_file"
     ;;
   version)
     create_test_env
+    load_test_env
     "${compose[@]}" run --rm wpcli wp core version
     ;;
   *) echo 'Usage: tools/test-wordpress up|down|version' >&2; exit 2 ;;

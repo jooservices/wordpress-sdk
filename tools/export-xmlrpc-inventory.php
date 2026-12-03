@@ -14,7 +14,7 @@ if ($argc !== 4) {
 
 [, $url, $version, $output] = $argv;
 $parts = parse_url($url);
-if ($parts === false || ! in_array($parts['host'] ?? null, ['127.0.0.1', 'localhost', '::1'], true)) {
+if ($parts === false || ! in_array($parts['host'] ?? null, ['127.0.0.1', 'localhost', '::1', '[::1]'], true)) {
     fwrite(STDERR, "Inventory export is restricted to a disposable loopback WordPress fixture.\n");
     exit(2);
 }

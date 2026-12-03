@@ -127,4 +127,16 @@ final class RequestExecutorTest extends TestCase
             }
         }
     }
+
+    public function testQueryStyleRestRootKeepsRouteAndAdditionalParameters(): void
+    {
+        $http = new RecordingClient(new Response(200, [], '{}'));
+        (new RequestExecutor('https://example.test/?rest_route=/', $http))
+            ->request('GET', 'wp/v2/posts', ['page' => 2]);
+
+        self::assertSame(
+            'https://example.test/?rest_route=/wp/v2/posts&page=2',
+            (string) $http->request?->getUri(),
+        );
+    }
 }

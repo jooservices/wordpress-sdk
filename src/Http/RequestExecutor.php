@@ -28,15 +28,17 @@ final readonly class RequestExecutor
     public function request(string $method, string $route, array $query = [], ?array $body = null): RestResponse
     {
         if (
-            ! preg_match('~^[a-zA-Z0-9_./-]+$~', $route)
-            || str_contains($route, '..') || str_starts_with($route, '/')
+            $route !== '' && (
+                ! preg_match('~^[a-zA-Z0-9_./-]+$~', $route)
+                || str_contains($route, '..') || str_starts_with($route, '/')
+            )
         ) {
             throw new WordPressSdkException('Invalid REST route.', sdkCode: 'wordpresssdk.route.invalid');
         }
 
         $uri = $this->restRoot . $route;
         if ($query !== []) {
-            $uri .= '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+            $uri .= (str_contains($uri, '?') ? '&' : '?') . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
         }
 
         $request = $this->factory->createRequest(strtoupper($method), $uri)

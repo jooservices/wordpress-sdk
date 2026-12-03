@@ -1,10 +1,10 @@
 # JOOservices WordPress SDK
 
-Standalone PHP 8.5 package for applications that talk to WordPress over its REST API. It does not load WordPress or connect to its database. The project is developed under [JOOWP-1](https://jooservices.atlassian.net/browse/JOOWP-1) and is licensed under MIT.
+Standalone PHP 8.5 package for applications that talk to WordPress through its externally callable APIs. It does not load WordPress or connect to its database. The project is developed under [JOOWP-1](https://jooservices.atlassian.net/browse/JOOWP-1) and is licensed under MIT.
 
 This SDK is independent of the separate JOOservices WordPress Core framework project. References to WordPress built-in REST routes mean APIs shipped by WordPress itself.
 
-The current foundation exposes a site client, application password authentication, a generic JSON request method, a response DTO, and categorized exceptions. Resource-specific APIs are still being developed. Do not treat this foundation as a complete WordPress API implementation.
+The current foundation exposes a REST site client, application password authentication, a generic JSON request method, a response DTO, and categorized exceptions. Resource-specific REST APIs, the WordPress Abilities API and XML-RPC are still being developed. Do not treat this foundation as a complete WordPress API implementation.
 
 ```bash
 composer require jooservices/wordpress-sdk
@@ -22,7 +22,7 @@ foreach ($posts->data as $post) {
 }
 ```
 
-The site must expose pretty REST routes at `/wp-json/`. Use HTTPS for real sites. `allowHttp: true` exists for disposable local tests only. Store application passwords outside source control. WordPress permissions and installed plugins determine which routes are available.
+The application-password factory discovers the site's REST root, including plain-permalink `?rest_route=/` installations. Use HTTPS for real sites. `allowHttp: true` exists for disposable local tests only. Store application passwords outside source control. WordPress permissions and installed plugins determine which routes are available.
 
 ## Documentation
 

@@ -1,6 +1,6 @@
 # Consumer guide
 
-Install with Composer on PHP 8.5 or newer. The current client expects `/wp-json/` and does not yet discover alternative REST roots.
+Install with Composer on PHP 8.5 or newer. `withApplicationPassword()` discovers the site REST root through the WordPress `Link` header. It works with both `/wp-json/` and `?rest_route=/` sites. The plain constructor accepts a PSR-18 client and uses the conventional `/wp-json/` root unless the `SiteConfig` is given a discovered root.
 
 ```php
 use JOOservices\WordPressSdk\Configuration\SiteConfig;

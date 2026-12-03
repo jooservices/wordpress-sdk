@@ -3,4 +3,4 @@ parameters:
     paths:
         - src
         - tests
-    tmpDir: build/phpstan
+    tmpDir: /tmp/joowp-sdk-phpstan

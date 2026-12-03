@@ -40,4 +40,19 @@ final class SiteConfigTest extends TestCase
         $this->expectException(InvalidArgumentException::class);
         new SiteConfig('/relative');
     }
+
+    public function testDiscoveredPlainPermalinkRootIsAcceptedOnSameOrigin(): void
+    {
+        $config = new SiteConfig('https://example.test/blog');
+        $discovered = $config->withDiscoveredRestRoot('https://example.test/blog/?rest_route=/');
+
+        self::assertSame('https://example.test/blog/?rest_route=/', $discovered->restRoot);
+        self::assertSame('https://example.test/blog/wp-json/', $config->restRoot);
+    }
+
+    public function testCrossOriginRestRootIsRejectedBeforeCredentialsAreUsed(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        (new SiteConfig('https://example.test'))->withDiscoveredRestRoot('https://other.test/wp-json/');
+    }
 }

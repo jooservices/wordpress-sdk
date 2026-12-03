@@ -8,6 +8,7 @@ use JOOservices\Client\Client\ClientBuilder;
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
 use JOOservices\WordPressSdk\Dto\RestResponse;
 use JOOservices\WordPressSdk\Http\RequestExecutor;
+use JOOservices\WordPressSdk\Http\RestRootLocator;
 use Psr\Http\Client\ClientInterface;
 
 final readonly class SiteClient
@@ -28,7 +29,14 @@ final readonly class SiteClient
             ->withBasicAuth($username, $applicationPassword)
             ->build();
 
-        return new self($config, $http);
+        return self::withDiscovery($config, $http);
+    }
+
+    public static function withDiscovery(SiteConfig $config, ClientInterface $http): self
+    {
+        $root = (new RestRootLocator($http))->locate($config->siteUrl);
+
+        return new self($config->withDiscoveredRestRoot($root), $http);
     }
 
     /**

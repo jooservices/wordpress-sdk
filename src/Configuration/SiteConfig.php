@@ -9,10 +9,12 @@ use InvalidArgumentException;
 final readonly class SiteConfig
 {
     public string $restRoot;
+    public string $siteUrl;
 
     public function __construct(
         string $siteUrl,
         public bool $allowHttp = false,
+        ?string $discoveredRestRoot = null,
     ) {
         $parts = parse_url($siteUrl);
         if ($parts === false || ! isset($parts['scheme'], $parts['host'])) {
@@ -30,6 +32,28 @@ final readonly class SiteConfig
             throw new InvalidArgumentException('The site URL cannot contain credentials, query, or fragment.');
         }
 
-        $this->restRoot = rtrim($siteUrl, '/') . '/wp-json/';
+        $this->siteUrl = rtrim($siteUrl, '/');
+        if ($discoveredRestRoot !== null && ! self::sameOrigin($this->siteUrl, $discoveredRestRoot)) {
+            throw new InvalidArgumentException('The discovered REST root must use the site origin.');
+        }
+        $this->restRoot = $discoveredRestRoot ?? $this->siteUrl . '/wp-json/';
+    }
+
+    public function withDiscoveredRestRoot(string $restRoot): self
+    {
+        return new self($this->siteUrl, $this->allowHttp, $restRoot);
+    }
+
+    private static function sameOrigin(string $siteUrl, string $restRoot): bool
+    {
+        $expected = parse_url($siteUrl);
+        $actual = parse_url($restRoot);
+
+        return $expected !== false && $actual !== false
+            && isset($expected['scheme'], $expected['host'], $actual['scheme'], $actual['host'])
+            && strtolower($actual['scheme']) === strtolower($expected['scheme'])
+            && strtolower($actual['host']) === strtolower($expected['host'])
+            && ($actual['port'] ?? null) === ($expected['port'] ?? null)
+            && ! isset($actual['user']) && ! isset($actual['pass']) && ! isset($actual['fragment']);
     }
 }

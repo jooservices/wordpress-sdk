@@ -29,5 +29,6 @@ The site must expose pretty REST routes at `/wp-json/`. Use HTTPS for real sites
 - [Architecture](docs/architecture.md)
 - [Contributing](docs/contributing.md)
 - [Testing](docs/testing.md)
+- [Compatibility decision](docs/decisions/0001-compatibility.md)
 
 The [delivery plan](https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24805448/SDK+Delivery+Plan+and+Decisions) tracks the planned phases. The documentation here describes implemented behavior unless explicitly marked as planned.

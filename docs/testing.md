@@ -12,3 +12,5 @@ tools/test-wordpress down
 `make precheck` validates Composer, checks syntax/static types/style and runs unit tests. `make verify` adds dependency audit, PHPUnit unit/integration/smoke tests with per-file line coverage, and a consumer E2E. The E2E copies the package through a Composer path repository into a temporary PHP project, creates a Gutenberg-formatted draft via SDK, reads it independently through WordPress REST, compares raw and rendered content, then deletes the draft. It verifies stored API content; a browser-rendered page assertion is still planned.
 
 The coverage gate currently enforces 100% lines for every production file. It does not yet measure branches. A green foundation suite does not imply the planned resource families are implemented.
+
+The [compatibility decision](decisions/0001-compatibility.md) covers the latest stable WordPress feature release and two predecessors. CI currently proves only the latest branch; older-branch verification remains a release gate.

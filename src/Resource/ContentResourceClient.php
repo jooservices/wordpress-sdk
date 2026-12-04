@@ -12,7 +12,7 @@ use JOOservices\WordPressSdk\Dto\ApiResponse;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\SiteClient;
 
-/** Shared REST workflow for the two built-in content resources. */
+/** Shared REST workflow for built-in and discovered content resources. */
 abstract readonly class ContentResourceClient
 {
     protected function __construct(
@@ -20,6 +20,16 @@ abstract readonly class ContentResourceClient
         private string $route,
         private string $type,
     ) {
+    }
+
+    public function revisions(int $parent): RevisionsClient
+    {
+        return new RevisionsClient($this->site, $this->route, $parent);
+    }
+
+    public function autosaves(int $parent): AutosavesClient
+    {
+        return new AutosavesClient($this->site, $this->route, $parent);
     }
 
     public function create(ContentWrite $write): ContentRecord

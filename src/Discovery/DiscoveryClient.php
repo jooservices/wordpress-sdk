@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace JOOservices\WordPressSdk\Discovery;
 
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
+use JOOservices\WordPressSdk\Dto\PostTypeRoute;
 use JOOservices\WordPressSdk\SiteClient;
 use JsonException;
 use stdClass;
@@ -45,7 +46,19 @@ final readonly class DiscoveryClient
 
     public function options(string $route): RouteOptions
     {
-        $data = self::decode($this->site->request('OPTIONS', $route)->body);
+        $body = $this->site->request('OPTIONS', $route)->body;
+        try {
+            $data = json_decode($body, false, 512, JSON_THROW_ON_ERROR);
+        } catch (JsonException) {
+            throw self::invalid();
+        }
+        // WordPress returns HTTP 200 with [] for OPTIONS on an unregistered route.
+        if ($data === []) {
+            return new RouteOptions($route, [], []);
+        }
+        if (! $data instanceof stdClass) {
+            throw self::invalid();
+        }
         $methods = self::methods($data->methods ?? null);
         $schema = $data->schema ?? null;
         if ($schema !== null && ! $schema instanceof stdClass) {
@@ -53,6 +66,26 @@ final readonly class DiscoveryClient
         }
 
         return new RouteOptions($route, $methods, $schema === null ? [] : self::objectMap($schema));
+    }
+
+    public function postType(string $slug): PostTypeRoute
+    {
+        if (preg_match('~^[a-z0-9_-]{1,20}$~D', $slug) !== 1) {
+            throw new WordPressSdkException('Invalid post type key.', sdkCode: 'wordpresssdk.request.invalid');
+        }
+        $response = $this->site->read('wp/v2/types/' . $slug);
+        if (! is_array($response->data) || array_is_list($response->data)) {
+            throw self::invalid();
+        }
+        $type = PostTypeRoute::fromWordPress($response->data, $slug);
+        if (! in_array('GET', $this->options($type->route)->methods, true)) {
+            throw new WordPressSdkException(
+                'The post type REST collection is unavailable.',
+                sdkCode: 'wordpresssdk.route.unavailable',
+            );
+        }
+
+        return $type;
     }
 
     public function capabilities(): CapabilitySnapshot

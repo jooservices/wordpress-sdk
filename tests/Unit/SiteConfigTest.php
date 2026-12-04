@@ -30,6 +30,12 @@ final class SiteConfigTest extends TestCase
         self::assertSame('http://localhost:8080/wp-json/', (new SiteConfig('http://localhost:8080', true))->restRoot);
     }
 
+    public function testHttpOptInCannotSendCredentialsToRemoteHost(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        new SiteConfig('http://example.test', allowHttp: true);
+    }
+
     public function testCredentialsInSiteUrlAreRejected(): void
     {
         $this->expectException(InvalidArgumentException::class);

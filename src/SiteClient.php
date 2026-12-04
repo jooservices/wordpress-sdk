@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace JOOservices\WordPressSdk;
 
-use JOOservices\Client\Contracts\TransportInterface;
+use JOOservices\WordPressSdk\Auth\CredentialProvider;
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
 use JOOservices\WordPressSdk\Discovery\SiteDiscovery;
 use JOOservices\WordPressSdk\Dto\RestResponse;
@@ -31,9 +31,17 @@ final readonly class SiteClient
         SiteConfig $config,
         string $username,
         string $applicationPassword,
-        ?TransportInterface $transport = null,
     ): self {
-        $http = (new AuthenticatedClientFactory())->create($config, $username, $applicationPassword, $transport);
+        $http = (new AuthenticatedClientFactory())->createFromPassword($config, $username, $applicationPassword);
+
+        return self::withDiscovery($config, $http);
+    }
+
+    public static function withCredentialProvider(
+        SiteConfig $config,
+        CredentialProvider $provider,
+    ): self {
+        $http = (new AuthenticatedClientFactory())->create($config, $provider);
 
         return self::withDiscovery($config, $http);
     }

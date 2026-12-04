@@ -13,6 +13,23 @@ $response = $client->request('GET', 'wp/v2/posts', ['per_page' => 5]);
 
 Get the application password from a secret store or environment. The account needs the WordPress capability for each operation. For a disposable local fixture only, use `new SiteConfig('http://127.0.0.1:18485', allowHttp: true)`.
 
+For credentials that rotate while the client is running, implement `CredentialProvider::credentials()` and use `SiteClient::withCredentialProvider($config, $provider)`. Return `['username' => $name, 'password' => $applicationPassword]`; the provider is called for each request. Keep the secret in your own secret store and avoid logging the returned array. `withApplicationPassword()` is the convenience method for a fixed credential pair. The SDK never puts authentication credentials into `SiteConfig` or its DTOs. A WordPress API that issues an application password can return that newly issued secret as response data; treat that specific API response as sensitive and do not serialize it to logs.
+
+```php
+use JOOservices\WordPressSdk\Auth\CredentialProvider;
+
+$provider = new class implements CredentialProvider {
+    public function credentials(): array
+    {
+        return [
+            'username' => getenv('WP_USER') ?: '',
+            'password' => getenv('WP_APPLICATION_PASSWORD') ?: '',
+        ];
+    }
+};
+$client = SiteClient::withCredentialProvider(new SiteConfig('https://example.com'), $provider);
+```
+
 `SiteConfig` is immutable and scoped to one site. The application-password factory uses a 30-second total timeout and a 10-second connection timeout by default. Set `timeoutSeconds` and `connectTimeout` to positive finite values for a slower or faster site. Requests are not retried by default. To retry transient 408, 425, 429 and 5xx responses, set `retryAttempts` above one; only GET, HEAD and OPTIONS are eligible. POST, PUT, PATCH and DELETE are never retried automatically. Each request carries a random `X-Correlation-ID`; SDK error context includes the same ID as `request_id` so a failure can be matched to server logs without exposing the URL or credentials.
 
 ```php
@@ -20,6 +37,8 @@ $config = new SiteConfig('https://example.com', timeoutSeconds: 15.0, connectTim
 ```
 
 The application-password factory disables automatic redirects so credentials and request bodies cannot be forwarded to a redirected origin or downgraded to HTTP. If you inject your own PSR-18 client through the constructor or `withDiscovery()`, configure it to reject redirects and preserve TLS verification. An HTTP error keeps its status category even when a proxy returns HTML instead of WordPress JSON; the response body is not copied into the exception message. Transport and REST-root discovery failures expose stable SDK error codes without chaining the raw transport exception: some PSR-18 implementations include URL, query or Authorization data in their error message. Use the transport's own protected diagnostics when the underlying connection detail is needed.
+
+The application-password signer refuses to attach Authorization to a request outside the configured site's origin. Plain HTTP is permitted only when explicitly opted in for `localhost`, `127.0.0.1` or `[::1]` disposable fixtures. Invalid credentials fail with a generic message; a credential-provider exception is converted to `wordpresssdk.auth.providerfailed` without chaining its potentially sensitive cause. WordPress 401 and 403 remain distinct as `wordpresssdk.auth.unauthorized` and `wordpresssdk.auth.forbidden`.
 
 `request()` accepts a relative REST route, scalar or nested-array query values, and an optional array JSON body. Nested filters such as `include` and advanced taxonomy terms are encoded as WordPress-style bracketed query keys. Objects, resources, non-finite floats and query nesting deeper than 32 levels fail before any network request. It returns `RestResponse` (an `ApiResponse`) with `status`, decoded JSON `data`, `headers`, `total()` and `totalPages()`. `data` can be an object array, list, scalar or `null`; validate the shape before reading resource fields. An empty HTTP body becomes `[]`. Header names are case insensitive. It throws `WordPressSdkException` for invalid routes or bodies, transport failures, invalid JSON and HTTP errors. Inspect `errorCode()` for the stable category. Gutenberg block markup is passed in the body and preserved by JSON encoding.
 

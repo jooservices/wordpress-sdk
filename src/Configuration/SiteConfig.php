@@ -51,6 +51,11 @@ final readonly class SiteConfig
         );
     }
 
+    public function isSameOrigin(string $url): bool
+    {
+        return self::sameOrigin($this->siteUrl, $url);
+    }
+
     private static function sameOrigin(string $siteUrl, string $restRoot): bool
     {
         $expected = parse_url($siteUrl);
@@ -72,6 +77,13 @@ final readonly class SiteConfig
             throw new InvalidArgumentException(
                 'HTTPS is required unless HTTP is explicitly enabled for a disposable test site.',
             );
+        }
+
+        if (
+            $scheme === 'http'
+            && ! in_array(strtolower((string) $parts['host']), ['localhost', '127.0.0.1', '[::1]'], true)
+        ) {
+            throw new InvalidArgumentException('HTTP is allowed only for a loopback test site.');
         }
 
         if (isset($parts['user']) || isset($parts['pass']) || isset($parts['query']) || isset($parts['fragment'])) {

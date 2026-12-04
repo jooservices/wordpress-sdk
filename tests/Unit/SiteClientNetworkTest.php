@@ -11,6 +11,7 @@ use JOOservices\Client\Testing\HttpFakeRegistry;
 use JOOservices\Client\Testing\TestResponseSequence;
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
+use JOOservices\WordPressSdk\Http\AuthenticatedClientFactory;
 use JOOservices\WordPressSdk\SiteClient;
 use JOOservices\WordPressSdk\Tests\Fixtures\RecordingClient;
 use Nyholm\Psr7\Response;
@@ -47,17 +48,19 @@ final class SiteClientNetworkTest extends TestCase
             ->push(new Response(503, [], '{"code":"server_busy"}'))
             ->push(new Response(200, [], '[]')));
 
-        $client = SiteClient::withApplicationPassword(
-            new SiteConfig(
-                'https://example.test/blog',
-                timeoutSeconds: 4.0,
-                connectTimeout: 2.0,
-                retryAttempts: 2,
-            ),
+        $config = new SiteConfig(
+            'https://example.test/blog',
+            timeoutSeconds: 4.0,
+            connectTimeout: 2.0,
+            retryAttempts: 2,
+        );
+        $http = (new AuthenticatedClientFactory())->createFromPassword(
+            $config,
             'tester',
             'application-password',
             self::fakeTransport($fakes),
         );
+        $client = SiteClient::withDiscovery($config, $http);
         self::assertSame([], $client->request('GET', 'wp/v2/posts')->data);
         $recorded = $fakes->recorded();
         self::assertCount(3, $recorded);
@@ -80,12 +83,14 @@ final class SiteClientNetworkTest extends TestCase
         $fakes->respond('POST', 'https://example.test/wp-json/wp/v2/posts', (new TestResponseSequence())
             ->push(new Response(503, [], '{"code":"server_busy"}'))
             ->push(new Response(200, [], '{}')));
-        $client = SiteClient::withApplicationPassword(
-            new SiteConfig('https://example.test', retryAttempts: 3),
+        $config = new SiteConfig('https://example.test', retryAttempts: 3);
+        $http = (new AuthenticatedClientFactory())->createFromPassword(
+            $config,
             'tester',
             'application-password',
             self::fakeTransport($fakes),
         );
+        $client = SiteClient::withDiscovery($config, $http);
 
         try {
             $client->request('POST', 'wp/v2/posts', body: ['title' => 'Test']);

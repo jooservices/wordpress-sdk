@@ -26,7 +26,7 @@ make verify
 tools/test-wordpress down
 ```
 
-`make verify` runs the local security, workflow, coverage, inventory and consumer gates. CI uses its own job boundaries so the PHP consumer containers do not need to run Docker scanners from inside a container. To test a specific WordPress release, set `WP_TEST_ENV_FILE`, `WP_TEST_PORT`, `WP_TEST_PROJECT` and `WP_TEST_WORDPRESS_IMAGE` when starting its fixture, then pass `WP_TEST_ENV_FILE` to the test command. A fixture records its project name in its ignored environment file; `up` refuses a project mismatch before reusing its application password. Legacy fixture files without this marker must be stopped and recreated. See `tools/test-wordpress` and [testing.md](testing.md).
+`make verify` runs the local security, workflow, coverage, inventory and consumer gates. CI uses its own job boundaries so the PHP consumer containers do not need to run Docker scanners from inside a container. The CI workflow also accepts `workflow_dispatch` for a manually selected branch when a pull-request synchronization event is delayed; the PR guard remains tied to the pull-request event and must still pass separately. To test a specific WordPress release, set `WP_TEST_ENV_FILE`, `WP_TEST_PORT`, `WP_TEST_PROJECT` and `WP_TEST_WORDPRESS_IMAGE` when starting its fixture, then pass `WP_TEST_ENV_FILE` to the test command. A fixture records its project name in its ignored environment file; `up` refuses a project mismatch before reusing its application password. Legacy fixture files without this marker must be stopped and recreated. See `tools/test-wordpress` and [testing.md](testing.md).
 
 ## Branch and release controls
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
 use JOOservices\WordPressSdk\Discovery\AccessStatus;
+use JOOservices\WordPressSdk\Dto\ContentWrite;
 use JOOservices\WordPressSdk\Dto\RawRenderedField;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\Security\ApplicationPassword;
@@ -68,6 +69,57 @@ function expectAuthCode(SiteClient $client, string $code): void
         requireConsumer($error->errorCode() === $code, 'unexpected auth failure code');
     }
 }
+/** @return array<array-key, mixed> */
+function independentContentRead(
+    string $siteUrl,
+    string $user,
+    string $password,
+    string $resource,
+    ?int $id = null,
+    array $query = [],
+): array {
+    requireConsumer(in_array($resource, ['posts', 'pages'], true), 'invalid independent resource');
+    $route = '/wp-json/wp/v2/' . $resource . ($id !== null ? '/' . $id : '');
+    $url = $siteUrl . $route;
+    if ($query !== []) {
+        $url .= '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
+    }
+    $handle = curl_init($url);
+    requireConsumer($handle !== false, 'independent REST client missing');
+    curl_setopt_array($handle, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPAUTH => CURLAUTH_BASIC,
+        CURLOPT_USERPWD => $user . ':' . $password,
+        CURLOPT_TIMEOUT => 10,
+    ]);
+    $body = curl_exec($handle);
+    $status = curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
+    requireConsumer(is_string($body) && $status === 200, 'independent REST read failed');
+    $data = json_decode($body, true, 512, JSON_THROW_ON_ERROR);
+    requireConsumer(is_array($data), 'independent REST response is malformed');
+
+    return $data;
+}
+function independentPublicHtml(string $siteUrl, string $link): string
+{
+    $site = parse_url($siteUrl);
+    $target = parse_url($link);
+    requireConsumer(
+        is_array($site) && is_array($target)
+        && ($site['scheme'] ?? null) === ($target['scheme'] ?? null)
+        && ($site['host'] ?? null) === ($target['host'] ?? null)
+        && ($site['port'] ?? null) === ($target['port'] ?? null),
+        'public URL is outside the disposable WordPress origin',
+    );
+    $handle = curl_init($link);
+    requireConsumer($handle !== false, 'independent public client missing');
+    curl_setopt_array($handle, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10]);
+    $body = curl_exec($handle);
+    $status = curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
+    requireConsumer(is_string($body) && $status === 200, 'independent public view failed');
+
+    return $body;
+}
 $config = new SiteConfig($url, allowHttp: true);
 $admin = new SiteClient($config, credentials: new ApplicationPassword('joowp13_admin', $credentials['admin']));
 $subscriber = new SiteClient($config, credentials: new ApplicationPassword('joowp13_subscriber', $credentials['subscriber']));
@@ -92,6 +144,7 @@ requireConsumer((new SiteClient($config))->discovery()->probeRead('wp/v2/users/m
 $content = '<!-- wp:paragraph --><p>JOOWP-13 Tiếng Việt <strong>formatted</strong></p><!-- /wp:paragraph -->';
 $postId = null;
 $secondPostId = null;
+$typedIds = [];
 try {
     $created = $admin->request('POST', 'wp/v2/posts', [], [
         'status' => 'draft', 'title' => 'JOOWP-13 SDK consumer smoke', 'content' => $content,
@@ -141,6 +194,66 @@ try {
     } catch (WordPressSdkException $error) {
         requireConsumer($error->errorCode() === 'wordpresssdk.validation.failed', 'invalid status category');
     }
+    foreach (['posts' => 'post', 'pages' => 'page'] as $resource => $type) {
+        $client = $admin->{$resource}();
+        $created = $client->create(new ContentWrite(
+            title: 'JOOWP-15 ' . $type . ' ' . bin2hex(random_bytes(4)),
+            content: $content,
+            status: 'draft',
+        ));
+        $typedIds[$resource] = $created->id;
+        requireConsumer($created->type === $type && $created->status === 'draft', 'typed draft create failed');
+        $edit = $client->get($created->id, 'edit');
+        requireConsumer($edit->content?->raw === $content, 'typed edit read lost raw Gutenberg markup');
+        $view = $client->get($created->id, 'view');
+        requireConsumer($view->content?->raw === null && is_string($view->content?->rendered), 'typed view context failed');
+        $embed = $client->get($created->id, 'embed');
+        requireConsumer($embed->id === $created->id && $embed->content === null, 'typed embed context failed');
+        $independent = independentContentRead($url, 'joowp13_admin', $credentials['admin'], $resource, $created->id, ['context' => 'edit']);
+        requireConsumer(($independent['content']['raw'] ?? null) === $content, 'independent REST lost raw Gutenberg markup');
+        $draftPage = $client->page(['include' => [$created->id], 'status' => 'draft', 'context' => 'edit']);
+        requireConsumer(count($draftPage->items) === 1 && $draftPage->items[0]->id === $created->id, 'typed draft page failed');
+        $published = $client->update($created->id, new ContentWrite(status: 'publish'));
+        requireConsumer($published->status === 'publish' && is_string($published->link), 'typed publish failed');
+        $listed = $client->list(['include' => [$created->id], 'offset' => 0, '_fields' => 'title']);
+        requireConsumer(count($listed->items) === 1 && $listed->items[0]->id === $created->id, 'typed projected list failed');
+        $independentList = independentContentRead($url, 'joowp13_admin', $credentials['admin'], $resource, query: ['include' => [$created->id]]);
+        requireConsumer(($independentList[0]['id'] ?? null) === $created->id, 'independent REST list failed');
+        $public = independentPublicHtml($url, $published->link);
+        requireConsumer(str_contains($public, '<strong>formatted</strong>'), 'public view lost formatting');
+        $replaced = $client->replace($created->id, new ContentWrite(title: 'JOOWP-15 replaced'));
+        requireConsumer($replaced->title?->raw === 'JOOWP-15 replaced', 'typed PUT failed');
+        $patchContent = '<!-- wp:paragraph --><p>JOOWP-15 changed <em>Gutenberg</em></p><!-- /wp:paragraph -->';
+        $patched = $client->patch($created->id, new ContentWrite(content: ['raw' => $patchContent]));
+        requireConsumer($patched->content?->raw === $patchContent, 'typed PATCH lost changed raw markup');
+        $patchedRaw = independentContentRead($url, 'joowp13_admin', $credentials['admin'], $resource, $created->id, ['context' => 'edit']);
+        $patchedField = $patchedRaw['content'] ?? null;
+        requireConsumer(
+            is_array($patchedField) && ($patchedField['raw'] ?? null) === $patchContent,
+            'independent REST lost changed PATCH content',
+        );
+        $trashed = $client->delete($created->id);
+        requireConsumer(! $trashed->permanent && $trashed->record->status === 'trash', 'typed Trash failed');
+        $trashRaw = independentContentRead($url, 'joowp13_admin', $credentials['admin'], $resource, $created->id, ['context' => 'edit']);
+        requireConsumer(($trashRaw['status'] ?? null) === 'trash', 'independent REST did not find Trash state');
+        $deleted = $client->delete($created->id, force: true);
+        requireConsumer($deleted->permanent && $deleted->record->id === $created->id, 'typed permanent delete failed');
+        unset($typedIds[$resource]);
+    }
+    foreach (['posts', 'pages'] as $resource) {
+        try {
+            $subscriber->{$resource}()->create(new ContentWrite(title: 'Must not create', status: 'draft'));
+            throw new RuntimeException('consumer: typed subscriber write succeeded');
+        } catch (WordPressSdkException $error) {
+            requireConsumer($error->errorCode() === 'wordpresssdk.auth.forbidden', 'typed permission error category');
+        }
+        try {
+            $admin->{$resource}()->create(new ContentWrite(status: 'invalid-sdk-status'));
+            throw new RuntimeException('consumer: typed invalid status succeeded');
+        } catch (WordPressSdkException $error) {
+            requireConsumer($error->errorCode() === 'wordpresssdk.validation.failed', 'typed validation error category');
+        }
+    }
     expectAuthCode($subscriber, 'wordpresssdk.auth.forbidden');
     expectAuthCode(new SiteClient($config), 'wordpresssdk.auth.unauthorized');
     expectAuthCode(
@@ -148,6 +261,9 @@ try {
         'wordpresssdk.auth.unauthorized',
     );
 } finally {
+    foreach ($typedIds as $resource => $id) {
+        $admin->{$resource}()->delete($id, force: true);
+    }
     if (is_int($secondPostId)) {
         $admin->request('DELETE', 'wp/v2/posts/' . $secondPostId, ['force' => true]);
     }
@@ -155,4 +271,4 @@ try {
         $admin->request('DELETE', 'wp/v2/posts/' . $postId, ['force' => true]);
     }
 }
-echo "consumer: SDK discovery/auth/response/pagination/errors/write/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages CRUD/format/cleanup passed via installed Composer package\n";

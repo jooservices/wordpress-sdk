@@ -235,6 +235,19 @@ try {
     if (! is_array($publishedContent) || ($publishedContent['raw'] ?? null) !== 'Second book version') {
         throw new RuntimeException('Autosave unexpectedly changed published custom type content.');
     }
+    $deletedRevision = $books->revisions($bookId)->delete($revision->id);
+    if (
+        ! $deletedRevision->deleted || $deletedRevision->previous->id !== $revision->id
+        || IndependentVerifier::contentRouteStatus(
+            $siteUrl,
+            $user,
+            $password,
+            'sdk/v1/library-items/' . $bookId . '/revisions',
+            $revision->id,
+        ) !== 404
+    ) {
+        throw new RuntimeException('Consumer could not verify custom type revision deletion.');
+    }
 
     echo "Consumer package install, typed CRUD, history, custom type, independent REST and public view: OK\n";
 } finally {

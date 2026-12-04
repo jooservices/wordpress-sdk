@@ -28,3 +28,22 @@ add_action('init', static function (): void {
         'autosave_rest_controller_class' => false,
     ]);
 });
+
+// Test-only capability policy: prove the REST revision DELETE success path for sdk_book.
+add_filter('map_meta_cap', static function (array $caps, string $cap, int $userId, array $args): array {
+    if ($cap !== 'delete_post' || ! isset($args[0])) {
+        return $caps;
+    }
+
+    $revision = get_post((int) $args[0]);
+    if ($revision === null || $revision->post_type !== 'revision') {
+        return $caps;
+    }
+
+    $parent = get_post($revision->post_parent);
+    if ($parent === null || $parent->post_type !== 'sdk_book') {
+        return $caps;
+    }
+
+    return user_can($userId, 'delete_post', $parent->ID) ? ['exist'] : $caps;
+}, 10, 4);

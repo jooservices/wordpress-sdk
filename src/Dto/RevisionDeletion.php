@@ -9,8 +9,10 @@ use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 
 final class RevisionDeletion extends Dto
 {
-    private function __construct(public readonly RevisionRecord $previous)
-    {
+    private function __construct(
+        public readonly bool $deleted,
+        public readonly RevisionRecord $previous,
+    ) {
     }
 
     /** @param array<array-key, mixed> $data */
@@ -23,6 +25,6 @@ final class RevisionDeletion extends Dto
             );
         }
 
-        return new self(RevisionRecord::fromWordPress($data['previous'], $parent));
+        return new self(true, RevisionRecord::fromWordPress($data['previous'], $parent));
     }
 }

@@ -77,14 +77,20 @@ final class WordPressHistoryTest extends TestCase
                     self::assertSame('Autosaved version', $autosaveContent['raw'] ?? null);
                     self::assertSame('Second version', $client->get($id, 'edit')->content?->raw);
 
-                    try {
-                        $client->revisions($id)->delete($revision->id);
-                        self::fail('WordPress unexpectedly allowed this fixture identity to delete a revision.');
-                    } catch (WordPressSdkException $error) {
-                        self::assertSame('wordpresssdk.auth.forbidden', $error->errorCode());
-                        self::assertSame('rest_cannot_delete', $error->getContext()['wp_code'] ?? null);
+                    if ($type === 'sdk_book') {
+                        $deleted = $client->revisions($id)->delete($revision->id);
+                        self::assertTrue($deleted->deleted);
+                        self::assertSame($revision->id, $deleted->previous->id);
+                    } else {
+                        try {
+                            $client->revisions($id)->delete($revision->id);
+                            self::fail('WordPress unexpectedly allowed default revision deletion.');
+                        } catch (WordPressSdkException $error) {
+                            self::assertSame('wordpresssdk.auth.forbidden', $error->errorCode());
+                            self::assertSame('rest_cannot_delete', $error->getContext()['wp_code'] ?? null);
+                        }
                     }
-                    self::assertSame(200, IndependentVerifier::contentRouteStatus(
+                    self::assertSame($type === 'sdk_book' ? 404 : 200, IndependentVerifier::contentRouteStatus(
                         $fixture->url,
                         $fixture->user,
                         $fixture->password,

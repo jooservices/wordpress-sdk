@@ -28,6 +28,7 @@ use JOOservices\WordPressSdk\Resource\TagsClient;
 use JOOservices\WordPressSdk\Resource\TaxonomiesClient;
 use JOOservices\WordPressSdk\Resource\PostTypesClient;
 use JOOservices\WordPressSdk\Resource\StatusesClient;
+use JOOservices\WordPressSdk\Resource\TaxonomyTermsClient;
 
 final readonly class SiteClient
 {
@@ -141,6 +142,12 @@ final readonly class SiteClient
     public function postType(string $slug): PostTypeClient
     {
         return new PostTypeClient($this, $this->discovery()->postType($slug));
+    }
+
+    public function taxonomy(string $slug): TaxonomyTermsClient
+    {
+        $route = $this->discovery()->taxonomy($slug);
+        return new TaxonomyTermsClient($this, $route->route, $route->slug, $route->hierarchical);
     }
 
     public function discovery(): DiscoveryClient

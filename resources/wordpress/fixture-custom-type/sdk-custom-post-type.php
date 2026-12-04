@@ -17,6 +17,15 @@ add_action('init', static function (): void {
         'rest_base' => 'genres',
     ]);
 
+    register_taxonomy('sdk_label', ['sdk_book'], [
+        'label' => 'SDK Labels',
+        'public' => true,
+        'hierarchical' => false,
+        'show_in_rest' => true,
+        'rest_namespace' => 'sdk/v1',
+        'rest_base' => 'labels',
+    ]);
+
     register_taxonomy('sdk_hidden', ['sdk_book'], [
         'label' => 'SDK Hidden',
         'public' => false,

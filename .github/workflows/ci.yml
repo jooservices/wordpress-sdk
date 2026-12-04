@@ -43,3 +43,14 @@ jobs:
             targets=(precheck consumer-smoke audit)
           fi
           docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/app" --workdir /app joowp-sdk-php make "${targets[@]}"
+
+  quality-gate:
+    name: SDK quality gate
+    runs-on: ubuntu-latest
+    if: always()
+    needs: [verify]
+    steps:
+      - name: Require both PHP package jobs
+        env:
+          VERIFY_RESULT: ${{ needs.verify.result }}
+        run: test "$VERIFY_RESULT" = success

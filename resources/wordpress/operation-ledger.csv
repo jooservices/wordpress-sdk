@@ -1,440 +1,440 @@
-surface,operation,registered_versions,advertised_versions,classification,note,source,status
-AJAX,activate-plugin,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,add-link-category,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,add-menu-item,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,add-meta,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,add-tag,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,add-user,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,ajax-tag-search,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,autocomplete-user,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,check_plugin_dependencies,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,closed-postboxes,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,crop-image,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,dashboard-widgets,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,date_format,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,delete-comment,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,delete-inactive-widgets,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,delete-link,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,delete-meta,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,delete-page,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,delete-plugin,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,delete-post,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,delete-tag,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,delete-theme,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,destroy-sessions,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,dim-comment,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,dismiss-wp-pointer,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,edit-comment,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,edit-theme-plugin-file,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,fetch-list,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,find_posts,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,generate-password,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,get-attachment,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,get-comments,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,get-community-events,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,get-permalink,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,get-post-thumbnail-html,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,get-revision-diffs,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,get-tagcloud,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,health-check-background-updates,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,health-check-dotorg-communication,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,health-check-get-sizes,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,health-check-is-in-debug-mode,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,health-check-loopback-requests,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,health-check-site-status-result,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,heartbeat,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,hidden-columns,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,image-editor,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,imgedit-preview,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,inline-save,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,inline-save-tax,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,install-plugin,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,install-theme,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,logged-in,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,media-create-image-subsizes,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,menu-get-metabox,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,menu-locations-save,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,menu-quick-search,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,meta-box-order,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,nopriv_generate-password,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,nopriv_heartbeat,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,oembed-cache,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,parse-embed,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,parse-media-shortcode,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,press-this-add-category,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,press-this-save-post,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,query-attachments,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,query-themes,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,replyto-comment,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,rest-nonce,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,sample-permalink,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,save-attachment,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,save-attachment-compat,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,save-attachment-order,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,save-user-color-scheme,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,save-widget,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,save-wporg-username,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,search-install-plugins,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,search-plugins,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,send-attachment-to-editor,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,send-link-to-editor,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,send-password-reset,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,set-attachment-thumbnail,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,set-post-thumbnail,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,time_format,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,toggle-auto-updates,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,trash-post,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,untrash-post,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,update-plugin,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,update-theme,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,update-welcome-panel,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,update-widget,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,upload-attachment,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,widgets-order,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,wp-compression-test,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,wp-fullscreen-save-post,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,wp-link-ajax,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,wp-privacy-erase-personal-data,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,wp-privacy-export-personal-data,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-AJAX,wp-remove-post-lock,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,unmapped
-Ability,core/get-environment-info,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/abilities.php:294,unmapped
-Ability,core/get-site-info,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/abilities.php:90,unmapped
-Ability,core/get-user-info,7.1.5;7.0.9;6.9.12,7.1.5,core,,wp-includes/abilities.php:207,unmapped
-REST,DELETE /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82,unmapped
-REST,DELETE /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090,unmapped
-REST,DELETE /wp/v2/blocks/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503,unmapped
-REST,DELETE /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:770,unmapped
-REST,DELETE /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:1092,unmapped
-REST,DELETE /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:408,unmapped
-REST,DELETE /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-families-controller.php:214,unmapped
-REST,DELETE /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090,unmapped
-REST,DELETE /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:292,unmapped
-REST,DELETE /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:373,unmapped
-REST,DELETE /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090,unmapped
-REST,DELETE /wp/v2/navigation/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503,unmapped
-REST,DELETE /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090,unmapped
-REST,DELETE /wp/v2/pages/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503,unmapped
-REST,DELETE /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:529,unmapped
-REST,DELETE /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090,unmapped
-REST,DELETE /wp/v2/posts/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503,unmapped
-REST,DELETE /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:770,unmapped
-REST,"DELETE /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:512,unmapped
-REST,"DELETE /wp/v2/template-parts/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503,unmapped
-REST,"DELETE /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:512,unmapped
-REST,"DELETE /wp/v2/templates/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503,unmapped
-REST,DELETE /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:918,unmapped
-REST,DELETE /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:392,unmapped
-REST,DELETE /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:447,unmapped
-REST,DELETE /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:1019,unmapped
-REST,DELETE /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:371,unmapped
-REST,DELETE /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:770,unmapped
-REST,GET /,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1360,unmapped
-REST,GET /oembed/1.0,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,unmapped
-REST,GET /oembed/1.0/embed,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-oembed-controller.php:119,unmapped
-REST,GET /oembed/1.0/proxy,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-oembed-controller.php:169,unmapped
-REST,GET /wp-abilities/v1,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,unmapped
-REST,GET /wp-abilities/v1/abilities,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-list-controller.php:88,unmapped
-REST,GET /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-list-controller.php:158,unmapped
-REST,GET /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82,unmapped
-REST,GET /wp-abilities/v1/categories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-categories-controller.php:88,unmapped
-REST,GET /wp-abilities/v1/categories/(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-categories-controller.php:144,unmapped
-REST,GET /wp-block-editor/v1,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,unmapped
-REST,GET /wp-block-editor/v1/export,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-edit-site-export-controller.php:75,unmapped
-REST,GET /wp-block-editor/v1/navigation-fallback,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-navigation-fallback-controller.php:102,unmapped
-REST,GET /wp-block-editor/v1/url-details,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-url-details-controller.php:134,unmapped
-REST,GET /wp-site-health/v1,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,unmapped
-REST,GET /wp-site-health/v1/directory-sizes,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:283,unmapped
-REST,GET /wp-site-health/v1/tests/authorization-header,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:259,unmapped
-REST,GET /wp-site-health/v1/tests/background-updates,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:211,unmapped
-REST,GET /wp-site-health/v1/tests/dotorg-communication,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:223,unmapped
-REST,GET /wp-site-health/v1/tests/https-status,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:247,unmapped
-REST,GET /wp-site-health/v1/tests/loopback-requests,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:235,unmapped
-REST,GET /wp-site-health/v1/tests/page-cache,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:271,unmapped
-REST,GET /wp/v2,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,unmapped
-REST,GET /wp/v2/block-directory/search,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-directory-controller.php:74,unmapped
-REST,GET /wp/v2/block-patterns/categories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-pattern-categories-controller.php:83,unmapped
-REST,GET /wp/v2/block-patterns/patterns,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-patterns-controller.php:104,unmapped
-REST,GET /wp/v2/block-renderer/(?P<name>[a-z0-9-]+/[a-z0-9-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-renderer-controller.php:153,unmapped
-REST,GET /wp/v2/block-types,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:133,unmapped
-REST,GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:133,unmapped
-REST,GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+)/(?P<name>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:231,unmapped
-REST,GET /wp/v2/blocks,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,unmapped
-REST,GET /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,unmapped
-REST,GET /wp/v2/blocks/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,unmapped
-REST,GET /wp/v2/blocks/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279,unmapped
-REST,GET /wp/v2/blocks/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234,unmapped
-REST,GET /wp/v2/blocks/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,unmapped
-REST,GET /wp/v2/categories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235,unmapped
-REST,GET /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:478,unmapped
-REST,GET /wp/v2/comments,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:236,unmapped
-REST,GET /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:479,unmapped
-REST,GET /wp/v2/font-collections,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-collections-controller.php:75,unmapped
-REST,GET /wp/v2/font-collections/(?P<slug>[\/\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-collections-controller.php:154,unmapped
-REST,GET /wp/v2/font-families,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,unmapped
-REST,GET /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:276,unmapped
-REST,GET /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:293,unmapped
-REST,GET /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,unmapped
-REST,GET /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,unmapped
-REST,GET /wp/v2/global-styles/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-global-styles-revisions-controller.php:153,unmapped
-REST,GET /wp/v2/global-styles/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,unmapped
-REST,GET /wp/v2/global-styles/themes/(?P<stylesheet>[\/\s%\w\.\(\)\[\]\@_\-]+)/variations,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-global-styles-controller.php:632,unmapped
-REST,"GET /wp/v2/global-styles/themes/(?P<stylesheet>[^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-global-styles-controller.php:563,unmapped
-REST,GET /wp/v2/icon-collections,7.1.5,7.1.5,core,,wp-includes/rest-api/endpoints/class-wp-rest-icon-collections-controller.php:127,unmapped
-REST,GET /wp/v2/icon-collections/(?P<slug>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?),7.1.5,7.1.5,core,,wp-includes/rest-api/endpoints/class-wp-rest-icon-collections-controller.php:145,unmapped
-REST,GET /wp/v2/icons,7.1.5;7.0.9,7.1.5;7.0.9,core,,wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:150,unmapped
-REST,GET /wp/v2/icons/(?P<collection>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?),7.1.5,7.1.5,core,,wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:150,unmapped
-REST,GET /wp/v2/icons/(?P<name>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?/[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?),7.1.5,7.1.5,core,,wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:187,unmapped
-REST,GET /wp/v2/icons/(?P<name>[a-z][a-z0-9-]*/[a-z][a-z0-9-]*),7.0.9,7.0.9,core,,wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:137,unmapped
-REST,GET /wp/v2/media,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,unmapped
-REST,GET /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,unmapped
-REST,GET /wp/v2/menu-items,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,unmapped
-REST,GET /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,unmapped
-REST,GET /wp/v2/menu-items/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,unmapped
-REST,GET /wp/v2/menu-items/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279,unmapped
-REST,GET /wp/v2/menu-locations,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-locations-controller.php:94,unmapped
-REST,GET /wp/v2/menu-locations/(?P<location>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-locations-controller.php:129,unmapped
-REST,GET /wp/v2/menus,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235,unmapped
-REST,GET /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:478,unmapped
-REST,GET /wp/v2/navigation,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,unmapped
-REST,GET /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,unmapped
-REST,GET /wp/v2/navigation/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,unmapped
-REST,GET /wp/v2/navigation/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279,unmapped
-REST,GET /wp/v2/navigation/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234,unmapped
-REST,GET /wp/v2/navigation/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,unmapped
-REST,GET /wp/v2/pages,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,unmapped
-REST,GET /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,unmapped
-REST,GET /wp/v2/pages/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,unmapped
-REST,GET /wp/v2/pages/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279,unmapped
-REST,GET /wp/v2/pages/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234,unmapped
-REST,GET /wp/v2/pages/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,unmapped
-REST,GET /wp/v2/pattern-directory/patterns,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-pattern-directory-controller.php:89,unmapped
-REST,GET /wp/v2/plugins,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:132,unmapped
-REST,GET /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:188,unmapped
-REST,GET /wp/v2/posts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,unmapped
-REST,GET /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,unmapped
-REST,GET /wp/v2/posts/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,unmapped
-REST,GET /wp/v2/posts/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279,unmapped
-REST,GET /wp/v2/posts/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234,unmapped
-REST,GET /wp/v2/posts/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,unmapped
-REST,GET /wp/v2/search,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-search-controller.php:127,unmapped
-REST,GET /wp/v2/settings,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:79,unmapped
-REST,GET /wp/v2/sidebars,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:121,unmapped
-REST,GET /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:190,unmapped
-REST,GET /wp/v2/statuses,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-post-statuses-controller.php:111,unmapped
-REST,GET /wp/v2/statuses/(?P<status>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-post-statuses-controller.php:196,unmapped
-REST,GET /wp/v2/tags,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235,unmapped
-REST,GET /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:478,unmapped
-REST,GET /wp/v2/taxonomies,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-taxonomies-controller.php:115,unmapped
-REST,GET /wp/v2/taxonomies/(?P<taxonomy>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-taxonomies-controller.php:187,unmapped
-REST,GET /wp/v2/template-parts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:271,unmapped
-REST,"GET /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:333,unmapped
-REST,"GET /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,unmapped
-REST,"GET /wp/v2/template-parts/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-template-autosaves-controller.php:212,unmapped
-REST,"GET /wp/v2/template-parts/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234,unmapped
-REST,"GET /wp/v2/template-parts/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,unmapped
-REST,GET /wp/v2/template-parts/lookup,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:160,unmapped
-REST,GET /wp/v2/templates,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:271,unmapped
-REST,"GET /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:333,unmapped
-REST,"GET /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,unmapped
-REST,"GET /wp/v2/templates/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-template-autosaves-controller.php:212,unmapped
-REST,"GET /wp/v2/templates/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234,unmapped
-REST,"GET /wp/v2/templates/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,unmapped
-REST,GET /wp/v2/templates/lookup,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:160,unmapped
-REST,GET /wp/v2/themes,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-themes-controller.php:197,unmapped
-REST,"GET /wp/v2/themes/(?P<stylesheet>[^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-themes-controller.php:175,unmapped
-REST,GET /wp/v2/types,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-post-types-controller.php:111,unmapped
-REST,GET /wp/v2/types/(?P<type>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-post-types-controller.php:140,unmapped
-REST,GET /wp/v2/users,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:265,unmapped
-REST,GET /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:514,unmapped
-REST,GET /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:138,unmapped
-REST,GET /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:191,unmapped
-REST,GET /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/introspect,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:510,unmapped
-REST,GET /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:534,unmapped
-REST,GET /wp/v2/view-config,7.1.5,7.1.5,core,,wp-includes/rest-api/endpoints/class-wp-rest-view-config-controller.php:147,unmapped
-REST,GET /wp/v2/widget-types,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:147,unmapped
-REST,GET /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:281,unmapped
-REST,GET /wp/v2/widgets,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:138,unmapped
-REST,GET /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:213,unmapped
-REST,GET /wp/v2/wp_pattern_category,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235,unmapped
-REST,GET /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:478,unmapped
-REST,PATCH /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82,unmapped
-REST,PATCH /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,PATCH /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,unmapped
-REST,PATCH /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:935,unmapped
-REST,PATCH /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,PATCH /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,PATCH /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:971,unmapped
-REST,PATCH /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:218,unmapped
-REST,PATCH /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:293,unmapped
-REST,PATCH /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,PATCH /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,PATCH /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:461,unmapped
-REST,PATCH /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,PATCH /wp/v2/settings,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:145,unmapped
-REST,PATCH /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221,unmapped
-REST,PATCH /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,unmapped
-REST,"PATCH /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,unmapped
-REST,"PATCH /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,unmapped
-REST,PATCH /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:764,unmapped
-REST,PATCH /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:318,unmapped
-REST,PATCH /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:879,unmapped
-REST,PATCH /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296,unmapped
-REST,PATCH /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,unmapped
-REST,POST /batch/v1,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1741,unmapped
-REST,POST /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82,unmapped
-REST,POST /wp/v2/block-renderer/(?P<name>[a-z0-9-]+/[a-z0-9-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-renderer-controller.php:153,unmapped
-REST,POST /wp/v2/blocks,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:741,unmapped
-REST,POST /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,POST /wp/v2/blocks/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,unmapped
-REST,POST /wp/v2/categories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:527,unmapped
-REST,POST /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,unmapped
-REST,POST /wp/v2/comments,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:652,unmapped
-REST,POST /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:935,unmapped
-REST,POST /wp/v2/font-families,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-families-controller.php:181,unmapped
-REST,POST /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:325,unmapped
-REST,POST /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,POST /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,POST /wp/v2/media,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:510,unmapped
-REST,POST /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:971,unmapped
-REST,POST /wp/v2/media/(?P<id>[\d]+)/edit,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:1086,unmapped
-REST,POST /wp/v2/media/(?P<id>[\d]+)/post-process,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:1031,unmapped
-REST,POST /wp/v2/menu-items,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:127,unmapped
-REST,POST /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:218,unmapped
-REST,POST /wp/v2/menu-items/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,unmapped
-REST,POST /wp/v2/menus,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:204,unmapped
-REST,POST /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:293,unmapped
-REST,POST /wp/v2/navigation,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:741,unmapped
-REST,POST /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,POST /wp/v2/navigation/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,unmapped
-REST,POST /wp/v2/pages,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:741,unmapped
-REST,POST /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,POST /wp/v2/pages/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,unmapped
-REST,POST /wp/v2/plugins,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:273,unmapped
-REST,POST /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:461,unmapped
-REST,POST /wp/v2/posts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:741,unmapped
-REST,POST /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,POST /wp/v2/posts/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,unmapped
-REST,POST /wp/v2/settings,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:145,unmapped
-REST,POST /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221,unmapped
-REST,POST /wp/v2/tags,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:527,unmapped
-REST,POST /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,unmapped
-REST,POST /wp/v2/template-parts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:448,unmapped
-REST,"POST /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,unmapped
-REST,"POST /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,unmapped
-REST,POST /wp/v2/templates,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:448,unmapped
-REST,"POST /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,unmapped
-REST,"POST /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,unmapped
-REST,POST /wp/v2/users,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:581,unmapped
-REST,POST /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:764,unmapped
-REST,POST /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:235,unmapped
-REST,POST /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:318,unmapped
-REST,POST /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:879,unmapped
-REST,POST /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+)/encode,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:465,unmapped
-REST,POST /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+)/render,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:610,unmapped
-REST,POST /wp/v2/widgets,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:250,unmapped
-REST,POST /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296,unmapped
-REST,POST /wp/v2/wp_pattern_category,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:527,unmapped
-REST,POST /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,unmapped
-REST,PUT /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82,unmapped
-REST,PUT /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,PUT /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,unmapped
-REST,PUT /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:935,unmapped
-REST,PUT /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,PUT /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,PUT /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:971,unmapped
-REST,PUT /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:218,unmapped
-REST,PUT /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:293,unmapped
-REST,PUT /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,PUT /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,PUT /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:461,unmapped
-REST,PUT /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,unmapped
-REST,PUT /wp/v2/settings,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:145,unmapped
-REST,PUT /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221,unmapped
-REST,PUT /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,unmapped
-REST,"PUT /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,unmapped
-REST,"PUT /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,unmapped
-REST,PUT /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:764,unmapped
-REST,PUT /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:318,unmapped
-REST,PUT /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:879,unmapped
-REST,PUT /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296,unmapped
-REST,PUT /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,unmapped
-XML-RPC,blogger.deletePost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:142,unmapped
-XML-RPC,blogger.editPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:141,unmapped
-XML-RPC,blogger.getPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:138,unmapped
-XML-RPC,blogger.getRecentPosts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:139,unmapped
-XML-RPC,blogger.getUserInfo,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:137,unmapped
-XML-RPC,blogger.getUsersBlogs,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:136,unmapped
-XML-RPC,blogger.newPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:140,unmapped
-XML-RPC,demo.addTwoNumbers,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:174,unmapped
-XML-RPC,demo.sayHello,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:173,unmapped
-XML-RPC,metaWeblog.deletePost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:156,unmapped
-XML-RPC,metaWeblog.editPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:146,unmapped
-XML-RPC,metaWeblog.getCategories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:149,unmapped
-XML-RPC,metaWeblog.getPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:147,unmapped
-XML-RPC,metaWeblog.getRecentPosts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:148,unmapped
-XML-RPC,metaWeblog.getUsersBlogs,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:157,unmapped
-XML-RPC,metaWeblog.newMediaObject,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:150,unmapped
-XML-RPC,metaWeblog.newPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:145,unmapped
-XML-RPC,mt.getCategoryList,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:160,unmapped
-XML-RPC,mt.getPostCategories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:162,unmapped
-XML-RPC,mt.getRecentPostTitles,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:161,unmapped
-XML-RPC,mt.getTrackbackPings,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:166,unmapped
-XML-RPC,mt.publishPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:167,unmapped
-XML-RPC,mt.setPostCategories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:163,unmapped
-XML-RPC,mt.supportedMethods,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:164,unmapped
-XML-RPC,mt.supportedTextFilters,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:165,unmapped
-XML-RPC,pingback.extensions.getPingbacks,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:171,unmapped
-XML-RPC,pingback.ping,7.1.5;7.0.9;6.9.12,7.0.9;6.9.12,core,absent from system.listMethods on the 7.1.5 local fixture,wp-includes/class-wp-xmlrpc-server.php:170,unmapped
-XML-RPC,system.getCapabilities,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/IXR/class-IXR-server.php:178,unmapped
-XML-RPC,system.listMethods,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/IXR/class-IXR-server.php:190,unmapped
-XML-RPC,system.multicall,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/IXR/class-IXR-server.php:197,unmapped
-XML-RPC,wp.deleteCategory,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:111,unmapped
-XML-RPC,wp.deleteComment,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:123,unmapped
-XML-RPC,wp.deleteFile,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:114,unmapped
-XML-RPC,wp.deletePage,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:104,unmapped
-XML-RPC,wp.deletePost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:87,unmapped
-XML-RPC,wp.deleteTerm,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:92,unmapped
-XML-RPC,wp.editComment,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:124,unmapped
-XML-RPC,wp.editPage,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:105,unmapped
-XML-RPC,wp.editPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:86,unmapped
-XML-RPC,wp.editProfile,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:100,unmapped
-XML-RPC,wp.editTerm,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:91,unmapped
-XML-RPC,wp.getAuthors,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:107,unmapped
-XML-RPC,wp.getCategories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:108,unmapped
-XML-RPC,wp.getComment,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:121,unmapped
-XML-RPC,wp.getCommentCount,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:115,unmapped
-XML-RPC,wp.getCommentStatusList,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:126,unmapped
-XML-RPC,wp.getComments,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:122,unmapped
-XML-RPC,wp.getMediaItem,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:127,unmapped
-XML-RPC,wp.getMediaLibrary,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:128,unmapped
-XML-RPC,wp.getOptions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:119,unmapped
-XML-RPC,wp.getPage,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:101,unmapped
-XML-RPC,wp.getPageList,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:106,unmapped
-XML-RPC,wp.getPageStatusList,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:117,unmapped
-XML-RPC,wp.getPageTemplates,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:118,unmapped
-XML-RPC,wp.getPages,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:102,unmapped
-XML-RPC,wp.getPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:88,unmapped
-XML-RPC,wp.getPostFormats,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:129,unmapped
-XML-RPC,wp.getPostStatusList,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:116,unmapped
-XML-RPC,wp.getPostType,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:130,unmapped
-XML-RPC,wp.getPostTypes,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:131,unmapped
-XML-RPC,wp.getPosts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:89,unmapped
-XML-RPC,wp.getProfile,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:99,unmapped
-XML-RPC,wp.getRevisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:132,unmapped
-XML-RPC,wp.getTags,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:109,unmapped
-XML-RPC,wp.getTaxonomies,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:96,unmapped
-XML-RPC,wp.getTaxonomy,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:95,unmapped
-XML-RPC,wp.getTerm,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:93,unmapped
-XML-RPC,wp.getTerms,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:94,unmapped
-XML-RPC,wp.getUser,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:97,unmapped
-XML-RPC,wp.getUsers,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:98,unmapped
-XML-RPC,wp.getUsersBlogs,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:84,unmapped
-XML-RPC,wp.newCategory,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:110,unmapped
-XML-RPC,wp.newComment,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:125,unmapped
-XML-RPC,wp.newPage,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:103,unmapped
-XML-RPC,wp.newPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:85,unmapped
-XML-RPC,wp.newTerm,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:90,unmapped
-XML-RPC,wp.restoreRevision,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:133,unmapped
-XML-RPC,wp.setOptions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:120,unmapped
-XML-RPC,wp.suggestCategories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:112,unmapped
-XML-RPC,wp.uploadFile,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:113,unmapped
+surface,operation,registered_versions,advertised_versions,classification,note,source,owner,status
+AJAX,activate-plugin,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,add-link-category,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,add-menu-item,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,add-meta,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,add-tag,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,add-user,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,ajax-tag-search,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,autocomplete-user,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,check_plugin_dependencies,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,closed-postboxes,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,crop-image,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,dashboard-widgets,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,date_format,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,delete-comment,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,delete-inactive-widgets,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,delete-link,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,delete-meta,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,delete-page,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,delete-plugin,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,delete-post,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,delete-tag,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,delete-theme,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,destroy-sessions,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,dim-comment,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,dismiss-wp-pointer,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,edit-comment,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,edit-theme-plugin-file,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,fetch-list,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,find_posts,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,generate-password,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,get-attachment,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,get-comments,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,get-community-events,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,get-permalink,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,get-post-thumbnail-html,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,get-revision-diffs,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,get-tagcloud,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,health-check-background-updates,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,health-check-dotorg-communication,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,health-check-get-sizes,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,health-check-is-in-debug-mode,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,health-check-loopback-requests,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,health-check-site-status-result,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,heartbeat,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,hidden-columns,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,image-editor,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,imgedit-preview,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,inline-save,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,inline-save-tax,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,install-plugin,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,install-theme,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,logged-in,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,media-create-image-subsizes,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,menu-get-metabox,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,menu-locations-save,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,menu-quick-search,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,meta-box-order,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,nopriv_generate-password,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,nopriv_heartbeat,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,oembed-cache,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,parse-embed,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,parse-media-shortcode,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,press-this-add-category,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,press-this-save-post,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,query-attachments,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,query-themes,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,replyto-comment,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,rest-nonce,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,sample-permalink,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,save-attachment,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,save-attachment-compat,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,save-attachment-order,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,save-user-color-scheme,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,save-widget,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,save-wporg-username,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,search-install-plugins,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,search-plugins,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,send-attachment-to-editor,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,send-link-to-editor,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,send-password-reset,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,set-attachment-thumbnail,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,set-post-thumbnail,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,time_format,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,toggle-auto-updates,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,trash-post,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,untrash-post,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,update-plugin,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,update-theme,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,update-welcome-panel,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,update-widget,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,upload-attachment,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,widgets-order,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,wp-compression-test,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,wp-fullscreen-save-post,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,wp-link-ajax,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,wp-privacy-erase-personal-data,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,wp-privacy-export-personal-data,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+AJAX,wp-remove-post-lock,7.1.5;7.0.9;6.9.12,,core,,wp-admin/admin-ajax.php,JOOWP-110,unmapped
+Ability,core/get-environment-info,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/abilities.php:294,JOOWP-4,unmapped
+Ability,core/get-site-info,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/abilities.php:90,JOOWP-4,unmapped
+Ability,core/get-user-info,7.1.5;7.0.9;6.9.12,7.1.5,core,,wp-includes/abilities.php:207,JOOWP-4,unmapped
+REST,DELETE /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82,JOOWP-3,unmapped
+REST,DELETE /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090,JOOWP-3,unmapped
+REST,DELETE /wp/v2/blocks/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503,JOOWP-3,unmapped
+REST,DELETE /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:770,JOOWP-3,unmapped
+REST,DELETE /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:1092,JOOWP-3,unmapped
+REST,DELETE /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:408,JOOWP-3,unmapped
+REST,DELETE /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-families-controller.php:214,JOOWP-3,unmapped
+REST,DELETE /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090,JOOWP-3,unmapped
+REST,DELETE /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:292,JOOWP-3,unmapped
+REST,DELETE /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:373,JOOWP-3,unmapped
+REST,DELETE /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090,JOOWP-3,unmapped
+REST,DELETE /wp/v2/navigation/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503,JOOWP-3,unmapped
+REST,DELETE /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090,JOOWP-3,unmapped
+REST,DELETE /wp/v2/pages/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503,JOOWP-3,unmapped
+REST,DELETE /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:529,JOOWP-3,unmapped
+REST,DELETE /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090,JOOWP-3,unmapped
+REST,DELETE /wp/v2/posts/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503,JOOWP-3,unmapped
+REST,DELETE /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:770,JOOWP-3,unmapped
+REST,"DELETE /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:512,JOOWP-3,unmapped
+REST,"DELETE /wp/v2/template-parts/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503,JOOWP-3,unmapped
+REST,"DELETE /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:512,JOOWP-3,unmapped
+REST,"DELETE /wp/v2/templates/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503,JOOWP-3,unmapped
+REST,DELETE /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:918,JOOWP-3,unmapped
+REST,DELETE /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:392,JOOWP-3,unmapped
+REST,DELETE /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:447,JOOWP-3,unmapped
+REST,DELETE /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:1019,JOOWP-3,unmapped
+REST,DELETE /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:371,JOOWP-3,unmapped
+REST,DELETE /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:770,JOOWP-3,unmapped
+REST,GET /,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1360,JOOWP-3,unmapped
+REST,GET /oembed/1.0,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,JOOWP-3,unmapped
+REST,GET /oembed/1.0/embed,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-oembed-controller.php:119,JOOWP-3,unmapped
+REST,GET /oembed/1.0/proxy,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-oembed-controller.php:169,JOOWP-3,unmapped
+REST,GET /wp-abilities/v1,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,JOOWP-3,unmapped
+REST,GET /wp-abilities/v1/abilities,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-list-controller.php:88,JOOWP-3,unmapped
+REST,GET /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-list-controller.php:158,JOOWP-3,unmapped
+REST,GET /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82,JOOWP-3,unmapped
+REST,GET /wp-abilities/v1/categories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-categories-controller.php:88,JOOWP-3,unmapped
+REST,GET /wp-abilities/v1/categories/(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-categories-controller.php:144,JOOWP-3,unmapped
+REST,GET /wp-block-editor/v1,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,JOOWP-3,unmapped
+REST,GET /wp-block-editor/v1/export,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-edit-site-export-controller.php:75,JOOWP-3,unmapped
+REST,GET /wp-block-editor/v1/navigation-fallback,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-navigation-fallback-controller.php:102,JOOWP-3,unmapped
+REST,GET /wp-block-editor/v1/url-details,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-url-details-controller.php:134,JOOWP-3,unmapped
+REST,GET /wp-site-health/v1,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,JOOWP-3,unmapped
+REST,GET /wp-site-health/v1/directory-sizes,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:283,JOOWP-3,unmapped
+REST,GET /wp-site-health/v1/tests/authorization-header,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:259,JOOWP-3,unmapped
+REST,GET /wp-site-health/v1/tests/background-updates,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:211,JOOWP-3,unmapped
+REST,GET /wp-site-health/v1/tests/dotorg-communication,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:223,JOOWP-3,unmapped
+REST,GET /wp-site-health/v1/tests/https-status,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:247,JOOWP-3,unmapped
+REST,GET /wp-site-health/v1/tests/loopback-requests,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:235,JOOWP-3,unmapped
+REST,GET /wp-site-health/v1/tests/page-cache,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:271,JOOWP-3,unmapped
+REST,GET /wp/v2,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,JOOWP-3,unmapped
+REST,GET /wp/v2/block-directory/search,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-directory-controller.php:74,JOOWP-3,unmapped
+REST,GET /wp/v2/block-patterns/categories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-pattern-categories-controller.php:83,JOOWP-3,unmapped
+REST,GET /wp/v2/block-patterns/patterns,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-patterns-controller.php:104,JOOWP-3,unmapped
+REST,GET /wp/v2/block-renderer/(?P<name>[a-z0-9-]+/[a-z0-9-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-renderer-controller.php:153,JOOWP-3,unmapped
+REST,GET /wp/v2/block-types,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:133,JOOWP-3,unmapped
+REST,GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:133,JOOWP-3,unmapped
+REST,GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+)/(?P<name>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:231,JOOWP-3,unmapped
+REST,GET /wp/v2/blocks,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,JOOWP-3,unmapped
+REST,GET /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,JOOWP-3,unmapped
+REST,GET /wp/v2/blocks/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,JOOWP-3,unmapped
+REST,GET /wp/v2/blocks/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279,JOOWP-3,unmapped
+REST,GET /wp/v2/blocks/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234,JOOWP-3,unmapped
+REST,GET /wp/v2/blocks/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,JOOWP-3,unmapped
+REST,GET /wp/v2/categories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235,JOOWP-3,unmapped
+REST,GET /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:478,JOOWP-3,unmapped
+REST,GET /wp/v2/comments,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:236,JOOWP-3,unmapped
+REST,GET /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:479,JOOWP-3,unmapped
+REST,GET /wp/v2/font-collections,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-collections-controller.php:75,JOOWP-3,unmapped
+REST,GET /wp/v2/font-collections/(?P<slug>[\/\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-collections-controller.php:154,JOOWP-3,unmapped
+REST,GET /wp/v2/font-families,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,JOOWP-3,unmapped
+REST,GET /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:276,JOOWP-3,unmapped
+REST,GET /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:293,JOOWP-3,unmapped
+REST,GET /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,JOOWP-3,unmapped
+REST,GET /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,JOOWP-3,unmapped
+REST,GET /wp/v2/global-styles/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-global-styles-revisions-controller.php:153,JOOWP-3,unmapped
+REST,GET /wp/v2/global-styles/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,JOOWP-3,unmapped
+REST,GET /wp/v2/global-styles/themes/(?P<stylesheet>[\/\s%\w\.\(\)\[\]\@_\-]+)/variations,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-global-styles-controller.php:632,JOOWP-3,unmapped
+REST,"GET /wp/v2/global-styles/themes/(?P<stylesheet>[^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-global-styles-controller.php:563,JOOWP-3,unmapped
+REST,GET /wp/v2/icon-collections,7.1.5,7.1.5,core,,wp-includes/rest-api/endpoints/class-wp-rest-icon-collections-controller.php:127,JOOWP-3,unmapped
+REST,GET /wp/v2/icon-collections/(?P<slug>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?),7.1.5,7.1.5,core,,wp-includes/rest-api/endpoints/class-wp-rest-icon-collections-controller.php:145,JOOWP-3,unmapped
+REST,GET /wp/v2/icons,7.1.5;7.0.9,7.1.5;7.0.9,core,,wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:150,JOOWP-3,unmapped
+REST,GET /wp/v2/icons/(?P<collection>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?),7.1.5,7.1.5,core,,wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:150,JOOWP-3,unmapped
+REST,GET /wp/v2/icons/(?P<name>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?/[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?),7.1.5,7.1.5,core,,wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:187,JOOWP-3,unmapped
+REST,GET /wp/v2/icons/(?P<name>[a-z][a-z0-9-]*/[a-z][a-z0-9-]*),7.0.9,7.0.9,core,,wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:137,JOOWP-3,unmapped
+REST,GET /wp/v2/media,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,JOOWP-3,unmapped
+REST,GET /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,JOOWP-3,unmapped
+REST,GET /wp/v2/menu-items,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,JOOWP-3,unmapped
+REST,GET /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,JOOWP-3,unmapped
+REST,GET /wp/v2/menu-items/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,JOOWP-3,unmapped
+REST,GET /wp/v2/menu-items/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279,JOOWP-3,unmapped
+REST,GET /wp/v2/menu-locations,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-locations-controller.php:94,JOOWP-3,unmapped
+REST,GET /wp/v2/menu-locations/(?P<location>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-locations-controller.php:129,JOOWP-3,unmapped
+REST,GET /wp/v2/menus,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235,JOOWP-3,unmapped
+REST,GET /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:478,JOOWP-3,unmapped
+REST,GET /wp/v2/navigation,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,JOOWP-3,unmapped
+REST,GET /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,JOOWP-3,unmapped
+REST,GET /wp/v2/navigation/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,JOOWP-3,unmapped
+REST,GET /wp/v2/navigation/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279,JOOWP-3,unmapped
+REST,GET /wp/v2/navigation/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234,JOOWP-3,unmapped
+REST,GET /wp/v2/navigation/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,JOOWP-3,unmapped
+REST,GET /wp/v2/pages,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,JOOWP-3,unmapped
+REST,GET /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,JOOWP-3,unmapped
+REST,GET /wp/v2/pages/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,JOOWP-3,unmapped
+REST,GET /wp/v2/pages/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279,JOOWP-3,unmapped
+REST,GET /wp/v2/pages/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234,JOOWP-3,unmapped
+REST,GET /wp/v2/pages/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,JOOWP-3,unmapped
+REST,GET /wp/v2/pattern-directory/patterns,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-pattern-directory-controller.php:89,JOOWP-3,unmapped
+REST,GET /wp/v2/plugins,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:132,JOOWP-3,unmapped
+REST,GET /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:188,JOOWP-3,unmapped
+REST,GET /wp/v2/posts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,JOOWP-3,unmapped
+REST,GET /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,JOOWP-3,unmapped
+REST,GET /wp/v2/posts/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,JOOWP-3,unmapped
+REST,GET /wp/v2/posts/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279,JOOWP-3,unmapped
+REST,GET /wp/v2/posts/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234,JOOWP-3,unmapped
+REST,GET /wp/v2/posts/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,JOOWP-3,unmapped
+REST,GET /wp/v2/search,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-search-controller.php:127,JOOWP-3,unmapped
+REST,GET /wp/v2/settings,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:79,JOOWP-3,unmapped
+REST,GET /wp/v2/sidebars,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:121,JOOWP-3,unmapped
+REST,GET /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:190,JOOWP-3,unmapped
+REST,GET /wp/v2/statuses,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-post-statuses-controller.php:111,JOOWP-3,unmapped
+REST,GET /wp/v2/statuses/(?P<status>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-post-statuses-controller.php:196,JOOWP-3,unmapped
+REST,GET /wp/v2/tags,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235,JOOWP-3,unmapped
+REST,GET /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:478,JOOWP-3,unmapped
+REST,GET /wp/v2/taxonomies,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-taxonomies-controller.php:115,JOOWP-3,unmapped
+REST,GET /wp/v2/taxonomies/(?P<taxonomy>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-taxonomies-controller.php:187,JOOWP-3,unmapped
+REST,GET /wp/v2/template-parts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:271,JOOWP-3,unmapped
+REST,"GET /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:333,JOOWP-3,unmapped
+REST,"GET /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,JOOWP-3,unmapped
+REST,"GET /wp/v2/template-parts/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-template-autosaves-controller.php:212,JOOWP-3,unmapped
+REST,"GET /wp/v2/template-parts/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234,JOOWP-3,unmapped
+REST,"GET /wp/v2/template-parts/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,JOOWP-3,unmapped
+REST,GET /wp/v2/template-parts/lookup,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:160,JOOWP-3,unmapped
+REST,GET /wp/v2/templates,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:271,JOOWP-3,unmapped
+REST,"GET /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:333,JOOWP-3,unmapped
+REST,"GET /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,JOOWP-3,unmapped
+REST,"GET /wp/v2/templates/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-template-autosaves-controller.php:212,JOOWP-3,unmapped
+REST,"GET /wp/v2/templates/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234,JOOWP-3,unmapped
+REST,"GET /wp/v2/templates/(?P<parent>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/revisions/(?P<id>[\d]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,JOOWP-3,unmapped
+REST,GET /wp/v2/templates/lookup,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:160,JOOWP-3,unmapped
+REST,GET /wp/v2/themes,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-themes-controller.php:197,JOOWP-3,unmapped
+REST,"GET /wp/v2/themes/(?P<stylesheet>[^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-themes-controller.php:175,JOOWP-3,unmapped
+REST,GET /wp/v2/types,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-post-types-controller.php:111,JOOWP-3,unmapped
+REST,GET /wp/v2/types/(?P<type>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-post-types-controller.php:140,JOOWP-3,unmapped
+REST,GET /wp/v2/users,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:265,JOOWP-3,unmapped
+REST,GET /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:514,JOOWP-3,unmapped
+REST,GET /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:138,JOOWP-3,unmapped
+REST,GET /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:191,JOOWP-3,unmapped
+REST,GET /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/introspect,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:510,JOOWP-3,unmapped
+REST,GET /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:534,JOOWP-3,unmapped
+REST,GET /wp/v2/view-config,7.1.5,7.1.5,core,,wp-includes/rest-api/endpoints/class-wp-rest-view-config-controller.php:147,JOOWP-3,unmapped
+REST,GET /wp/v2/widget-types,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:147,JOOWP-3,unmapped
+REST,GET /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:281,JOOWP-3,unmapped
+REST,GET /wp/v2/widgets,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:138,JOOWP-3,unmapped
+REST,GET /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:213,JOOWP-3,unmapped
+REST,GET /wp/v2/wp_pattern_category,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235,JOOWP-3,unmapped
+REST,GET /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:478,JOOWP-3,unmapped
+REST,PATCH /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82,JOOWP-3,unmapped
+REST,PATCH /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,PATCH /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-3,unmapped
+REST,PATCH /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:935,JOOWP-3,unmapped
+REST,PATCH /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,PATCH /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,PATCH /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:971,JOOWP-3,unmapped
+REST,PATCH /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:218,JOOWP-3,unmapped
+REST,PATCH /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:293,JOOWP-3,unmapped
+REST,PATCH /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,PATCH /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,PATCH /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:461,JOOWP-3,unmapped
+REST,PATCH /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,PATCH /wp/v2/settings,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:145,JOOWP-3,unmapped
+REST,PATCH /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221,JOOWP-3,unmapped
+REST,PATCH /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-3,unmapped
+REST,"PATCH /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,JOOWP-3,unmapped
+REST,"PATCH /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,JOOWP-3,unmapped
+REST,PATCH /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:764,JOOWP-3,unmapped
+REST,PATCH /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:318,JOOWP-3,unmapped
+REST,PATCH /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:879,JOOWP-3,unmapped
+REST,PATCH /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296,JOOWP-3,unmapped
+REST,PATCH /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-3,unmapped
+REST,POST /batch/v1,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1741,JOOWP-3,unmapped
+REST,POST /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82,JOOWP-3,unmapped
+REST,POST /wp/v2/block-renderer/(?P<name>[a-z0-9-]+/[a-z0-9-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-renderer-controller.php:153,JOOWP-3,unmapped
+REST,POST /wp/v2/blocks,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:741,JOOWP-3,unmapped
+REST,POST /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,POST /wp/v2/blocks/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,JOOWP-3,unmapped
+REST,POST /wp/v2/categories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:527,JOOWP-3,unmapped
+REST,POST /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-3,unmapped
+REST,POST /wp/v2/comments,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:652,JOOWP-3,unmapped
+REST,POST /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:935,JOOWP-3,unmapped
+REST,POST /wp/v2/font-families,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-families-controller.php:181,JOOWP-3,unmapped
+REST,POST /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:325,JOOWP-3,unmapped
+REST,POST /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,POST /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,POST /wp/v2/media,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:510,JOOWP-3,unmapped
+REST,POST /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:971,JOOWP-3,unmapped
+REST,POST /wp/v2/media/(?P<id>[\d]+)/edit,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:1086,JOOWP-3,unmapped
+REST,POST /wp/v2/media/(?P<id>[\d]+)/post-process,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:1031,JOOWP-3,unmapped
+REST,POST /wp/v2/menu-items,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:127,JOOWP-3,unmapped
+REST,POST /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:218,JOOWP-3,unmapped
+REST,POST /wp/v2/menu-items/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,JOOWP-3,unmapped
+REST,POST /wp/v2/menus,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:204,JOOWP-3,unmapped
+REST,POST /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:293,JOOWP-3,unmapped
+REST,POST /wp/v2/navigation,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:741,JOOWP-3,unmapped
+REST,POST /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,POST /wp/v2/navigation/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,JOOWP-3,unmapped
+REST,POST /wp/v2/pages,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:741,JOOWP-3,unmapped
+REST,POST /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,POST /wp/v2/pages/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,JOOWP-3,unmapped
+REST,POST /wp/v2/plugins,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:273,JOOWP-3,unmapped
+REST,POST /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:461,JOOWP-3,unmapped
+REST,POST /wp/v2/posts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:741,JOOWP-3,unmapped
+REST,POST /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,POST /wp/v2/posts/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,JOOWP-3,unmapped
+REST,POST /wp/v2/settings,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:145,JOOWP-3,unmapped
+REST,POST /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221,JOOWP-3,unmapped
+REST,POST /wp/v2/tags,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:527,JOOWP-3,unmapped
+REST,POST /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-3,unmapped
+REST,POST /wp/v2/template-parts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:448,JOOWP-3,unmapped
+REST,"POST /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,JOOWP-3,unmapped
+REST,"POST /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,JOOWP-3,unmapped
+REST,POST /wp/v2/templates,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:448,JOOWP-3,unmapped
+REST,"POST /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,JOOWP-3,unmapped
+REST,"POST /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)/autosaves",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,JOOWP-3,unmapped
+REST,POST /wp/v2/users,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:581,JOOWP-3,unmapped
+REST,POST /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:764,JOOWP-3,unmapped
+REST,POST /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:235,JOOWP-3,unmapped
+REST,POST /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:318,JOOWP-3,unmapped
+REST,POST /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:879,JOOWP-3,unmapped
+REST,POST /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+)/encode,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:465,JOOWP-3,unmapped
+REST,POST /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+)/render,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:610,JOOWP-3,unmapped
+REST,POST /wp/v2/widgets,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:250,JOOWP-3,unmapped
+REST,POST /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296,JOOWP-3,unmapped
+REST,POST /wp/v2/wp_pattern_category,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:527,JOOWP-3,unmapped
+REST,POST /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-3,unmapped
+REST,PUT /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82,JOOWP-3,unmapped
+REST,PUT /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,PUT /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-3,unmapped
+REST,PUT /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:935,JOOWP-3,unmapped
+REST,PUT /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,PUT /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,PUT /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:971,JOOWP-3,unmapped
+REST,PUT /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:218,JOOWP-3,unmapped
+REST,PUT /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:293,JOOWP-3,unmapped
+REST,PUT /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,PUT /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,PUT /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:461,JOOWP-3,unmapped
+REST,PUT /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
+REST,PUT /wp/v2/settings,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:145,JOOWP-3,unmapped
+REST,PUT /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221,JOOWP-3,unmapped
+REST,PUT /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-3,unmapped
+REST,"PUT /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,JOOWP-3,unmapped
+REST,"PUT /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,JOOWP-3,unmapped
+REST,PUT /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:764,JOOWP-3,unmapped
+REST,PUT /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:318,JOOWP-3,unmapped
+REST,PUT /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:879,JOOWP-3,unmapped
+REST,PUT /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296,JOOWP-3,unmapped
+REST,PUT /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-3,unmapped
+XML-RPC,blogger.deletePost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:142,JOOWP-3,unmapped
+XML-RPC,blogger.editPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:141,JOOWP-3,unmapped
+XML-RPC,blogger.getPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:138,JOOWP-3,unmapped
+XML-RPC,blogger.getRecentPosts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:139,JOOWP-3,unmapped
+XML-RPC,blogger.getUserInfo,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:137,JOOWP-3,unmapped
+XML-RPC,blogger.getUsersBlogs,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:136,JOOWP-3,unmapped
+XML-RPC,blogger.newPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:140,JOOWP-3,unmapped
+XML-RPC,demo.addTwoNumbers,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:174,JOOWP-3,unmapped
+XML-RPC,demo.sayHello,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:173,JOOWP-3,unmapped
+XML-RPC,metaWeblog.deletePost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:156,JOOWP-3,unmapped
+XML-RPC,metaWeblog.editPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:146,JOOWP-3,unmapped
+XML-RPC,metaWeblog.getCategories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:149,JOOWP-3,unmapped
+XML-RPC,metaWeblog.getPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:147,JOOWP-3,unmapped
+XML-RPC,metaWeblog.getRecentPosts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:148,JOOWP-3,unmapped
+XML-RPC,metaWeblog.getUsersBlogs,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:157,JOOWP-3,unmapped
+XML-RPC,metaWeblog.newMediaObject,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:150,JOOWP-3,unmapped
+XML-RPC,metaWeblog.newPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:145,JOOWP-3,unmapped
+XML-RPC,mt.getCategoryList,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:160,JOOWP-3,unmapped
+XML-RPC,mt.getPostCategories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:162,JOOWP-3,unmapped
+XML-RPC,mt.getRecentPostTitles,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:161,JOOWP-3,unmapped
+XML-RPC,mt.getTrackbackPings,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:166,JOOWP-3,unmapped
+XML-RPC,mt.publishPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:167,JOOWP-3,unmapped
+XML-RPC,mt.setPostCategories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:163,JOOWP-3,unmapped
+XML-RPC,mt.supportedMethods,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:164,JOOWP-3,unmapped
+XML-RPC,mt.supportedTextFilters,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:165,JOOWP-3,unmapped
+XML-RPC,pingback.extensions.getPingbacks,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:171,JOOWP-3,unmapped
+XML-RPC,pingback.ping,7.1.5;7.0.9;6.9.12,7.0.9;6.9.12,core,absent from system.listMethods on the 7.1.5 local fixture,wp-includes/class-wp-xmlrpc-server.php:170,JOOWP-3,unmapped
+XML-RPC,system.getCapabilities,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/IXR/class-IXR-server.php:178,JOOWP-3,unmapped
+XML-RPC,system.listMethods,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/IXR/class-IXR-server.php:190,JOOWP-3,unmapped
+XML-RPC,system.multicall,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/IXR/class-IXR-server.php:197,JOOWP-3,unmapped
+XML-RPC,wp.deleteCategory,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:111,JOOWP-3,unmapped
+XML-RPC,wp.deleteComment,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:123,JOOWP-3,unmapped
+XML-RPC,wp.deleteFile,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:114,JOOWP-3,unmapped
+XML-RPC,wp.deletePage,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:104,JOOWP-3,unmapped
+XML-RPC,wp.deletePost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:87,JOOWP-3,unmapped
+XML-RPC,wp.deleteTerm,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:92,JOOWP-3,unmapped
+XML-RPC,wp.editComment,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:124,JOOWP-3,unmapped
+XML-RPC,wp.editPage,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:105,JOOWP-3,unmapped
+XML-RPC,wp.editPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:86,JOOWP-3,unmapped
+XML-RPC,wp.editProfile,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:100,JOOWP-3,unmapped
+XML-RPC,wp.editTerm,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:91,JOOWP-3,unmapped
+XML-RPC,wp.getAuthors,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:107,JOOWP-3,unmapped
+XML-RPC,wp.getCategories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:108,JOOWP-3,unmapped
+XML-RPC,wp.getComment,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:121,JOOWP-3,unmapped
+XML-RPC,wp.getCommentCount,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:115,JOOWP-3,unmapped
+XML-RPC,wp.getCommentStatusList,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:126,JOOWP-3,unmapped
+XML-RPC,wp.getComments,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:122,JOOWP-3,unmapped
+XML-RPC,wp.getMediaItem,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:127,JOOWP-3,unmapped
+XML-RPC,wp.getMediaLibrary,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:128,JOOWP-3,unmapped
+XML-RPC,wp.getOptions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:119,JOOWP-3,unmapped
+XML-RPC,wp.getPage,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:101,JOOWP-3,unmapped
+XML-RPC,wp.getPageList,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:106,JOOWP-3,unmapped
+XML-RPC,wp.getPageStatusList,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:117,JOOWP-3,unmapped
+XML-RPC,wp.getPageTemplates,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:118,JOOWP-3,unmapped
+XML-RPC,wp.getPages,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:102,JOOWP-3,unmapped
+XML-RPC,wp.getPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:88,JOOWP-3,unmapped
+XML-RPC,wp.getPostFormats,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:129,JOOWP-3,unmapped
+XML-RPC,wp.getPostStatusList,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:116,JOOWP-3,unmapped
+XML-RPC,wp.getPostType,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:130,JOOWP-3,unmapped
+XML-RPC,wp.getPostTypes,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:131,JOOWP-3,unmapped
+XML-RPC,wp.getPosts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:89,JOOWP-3,unmapped
+XML-RPC,wp.getProfile,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:99,JOOWP-3,unmapped
+XML-RPC,wp.getRevisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:132,JOOWP-3,unmapped
+XML-RPC,wp.getTags,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:109,JOOWP-3,unmapped
+XML-RPC,wp.getTaxonomies,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:96,JOOWP-3,unmapped
+XML-RPC,wp.getTaxonomy,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:95,JOOWP-3,unmapped
+XML-RPC,wp.getTerm,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:93,JOOWP-3,unmapped
+XML-RPC,wp.getTerms,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:94,JOOWP-3,unmapped
+XML-RPC,wp.getUser,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:97,JOOWP-3,unmapped
+XML-RPC,wp.getUsers,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:98,JOOWP-3,unmapped
+XML-RPC,wp.getUsersBlogs,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:84,JOOWP-3,unmapped
+XML-RPC,wp.newCategory,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:110,JOOWP-3,unmapped
+XML-RPC,wp.newComment,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:125,JOOWP-3,unmapped
+XML-RPC,wp.newPage,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:103,JOOWP-3,unmapped
+XML-RPC,wp.newPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:85,JOOWP-3,unmapped
+XML-RPC,wp.newTerm,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:90,JOOWP-3,unmapped
+XML-RPC,wp.restoreRevision,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:133,JOOWP-3,unmapped
+XML-RPC,wp.setOptions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:120,JOOWP-3,unmapped
+XML-RPC,wp.suggestCategories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:112,JOOWP-3,unmapped
+XML-RPC,wp.uploadFile,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:113,JOOWP-3,unmapped

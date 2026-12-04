@@ -80,7 +80,7 @@ supplies and what a site adds is recorded per surface in `resources/wordpress/co
   and `pingback.ping` is not advertised on the local 7.1.5 fixture.
 
 A green inventory comparison is not operation coverage. Every ledger row is `unmapped` until
-its ticket supplies a PHP contract, permission/error scenarios and independent live evidence.
+its owning ticket supplies a PHP contract, permission/error scenarios and independent live evidence.
 
 ## Reproducible commands
 

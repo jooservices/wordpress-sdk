@@ -33,6 +33,7 @@ FIELDS = (
     "classification",
     "note",
     "source",
+    "owner",
     "status",
 )
 CLASSIFICATIONS = ("core", "plugin-owned", "dynamic-extension-hook", "unavailable", "forbidden")
@@ -111,6 +112,12 @@ def build() -> str:
             "classification": "core",
             "note": notes.get((surface, operation), ""),
             "source": sources.get((surface, operation), ""),
+            "owner": {
+                "REST": "JOOWP-3",
+                "XML-RPC": "JOOWP-3",
+                "Ability": "JOOWP-4",
+                "AJAX": "JOOWP-110",
+            }[surface],
             "status": "unmapped",
         }
         rows.append(row)

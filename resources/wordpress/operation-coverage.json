@@ -87,6 +87,25 @@
         "POST /wp/v2/tags/(?P<id>[\\d]+)",
         "PUT /wp/v2/tags/(?P<id>[\\d]+)"
       ]
+    },
+    {
+      "ticket": "JOOWP-123",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/definitions.md",
+      "evidence": [
+        "tests/Unit/DefinitionsClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/definitions-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/statuses",
+        "GET /wp/v2/statuses/(?P<status>[\\w-]+)",
+        "GET /wp/v2/taxonomies",
+        "GET /wp/v2/taxonomies/(?P<taxonomy>[\\w-]+)",
+        "GET /wp/v2/types",
+        "GET /wp/v2/types/(?P<type>[\\w-]+)"
+      ]
     }
   ]
 }

@@ -25,6 +25,9 @@ use JOOservices\WordPressSdk\Resource\MediaClient;
 use JOOservices\WordPressSdk\Resource\CommentsClient;
 use JOOservices\WordPressSdk\Resource\CategoriesClient;
 use JOOservices\WordPressSdk\Resource\TagsClient;
+use JOOservices\WordPressSdk\Resource\TaxonomiesClient;
+use JOOservices\WordPressSdk\Resource\PostTypesClient;
+use JOOservices\WordPressSdk\Resource\StatusesClient;
 
 final readonly class SiteClient
 {
@@ -90,6 +93,21 @@ final readonly class SiteClient
     public function tags(): TagsClient
     {
         return new TagsClient($this);
+    }
+
+    public function taxonomies(): TaxonomiesClient
+    {
+        return new TaxonomiesClient($this);
+    }
+
+    public function postTypes(): PostTypesClient
+    {
+        return new PostTypesClient($this);
+    }
+
+    public function statuses(): StatusesClient
+    {
+        return new StatusesClient($this);
     }
 
     public function media(): MediaClient

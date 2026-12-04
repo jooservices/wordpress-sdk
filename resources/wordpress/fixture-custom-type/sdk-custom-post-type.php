@@ -8,6 +8,21 @@
 declare(strict_types=1);
 
 add_action('init', static function (): void {
+    register_taxonomy('sdk_genre', ['sdk_book'], [
+        'label' => 'SDK Genres',
+        'public' => true,
+        'hierarchical' => true,
+        'show_in_rest' => true,
+        'rest_namespace' => 'sdk/v1',
+        'rest_base' => 'genres',
+    ]);
+
+    register_taxonomy('sdk_hidden', ['sdk_book'], [
+        'label' => 'SDK Hidden',
+        'public' => false,
+        'show_in_rest' => false,
+    ]);
+
     register_post_type('sdk_book', [
         'label' => 'SDK Books',
         'public' => true,

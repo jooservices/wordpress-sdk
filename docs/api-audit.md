@@ -84,7 +84,7 @@ links implementation tickets to individual operations, contracts and runnable ev
 `unmapped` until their owning ticket supplies a PHP contract, permission/error scenarios and
 independent live evidence. JOOWP-17 classifies nine media REST identities, JOOWP-18
 classifies seven comments REST identities, JOOWP-122 classifies seven category REST
-identities, and JOOWP-120 classifies seven tag REST identities as `implemented`; all other rows remain `unmapped`.
+identities, JOOWP-120 classifies seven tag REST identities, and JOOWP-123 classifies six definition GET identities as `implemented`; all other rows remain `unmapped`.
 
 ## Reproducible commands
 

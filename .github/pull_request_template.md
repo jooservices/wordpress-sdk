@@ -1,6 +1,6 @@
 ## Jira
 
-Ticket: [JOOXF-000](https://jooservices.atlassian.net/browse/JOOXF-000)
+Ticket: [JOOWP-000](https://jooservices.atlassian.net/browse/JOOWP-000)
 
 ## Requirement
 
@@ -28,4 +28,4 @@ Ticket: [JOOXF-000](https://jooservices.atlassian.net/browse/JOOXF-000)
 
 ## Verification
 
-<!-- Result of `scripts/dev/check final` for the head commit. -->
+<!-- Result of `make verify` and CI for the exact head commit. -->

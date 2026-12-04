@@ -1,7 +1,6 @@
 """PR guard: a pull request follows the one template, links its Jira ticket and carries no AI trace.
 
-Standard library only, so a project's CI can run a copy of this file (`sync` puts the copy, the template and the workflow in a
-project). The rules come from the project's own `.ai/project.json`: ticketKeyRegex, commitMessage.regex and
+Standard library only, so CI can run this file directly. The rules come from the project's own `.ai/project.json`: ticketKeyRegex, commitMessage.regex and
 identity (name, email, forbiddenTraces).
 """
 
@@ -11,16 +10,12 @@ import argparse
 import hashlib
 import json
 import re
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 from typing import Any
 
-HERE = Path(__file__).resolve().parent
 TEMPLATE_NAME = "pull_request_template.md"
-GUARD_NAME = "pr_guard.py"
-WORKFLOW_NAME = "pr-guard.yml"
 COMMENT = re.compile(r"<!--.*?-->", re.DOTALL)
 BOT_BLOCK = re.compile(
     r"<!-- This is an auto-generated comment: [^>]*? by coderabbit\.ai -->.*?<!-- end of auto-generated comment: [^>]*? by coderabbit\.ai -->",
@@ -28,7 +23,7 @@ BOT_BLOCK = re.compile(
 )  # the review bot appends its summary to the description; the guard reads only what a person wrote
 PLACEHOLDER_KEY = re.compile(r"\b[A-Z][A-Z0-9]*-0+\b")
 PLACEHOLDER_CONTENT = re.compile(r"(?im)^\s*(?:[-*]\s*)?(?:TODO|TBD)\b")  # a section that only promises content
-TEMPLATE_SHA256 = "87845b8594cf11edd5877deac4dfa5f6a71c7f2b3fb83568c16bcd0887cadaa7"  # sha256 of pr_template.md; a test keeps them equal
+TEMPLATE_SHA256 = "b4c7219e7dd0775374ceef27dab585560e51914e485b65ecb335cffc96fccfcf"  # sha256 of the reviewed project template
 JIRA_BASE = re.compile(r"^Ticket:\s*\[[^\]]+\]\((https?://\S*?)[A-Z][A-Z0-9]*-0+\)\s*$", re.MULTILINE)
 TICKET_LINE = re.compile(r"^Ticket:\s*\[([^\]]+)\]\((https?://[^)\s]+)\)\s*$", re.MULTILINE)
 
@@ -52,11 +47,12 @@ def sections(body: str) -> dict[str, str]:
 
 def structure_problems(template: str, body: str) -> list[str]:
     wanted = headings(template)
-    present = [line.rstrip() for line in body.replace("\r\n", "\n").splitlines() if line.startswith("## ")]
+    visible = COMMENT.sub("", body.replace("\r\n", "\n"))
+    present = [line.rstrip() for line in visible.splitlines() if line.startswith("## ")]
     if present != wanted:
         return [f"the description must have exactly these sections in this order: {', '.join(item[3:] for item in wanted)}"]
     problems = []
-    for heading, content in sections(body).items():
+    for heading, content in sections(visible).items():
         if not content:
             problems.append(f"the section '{heading[3:]}' is empty")
         elif PLACEHOLDER_CONTENT.search(content):
@@ -65,11 +61,11 @@ def structure_problems(template: str, body: str) -> list[str]:
 
 
 def template_problems(template: str) -> list[str]:
-    """The project's template is the workspace template, byte for byte: one template for every project, no exceptions."""
+    """Reject unreviewed edits to the project's PR template."""
     return (
         []
         if hashlib.sha256(template.encode("utf-8")).hexdigest() == TEMPLATE_SHA256
-        else ["the pull request template differs from the workspace template"]
+        else ["the pull request template differs from the reviewed project template"]
     )
 
 
@@ -131,22 +127,6 @@ def check_commits(profile: dict[str, Any], revisions: str, repo: Path) -> list[s
     return problems
 
 
-def sync(project: Path, check_only: bool) -> list[str]:
-    """Put the canonical template, this guard and the workflow that runs it into the project's .github; report what differs."""
-    github = project / ".github"
-    targets = {
-        HERE / "pr_template.md": github / TEMPLATE_NAME,
-        Path(__file__).resolve(): github / GUARD_NAME,
-        HERE / "pr_guard_workflow.yml": github / "workflows" / WORKFLOW_NAME,
-    }
-    differing = [str(target) for source, target in targets.items() if not target.is_file() or target.read_bytes() != source.read_bytes()]
-    if not check_only:
-        for source, target in targets.items():
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(source, target)
-    return differing
-
-
 def run_check(args: argparse.Namespace) -> int:
     profile = json.loads(Path(args.profile).read_text(encoding="utf-8"))
     template = Path(args.template).read_text(encoding="utf-8")
@@ -160,17 +140,10 @@ def run_check(args: argparse.Namespace) -> int:
     return 1 if problems else 0
 
 
-def run_sync(args: argparse.Namespace) -> int:
-    differing = sync(Path(args.project).resolve(), args.check)
-    for path in differing:
-        print(f"pr-guard: {'differs' if args.check else 'wrote'}: {path}")
-    return 1 if (differing and args.check) else 0
-
-
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="pr-guard",
-        description="Check a pull request against the project template and identity, or sync the template and this guard into a project.",
+        description="Check a pull request against the project template and identity.",
     )
     commands = parser.add_subparsers(dest="command", required=True)
     check = commands.add_parser("check", help="check the pull request of a GitHub event file")
@@ -179,15 +152,12 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--template", default=f".github/{TEMPLATE_NAME}")
     check.add_argument("--commits", help="a revision range such as BASE..HEAD whose commits are checked too")
     check.add_argument("--repo", default=".")
-    sync_parser = commands.add_parser("sync", help="copy the canonical template, guard and workflow into a project")
-    sync_parser.add_argument("project")
-    sync_parser.add_argument("--check", action="store_true", help="only report a difference (exit 1)")
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
-    return run_check(args) if args.command == "check" else run_sync(args)
+    return run_check(args)
 
 
 if __name__ == "__main__":

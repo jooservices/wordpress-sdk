@@ -131,6 +131,24 @@ final class RequestExecutorTest extends TestCase
         }
     }
 
+    public function testCoreDuplicateUserErrorsAreValidationEvenWhenWordPressReturnsFiveHundred(): void
+    {
+        foreach (['existing_user_login', 'existing_user_email'] as $wpCode) {
+            $http = new RecordingClient(new Response(
+                500,
+                [],
+                '{"code":"' . $wpCode . '","message":"sdk-canary-secret"}'
+            ));
+            try {
+                (new RequestExecutor(new SiteConfig('https://example.test'), $http))->request('POST', 'wp/v2/users');
+                self::fail('Expected duplicate user failure.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame('wordpresssdk.validation.failed', $error->errorCode());
+                self::assertStringNotContainsString('sdk-canary-secret', (string) $error);
+            }
+        }
+    }
+
     public function testHttpFailureReportsOnlySafeContext(): void
     {
         $http = new RecordingClient(new Response(403, [], 'sdk-canary-secret'));

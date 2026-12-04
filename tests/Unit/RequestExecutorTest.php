@@ -107,7 +107,7 @@ final class RequestExecutorTest extends TestCase
         $http = new class implements ClientInterface {
             public function sendRequest(RequestInterface $request): ResponseInterface
             {
-                throw new class ('Connection lost') extends RuntimeException implements ClientExceptionInterface {
+                throw new class ('sdk-canary-secret') extends RuntimeException implements ClientExceptionInterface {
                 };
             }
         };
@@ -118,6 +118,12 @@ final class RequestExecutorTest extends TestCase
         } catch (WordPressSdkException $error) {
             self::assertSame('wordpresssdk.transport.failed', $error->errorCode());
             self::assertSame('wp/v2/posts', $error->getContext()['route']);
+            self::assertNull($error->getPrevious());
+            self::assertStringNotContainsString('sdk-canary-secret', (string) $error);
+            self::assertStringNotContainsString(
+                'sdk-canary-secret',
+                json_encode($error->toLogArray(), JSON_THROW_ON_ERROR),
+            );
         }
     }
 

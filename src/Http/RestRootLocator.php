@@ -21,10 +21,9 @@ final readonly class RestRootLocator
     {
         try {
             $response = $this->http->sendRequest($this->factory->createRequest('HEAD', $siteUrl));
-        } catch (ClientExceptionInterface $error) {
+        } catch (ClientExceptionInterface) {
             throw new WordPressSdkException(
                 'WordPress REST root discovery failed.',
-                previous: $error,
                 sdkCode: 'wordpresssdk.discovery.failed',
             );
         }

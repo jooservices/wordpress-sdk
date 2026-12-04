@@ -60,7 +60,7 @@ final class RestRootLocatorTest extends TestCase
         $http = new class implements ClientInterface {
             public function sendRequest(RequestInterface $request): ResponseInterface
             {
-                throw new class ('Connection lost') extends RuntimeException implements ClientExceptionInterface {
+                throw new class ('sdk-canary-secret') extends RuntimeException implements ClientExceptionInterface {
                 };
             }
         };
@@ -70,6 +70,12 @@ final class RestRootLocatorTest extends TestCase
             self::fail('Expected transport failure.');
         } catch (WordPressSdkException $error) {
             self::assertSame('wordpresssdk.discovery.failed', $error->errorCode());
+            self::assertNull($error->getPrevious());
+            self::assertStringNotContainsString('sdk-canary-secret', (string) $error);
+            self::assertStringNotContainsString(
+                'sdk-canary-secret',
+                json_encode($error->toLogArray(), JSON_THROW_ON_ERROR),
+            );
         }
     }
 }

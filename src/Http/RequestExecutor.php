@@ -88,10 +88,9 @@ final readonly class RequestExecutor
     {
         try {
             $response = $this->http->sendRequest($request);
-        } catch (ClientExceptionInterface $error) {
+        } catch (ClientExceptionInterface) {
             throw (new WordPressSdkException(
                 'WordPress request failed.',
-                previous: $error,
                 sdkCode: 'wordpresssdk.transport.failed',
             ))
                 ->withContext(['route' => $route]);

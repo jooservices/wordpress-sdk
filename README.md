@@ -19,3 +19,5 @@ The package enforces PHP 8.5+ and provides a PHP 8.5/8.6 CI matrix for Composer 
 See [contributing guidance](docs/contributing.md) for development commands.
 
 The [delivery plan](https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24805448/SDK+Delivery+Plan+and+Decisions) tracks the planned phases. The documentation here describes implemented behavior unless explicitly marked as planned.
+
+The approved release scope and compatibility policy are recorded in [ADR 0001](docs/decisions/0001-compatibility.md). Live WordPress verification in Docker is a planned delivery gate.

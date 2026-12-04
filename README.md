@@ -22,7 +22,9 @@ See [HTTP configuration and safety](docs/site-http.md), [authentication](docs/au
 
 The [delivery plan](https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24805448/SDK+Delivery+Plan+and+Decisions) tracks the planned phases. The documentation here describes implemented behavior unless explicitly marked as planned.
 
-The approved release scope and compatibility policy are recorded in [ADR 0001](docs/decisions/0001-compatibility.md). Live WordPress verification in Docker is a planned delivery gate.
+`make smoke` provisions WordPress 7.1.5 on `127.0.0.1`, seeds users and roles, checks that fixture over HTTP, installs this package in a temporary Composer project, and removes the containers, volumes and generated secrets. `make fixture-up`, `make fixture-test` and `make fixture-down` run those steps separately. `WP_FIXTURE_VERSION` selects `7.1.5`, `7.0.9` or `6.9.12`. The independent Composer consumer calls WordPress through the SDK and verifies authentication, read/write, permission errors and formatted-content round-trip. See [docs/testing.md](docs/testing.md).
+
+The approved release scope and compatibility policy are recorded in [ADR 0001](docs/decisions/0001-compatibility.md). Run `make smoke` for a disposable WordPress site and an independent Composer consumer that exercises SDK auth/read/write/format/cleanup. CI runs this smoke and the versioned inventory matrix.
 The shared Client, DTO and Exceptions package boundaries are recorded in [ADR 0002](docs/decisions/0002-shared-package-boundaries.md).
 
 The [external API inventory and release gate](docs/api-audit.md) records every externally callable operation supplied by stock WordPress across the three supported releases (REST route/method pairs, XML-RPC methods, built-in Abilities and core AJAX actions), with reproducible source and disposable-fixture evidence. `make inventory-check` keeps it coherent.

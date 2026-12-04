@@ -2,7 +2,7 @@
 
 Use PHP 8.5+, PSR-4 namespaces under `JOOservices\WordPressSdk`, strict types and the configured PHPCS/PHPStan rules. Keep transport, DTOs and exception concerns in their existing packages; add SDK behavior only when it belongs at the WordPress API boundary. Prefer narrow classes with explicit dependencies. Public behavior needs unit scenarios and a real WordPress integration scenario when the contract depends on WordPress.
 
-Create a ticket branch from `develop` in this checkout and keep one ticket per PR. Run `make precheck` for fast feedback and `make verify` before proposing a merge. The package foundation needs no WordPress fixture; later API tickets must verify against disposable WordPress. CI must pass and every valid review comment must be resolved; explain invalid feedback in its PR thread. Never commit `.env.test`, application passwords or generated coverage files.
+Create a ticket branch from `develop` in this checkout and keep one ticket per PR. Run `make precheck` for fast feedback and `make verify` before proposing a merge. `make smoke` is the disposable WordPress lifecycle. Later API tickets must use that fixture rather than a production site. The package still cannot make WordPress HTTP calls; JOOWP-9 and JOOWP-10 own that behavior. See [testing](testing.md). CI must pass and every valid review comment must be resolved; explain invalid feedback in its PR thread. Never commit `.env.test`, application passwords or generated coverage files.
 
 New resource support should document route availability, authorization, request validation, pagination, errors, examples and version compatibility. Include an independent consumer E2E scenario for user-visible behavior. Do not claim coverage from a generic route call alone.
 

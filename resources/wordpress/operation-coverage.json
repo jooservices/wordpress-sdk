@@ -46,6 +46,27 @@
         "POST /wp/v2/comments/(?P<id>[\\d]+)",
         "PUT /wp/v2/comments/(?P<id>[\\d]+)"
       ]
+    },
+    {
+      "ticket": "JOOWP-122",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/categories.md",
+      "evidence": [
+        "tests/Unit/TermDtoTest.php",
+        "tests/Unit/CategoriesClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/categories-fixture.php"
+      ],
+      "operations": [
+        "DELETE /wp/v2/categories/(?P<id>[\\d]+)",
+        "GET /wp/v2/categories",
+        "GET /wp/v2/categories/(?P<id>[\\d]+)",
+        "PATCH /wp/v2/categories/(?P<id>[\\d]+)",
+        "POST /wp/v2/categories",
+        "POST /wp/v2/categories/(?P<id>[\\d]+)",
+        "PUT /wp/v2/categories/(?P<id>[\\d]+)"
+      ]
     }
   ]
 }

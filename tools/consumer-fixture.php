@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
 use JOOservices\WordPressSdk\Discovery\AccessStatus;
+use JOOservices\WordPressSdk\Dto\RawRenderedField;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\Security\ApplicationPassword;
 use JOOservices\WordPressSdk\SiteClient;
@@ -90,6 +91,7 @@ requireConsumer($adminDiscovery->probeRead('wp/v2/users/me') === AccessStatus::A
 requireConsumer((new SiteClient($config))->discovery()->probeRead('wp/v2/users/me') === AccessStatus::Denied, 'anonymous read probe did not deny');
 $content = '<!-- wp:paragraph --><p>JOOWP-13 Tiếng Việt <strong>formatted</strong></p><!-- /wp:paragraph -->';
 $postId = null;
+$secondPostId = null;
 try {
     $created = $admin->request('POST', 'wp/v2/posts', [], [
         'status' => 'draft', 'title' => 'JOOWP-13 SDK consumer smoke', 'content' => $content,
@@ -98,8 +100,47 @@ try {
     $data = json_decode($created->body, true, 512, JSON_THROW_ON_ERROR);
     $postId = is_array($data) ? ($data['id'] ?? null) : null;
     requireConsumer(is_int($postId), 'created post ID missing');
-    $read = json_decode($admin->request('GET', 'wp/v2/posts/' . $postId, ['context' => 'edit'])->body, true, 512, JSON_THROW_ON_ERROR);
-    requireConsumer(is_array($read) && ($read['content']['raw'] ?? null) === $content, 'formatted post did not round-trip');
+    $read = $admin->read('wp/v2/posts/' . $postId, ['context' => 'edit']);
+    requireConsumer(is_array($read->data) && is_array($read->data['content'] ?? null), 'read DTO is missing content');
+    $field = RawRenderedField::fromWordPress($read->data['content']);
+    requireConsumer($field->raw === $content, 'formatted post did not round-trip');
+    requireConsumer(is_string($field->rendered) && str_contains($field->rendered, '<strong>formatted</strong>'), 'rendered formatting missing');
+    $second = $admin->request('POST', 'wp/v2/posts', [], [
+        'status' => 'draft', 'title' => 'JOOWP-12 second pagination fixture', 'content' => 'Second',
+    ]);
+    $secondData = json_decode($second->body, true, 512, JSON_THROW_ON_ERROR);
+    $secondPostId = is_array($secondData) ? ($secondData['id'] ?? null) : null;
+    requireConsumer(is_int($secondPostId), 'second draft ID missing');
+    $pages = iterator_to_array($admin->paginate('wp/v2/posts', [
+        'status' => 'draft', 'context' => 'edit', 'per_page' => 1,
+    ])->pages());
+    requireConsumer(count($pages) === 2, 'draft pagination did not stop after two pages');
+    $pageIds = [];
+    foreach ($pages as $page) {
+        requireConsumer(count($page->items) === 1 && is_int($page->items[0]['id'] ?? null), 'invalid page item');
+        $pageIds[] = $page->items[0]['id'];
+    }
+    sort($pageIds);
+    $expectedIds = [$postId, $secondPostId];
+    sort($expectedIds);
+    requireConsumer($pageIds === $expectedIds, 'pagination lost filtered draft IDs');
+    foreach ([
+        ['wp/v2/posts/999999999', 'wordpresssdk.resource.missing'],
+        ['joowp-missing/v1/items', 'wordpresssdk.route.unavailable'],
+    ] as [$route, $code]) {
+        try {
+            $admin->read($route);
+            throw new RuntimeException('consumer: missing resource succeeded');
+        } catch (WordPressSdkException $error) {
+            requireConsumer($error->errorCode() === $code, 'unexpected absent-resource category');
+        }
+    }
+    try {
+        $admin->request('POST', 'wp/v2/posts', [], ['status' => 'invalid-sdk-status']);
+        throw new RuntimeException('consumer: invalid status succeeded');
+    } catch (WordPressSdkException $error) {
+        requireConsumer($error->errorCode() === 'wordpresssdk.validation.failed', 'invalid status category');
+    }
     expectAuthCode($subscriber, 'wordpresssdk.auth.forbidden');
     expectAuthCode(new SiteClient($config), 'wordpresssdk.auth.unauthorized');
     expectAuthCode(
@@ -107,8 +148,11 @@ try {
         'wordpresssdk.auth.unauthorized',
     );
 } finally {
+    if (is_int($secondPostId)) {
+        $admin->request('DELETE', 'wp/v2/posts/' . $secondPostId, ['force' => true]);
+    }
     if (is_int($postId)) {
         $admin->request('DELETE', 'wp/v2/posts/' . $postId, ['force' => true]);
     }
 }
-echo "consumer: SDK discovery/auth/read/write/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/write/format/cleanup passed via installed Composer package\n";

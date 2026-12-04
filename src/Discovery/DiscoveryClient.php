@@ -93,8 +93,7 @@ final readonly class DiscoveryClient
         } catch (WordPressSdkException $error) {
             return match ($error->errorCode()) {
                 'wordpresssdk.auth.unauthorized', 'wordpresssdk.auth.forbidden' => AccessStatus::Denied,
-                'wordpresssdk.http.failed' => $error->getCode() === 404
-                    ? AccessStatus::NotFound : throw $error,
+                'wordpresssdk.route.unavailable', 'wordpresssdk.resource.missing' => AccessStatus::NotFound,
                 default => throw $error,
             };
         }

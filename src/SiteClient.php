@@ -8,11 +8,13 @@ use JOOservices\Client\Client\ClientBuilder;
 use JOOservices\Client\Resilience\RetryConfig;
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
 use JOOservices\WordPressSdk\Dto\HttpResult;
+use JOOservices\WordPressSdk\Dto\ApiResponse;
 use JOOservices\WordPressSdk\Discovery\DiscoveryClient;
 use JOOservices\WordPressSdk\Http\NoRedirectClientInterface;
 use JOOservices\WordPressSdk\Http\RequestExecutor;
 use JOOservices\WordPressSdk\Http\RestRootLocator;
 use JOOservices\WordPressSdk\Security\CredentialProvider;
+use JOOservices\WordPressSdk\Pagination\Paginator;
 use InvalidArgumentException;
 use Psr\Http\Client\ClientInterface;
 
@@ -47,12 +49,24 @@ final readonly class SiteClient
         return new self($config->withDiscoveredRestRoot($root), $http, $credentials);
     }
 
-    /** @param array<string, scalar|null> $query
+    /** @param array<string, mixed> $query
      *  @param array<string, mixed>|null $body
      */
     public function request(string $method, string $route, array $query = [], ?array $body = null): HttpResult
     {
         return $this->executor->request($method, $route, $query, $body);
+    }
+
+    /** @param array<string, mixed> $query */
+    public function read(string $route, array $query = []): ApiResponse
+    {
+        return ApiResponse::fromHttpResult($this->request('GET', $route, $query));
+    }
+
+    /** @param array<string, mixed> $filters */
+    public function paginate(string $route, array $filters = []): Paginator
+    {
+        return new Paginator($this, $route, $filters);
     }
 
     public function discovery(): DiscoveryClient

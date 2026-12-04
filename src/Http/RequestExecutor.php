@@ -23,7 +23,7 @@ final readonly class RequestExecutor
     ) {
     }
 
-    /** @param array<string, scalar|null> $query
+    /** @param array<string, mixed> $query
      *  @param array<string, mixed>|null $body
      */
     public function request(string $method, string $route, array $query = [], ?array $body = null): HttpResult
@@ -39,9 +39,7 @@ final readonly class RequestExecutor
             throw new WordPressSdkException('Invalid REST route.', sdkCode: 'wordpresssdk.route.invalid');
         }
         foreach ($query as $value) {
-            if (is_float($value) && ! is_finite($value)) {
-                throw new WordPressSdkException('Invalid REST query value.', sdkCode: 'wordpresssdk.request.invalid');
-            }
+            self::assertQueryValue($value);
         }
         $uri = $this->config->restRoot . $route;
         if ($query !== []) {
@@ -79,9 +77,23 @@ final readonly class RequestExecutor
         }
         if ($response->getStatusCode() >= 400) {
             $status = $response->getStatusCode();
-            $sdkCode = match ($status) {
-                401 => 'wordpresssdk.auth.unauthorized',
-                403 => 'wordpresssdk.auth.forbidden',
+            $wpCode = null;
+            try {
+                $error = json_decode((string) $response->getBody(), true, 512, JSON_THROW_ON_ERROR);
+                if (is_array($error) && is_string($error['code'] ?? null)) {
+                    $wpCode = $error['code'];
+                }
+            } catch (JsonException) {
+                // A non-JSON error body never enters public exception context.
+            }
+            $sdkCode = match (true) {
+                in_array($status, [400, 422], true) => 'wordpresssdk.validation.failed',
+                $status === 401 => 'wordpresssdk.auth.unauthorized',
+                $status === 403 => 'wordpresssdk.auth.forbidden',
+                $status === 404 && $wpCode === 'rest_no_route' => 'wordpresssdk.route.unavailable',
+                $status === 404 => 'wordpresssdk.resource.missing',
+                $status === 429 => 'wordpresssdk.rate.limited',
+                $status >= 500 => 'wordpresssdk.server.failed',
                 default => 'wordpresssdk.http.failed',
             };
             throw (new WordPressSdkException(
@@ -96,5 +108,21 @@ final readonly class RequestExecutor
         }
 
         return new HttpResult($response->getStatusCode(), (string) $response->getBody(), $headers, $requestId);
+    }
+
+    private static function assertQueryValue(mixed $value, int $depth = 0): void
+    {
+        if ($depth > 32) {
+            throw new WordPressSdkException('REST query nesting is too deep.', sdkCode: 'wordpresssdk.request.invalid');
+        }
+        if (is_array($value)) {
+            foreach ($value as $nested) {
+                self::assertQueryValue($nested, $depth + 1);
+            }
+            return;
+        }
+        if (($value !== null && ! is_scalar($value)) || (is_float($value) && ! is_finite($value))) {
+            throw new WordPressSdkException('Invalid REST query value.', sdkCode: 'wordpresssdk.request.invalid');
+        }
     }
 }

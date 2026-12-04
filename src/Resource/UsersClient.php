@@ -21,7 +21,7 @@ final readonly class UsersClient
     {
     }
 
-    public function create(UserWrite $write): UserRecord
+    public function create(#[\SensitiveParameter] UserWrite $write): UserRecord
     {
         $body = $write->toBody();
         foreach (['username', 'email', 'password'] as $required) {
@@ -35,32 +35,32 @@ final readonly class UsersClient
         return self::record(ApiResponse::fromHttpResult($this->site->request('POST', self::ROUTE, body: $body)));
     }
 
-    public function update(int $id, UserWrite $write): UserRecord
+    public function update(int $id, #[\SensitiveParameter] UserWrite $write): UserRecord
     {
         return $this->write('POST', self::item($id), $write);
     }
 
-    public function replace(int $id, UserWrite $write): UserRecord
+    public function replace(int $id, #[\SensitiveParameter] UserWrite $write): UserRecord
     {
         return $this->write('PUT', self::item($id), $write);
     }
 
-    public function patch(int $id, UserWrite $write): UserRecord
+    public function patch(int $id, #[\SensitiveParameter] UserWrite $write): UserRecord
     {
         return $this->write('PATCH', self::item($id), $write);
     }
 
-    public function updateMe(UserWrite $write): UserRecord
+    public function updateMe(#[\SensitiveParameter] UserWrite $write): UserRecord
     {
         return $this->write('POST', self::ROUTE . '/me', $write);
     }
 
-    public function replaceMe(UserWrite $write): UserRecord
+    public function replaceMe(#[\SensitiveParameter] UserWrite $write): UserRecord
     {
         return $this->write('PUT', self::ROUTE . '/me', $write);
     }
 
-    public function patchMe(UserWrite $write): UserRecord
+    public function patchMe(#[\SensitiveParameter] UserWrite $write): UserRecord
     {
         return $this->write('PATCH', self::ROUTE . '/me', $write);
     }
@@ -108,7 +108,7 @@ final readonly class UsersClient
         return self::record($this->site->read(self::ROUTE . '/me', self::readQuery($context, $fields)));
     }
 
-    private function write(string $method, string $route, UserWrite $write): UserRecord
+    private function write(string $method, string $route, #[\SensitiveParameter] UserWrite $write): UserRecord
     {
         return self::record(ApiResponse::fromHttpResult($this->site->request(
             $method,

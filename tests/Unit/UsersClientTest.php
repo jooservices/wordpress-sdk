@@ -70,6 +70,41 @@ final class UsersClientTest extends TestCase
         $this->assertError(static fn() => $users->delete(1, 2), 'wordpresssdk.response.invalid');
     }
 
+    public function testRejectedWritesRedactPasswordFromCapturedTraceArguments(): void
+    {
+        $previous = ini_set('zend.exception_ignore_args', '0');
+        $canary = bin2hex(random_bytes(16));
+        $http = new QueueClient(array_fill(0, 7, new Response(403, [], '{"code":"rest_forbidden"}')));
+        $users = (new SiteClient(new SiteConfig('https://example.test'), $http))->users();
+        $write = new UserWrite(password: $canary);
+        $actions = [
+            static fn() => $users->create(new UserWrite('writer', 'writer@example.test', $canary)),
+            static fn() => $users->update(5, $write),
+            static fn() => $users->replace(5, $write),
+            static fn() => $users->patch(5, $write),
+            static fn() => $users->updateMe($write),
+            static fn() => $users->replaceMe($write),
+            static fn() => $users->patchMe($write),
+        ];
+        try {
+            foreach ($actions as $action) {
+                try {
+                    $action();
+                    self::fail('Expected rejected user write.');
+                } catch (WordPressSdkException $error) {
+                    self::assertSame('wordpresssdk.auth.forbidden', $error->errorCode());
+                    $arguments = array_map(static fn(array $frame): array => $frame['args'] ?? [], $error->getTrace());
+                    self::assertStringNotContainsString($canary, var_export($arguments, true));
+                    self::assertStringNotContainsString($canary, var_export($error->getTrace(), true));
+                }
+            }
+        } finally {
+            if ($previous !== false) {
+                ini_set('zend.exception_ignore_args', $previous);
+            }
+        }
+    }
+
     public function testCollectionItemAndCurrentUserHaveTypedResponsesAndCorrectRoutes(): void
     {
         $http = new QueueClient([

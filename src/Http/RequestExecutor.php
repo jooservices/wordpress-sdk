@@ -28,8 +28,12 @@ final readonly class RequestExecutor
     /** @param array<string, mixed> $query
      *  @param array<string, mixed>|null $body
      */
-    public function request(string $method, string $route, array $query = [], ?array $body = null): HttpResult
-    {
+    public function request(
+        string $method,
+        string $route,
+        array $query = [],
+        #[\SensitiveParameter] ?array $body = null,
+    ): HttpResult {
         $request = $this->prepareRequest($method, $route, $query);
         if ($body !== null) {
             try {

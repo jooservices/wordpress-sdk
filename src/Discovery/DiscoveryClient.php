@@ -6,6 +6,8 @@ namespace JOOservices\WordPressSdk\Discovery;
 
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\Dto\PostTypeRoute;
+use JOOservices\WordPressSdk\Dto\TaxonomyRoute;
+use JOOservices\WordPressSdk\Dto\DefinitionFields;
 use JOOservices\WordPressSdk\SiteClient;
 use JsonException;
 use stdClass;
@@ -86,6 +88,19 @@ final readonly class DiscoveryClient
         }
 
         return $type;
+    }
+
+    public function taxonomy(string $slug): TaxonomyRoute
+    {
+        $slug = DefinitionFields::routeSlug($slug);
+        $route = TaxonomyRoute::fromDefinition($this->site->taxonomies()->get($slug));
+        if (! in_array('GET', $this->options($route->route)->methods, true)) {
+            throw new WordPressSdkException(
+                'The taxonomy REST collection is unavailable.',
+                sdkCode: 'wordpresssdk.route.unavailable',
+            );
+        }
+        return $route;
     }
 
     public function capabilities(): CapabilitySnapshot

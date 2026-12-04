@@ -1,0 +1,23 @@
+{
+  "ticket": "JOOWP-121",
+  "surface": "plugin-owned REST",
+  "fixture": "resources/wordpress/fixture-custom-type/sdk-custom-post-type.php",
+  "taxonomies": [
+    {
+      "slug": "sdk_genre",
+      "namespace": "sdk/v1",
+      "base": "genres",
+      "hierarchical": true,
+      "collection_methods": ["GET", "POST"],
+      "item_methods": ["GET", "POST", "PUT", "PATCH", "DELETE"]
+    },
+    {
+      "slug": "sdk_label",
+      "namespace": "sdk/v1",
+      "base": "labels",
+      "hierarchical": false,
+      "collection_methods": ["GET", "POST"],
+      "item_methods": ["GET", "POST", "PUT", "PATCH", "DELETE"]
+    }
+  ]
+}

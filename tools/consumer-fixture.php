@@ -42,6 +42,7 @@ require __DIR__ . '/comments-arguments-fixture.php';
 require __DIR__ . '/categories-fixture.php';
 require __DIR__ . '/tags-fixture.php';
 require __DIR__ . '/definitions-fixture.php';
+require __DIR__ . '/custom-taxonomies-fixture.php';
 $installedPath = dirname($autoload) . '/composer/installed.json';
 $payload = json_decode((string) file_get_contents($installedPath), true, 512, JSON_THROW_ON_ERROR);
 $packages = is_array($payload) && array_is_list($payload) ? $payload : (is_array($payload) ? ($payload['packages'] ?? []) : []);
@@ -91,7 +92,7 @@ function independentContentRead(
 ): array {
     if (in_array($resource, ['posts', 'pages', 'media', 'comments', 'categories', 'tags'], true)) {
         $route = 'wp/v2/' . $resource;
-    } elseif (preg_match('~^sdk/v1/library-items(?:/[1-9][0-9]*/(?:revisions|autosaves))?$~D', $resource) === 1) {
+    } elseif (preg_match('~^sdk/v1/(?:library-items(?:/[1-9][0-9]*/(?:revisions|autosaves))?|genres|labels)$~D', $resource) === 1) {
         $route = $resource;
     } else {
         throw new RuntimeException('consumer: invalid independent resource');
@@ -266,6 +267,7 @@ try {
     $admin->request('POST', $pluginRoute, body: ['status' => 'active']);
     $customPluginActive = true;
     verifyDefinitionResources($admin, $subscriber, $url, $credentials['admin']);
+    verifyCustomTaxonomyTerms($admin, $subscriber, $url, $credentials['admin']);
     $type = $admin->discovery()->postType('sdk_book');
     requireConsumer(
         $type->namespace === 'sdk/v1' && $type->base === 'library-items'
@@ -507,4 +509,4 @@ try {
         $admin->request('DELETE', 'wp/v2/posts/' . $postId, ['force' => true]);
     }
 }
-echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/definitions/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/definitions/custom-taxonomies/format/cleanup passed via installed Composer package\n";

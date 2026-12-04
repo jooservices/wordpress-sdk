@@ -144,7 +144,10 @@ def check_ledger() -> list[str]:
     unknown = classifications - {"core", "plugin-owned", "dynamic-extension-hook", "unavailable", "forbidden"}
     if unknown:
         return [f"unknown classification {sorted(unknown)}"]
-    if any(row["owner"] not in {"JOOWP-3", "JOOWP-4", "JOOWP-110", "JOOWP-17", "JOOWP-18", "JOOWP-120", "JOOWP-122", "JOOWP-123"} for row in rows):
+    coverage = json.loads((RESOURCES / "operation-coverage.json").read_text(encoding="utf-8"))
+    planned_owners = {"JOOWP-3", "JOOWP-4", "JOOWP-110"}
+    implemented_owners = {ticket["ticket"] for ticket in coverage["tickets"]}
+    if any(row["owner"] not in planned_owners | implemented_owners for row in rows):
         return ["a ledger row lacks an owning implementation phase or ticket"]
     if any(not row["registered_versions"] for row in rows):
         return ["a ledger row has no registered version"]

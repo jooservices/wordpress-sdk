@@ -60,6 +60,7 @@ class InventorySnapshotTest(unittest.TestCase):
     def test_snapshots_are_coherent(self):
         checker = load_tool("check-inventory")
         self.assertEqual(checker.validate_snapshots(), [])
+        self.assertEqual(checker.check_ledger(), [])
         self.assertEqual(checker.check_traces(), [])
 
     def test_advertised_surface_is_a_subset_of_registered_source(self):

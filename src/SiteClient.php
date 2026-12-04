@@ -29,6 +29,7 @@ use JOOservices\WordPressSdk\Resource\TaxonomiesClient;
 use JOOservices\WordPressSdk\Resource\PostTypesClient;
 use JOOservices\WordPressSdk\Resource\StatusesClient;
 use JOOservices\WordPressSdk\Resource\TaxonomyTermsClient;
+use JOOservices\WordPressSdk\Resource\UsersClient;
 
 final readonly class SiteClient
 {
@@ -84,6 +85,11 @@ final readonly class SiteClient
     public function comments(): CommentsClient
     {
         return new CommentsClient($this);
+    }
+
+    public function users(): UsersClient
+    {
+        return new UsersClient($this);
     }
 
     public function categories(): CategoriesClient

@@ -47,3 +47,10 @@ add_filter('map_meta_cap', static function (array $caps, string $cap, int $userI
 
     return user_can($userId, 'delete_post', $parent->ID) ? ['exist'] : $caps;
 }, 10, 4);
+
+// Test-only: allow URL sideload to fetch an asset from this disposable WordPress container.
+add_filter('http_request_host_is_external', static function (bool $external, string $host, string $url): bool {
+    $path = parse_url($url, PHP_URL_PATH);
+    return $host === 'wordpress' && is_string($path) && str_starts_with($path, '/wp-content/uploads/')
+        ? true : $external;
+}, 10, 3);

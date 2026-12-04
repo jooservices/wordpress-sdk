@@ -5,6 +5,7 @@ declare(strict_types=1);
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
 use JOOservices\WordPressSdk\Discovery\AccessStatus;
 use JOOservices\WordPressSdk\Dto\ContentWrite;
+use JOOservices\WordPressSdk\Dto\MediaWrite;
 use JOOservices\WordPressSdk\Dto\RawRenderedField;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\Security\ApplicationPassword;
@@ -32,6 +33,10 @@ if ($scheme !== 'http' || $host !== '127.0.0.1' || $path !== '' || $hasExtra || 
     exit(1);
 }
 require $autoload;
+require __DIR__ . '/media-create-fixture.php';
+require __DIR__ . '/media-update-fixture.php';
+require __DIR__ . '/media-list-fixture.php';
+require __DIR__ . '/media-edit-fixture.php';
 $installedPath = dirname($autoload) . '/composer/installed.json';
 $payload = json_decode((string) file_get_contents($installedPath), true, 512, JSON_THROW_ON_ERROR);
 $packages = is_array($payload) && array_is_list($payload) ? $payload : (is_array($payload) ? ($payload['packages'] ?? []) : []);
@@ -79,7 +84,7 @@ function independentContentRead(
     array $query = [],
     int $expectedStatus = 200,
 ): array {
-    if (in_array($resource, ['posts', 'pages'], true)) {
+    if (in_array($resource, ['posts', 'pages', 'media'], true)) {
         $route = 'wp/v2/' . $resource;
     } elseif (preg_match('~^sdk/v1/library-items(?:/[1-9][0-9]*/(?:revisions|autosaves))?$~D', $resource) === 1) {
         $route = $resource;
@@ -156,6 +161,7 @@ $bookId = null;
 $noteId = null;
 $stockId = null;
 $customPluginActive = false;
+$mediaIds = [];
 try {
     $created = $admin->request('POST', 'wp/v2/posts', [], [
         'status' => 'draft', 'title' => 'JOOWP-13 SDK consumer smoke', 'content' => $content,
@@ -327,6 +333,125 @@ try {
     } catch (WordPressSdkException $error) {
         requireConsumer($error->errorCode() === 'wordpresssdk.auth.forbidden', 'stock revision permission category');
     }
+    $mediaOptions = json_decode($admin->request('OPTIONS', 'wp/v2/media')->body, true, 512, JSON_THROW_ON_ERROR);
+    requireConsumer(is_array($mediaOptions) && is_array($mediaOptions['endpoints'] ?? null), 'media OPTIONS invalid');
+    $urlUploadAdvertised = false;
+    foreach ($mediaOptions['endpoints'] as $endpoint) {
+        if (is_array($endpoint) && in_array('POST', $endpoint['methods'] ?? [], true)
+            && is_array($endpoint['args'] ?? null) && array_key_exists('url', $endpoint['args'])) {
+            $urlUploadAdvertised = true;
+        }
+    }
+    $media = $admin->media();
+    $image = base64_decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAoAAAAUCAIAAAA7jDsBAAAACXBIWXMAAA7EAAAOxAGVKw4b'
+        . 'AAAAGElEQVQokWPUSDnBgBsw4ZEblR6VJkkaAGcxAXyKGCIiAAAAAElFTkSuQmCC',
+        true,
+    );
+    requireConsumer(is_string($image), 'media fixture image invalid');
+    foreach ([false, true] as $multipart) {
+        $uploaded = $media->uploads()->uploadBytes(
+            $image,
+            'joowp17-' . bin2hex(random_bytes(4)) . '.png',
+            'image/png',
+            new MediaWrite(
+                altText: 'JOOWP-17 image', post: $postId,
+                title: ['raw' => 'JOOWP-17 media title'],
+                caption: ['raw' => 'JOOWP-17 media caption'],
+            ),
+            multipart: $multipart,
+        );
+        $mediaIds[] = $uploaded->id;
+        requireConsumer(
+            $uploaded->mimeType === 'image/png' && $uploaded->altText === 'JOOWP-17 image'
+            && $uploaded->post === $postId && is_string($uploaded->sourceUrl),
+            'typed media upload metadata failed',
+        );
+        requireConsumer(independentPublicHtml($url, $uploaded->sourceUrl) === $image, 'public media bytes mismatch');
+        $stored = independentContentRead($url, 'joowp13_admin', $credentials['admin'], 'media', $uploaded->id, ['context' => 'edit']);
+        requireConsumer(
+            ($stored['alt_text'] ?? null) === 'JOOWP-17 image' && ($stored['post'] ?? null) === $postId
+            && ($stored['caption']['raw'] ?? null) === 'JOOWP-17 media caption',
+            'independent media metadata mismatch',
+        );
+        requireConsumer($media->get($uploaded->id, 'edit')->id === $uploaded->id, 'media GET failed');
+        requireConsumer($media->list(['include' => [$uploaded->id]])->items[0]->id === $uploaded->id, 'media list failed');
+        requireConsumer($media->page(['include' => [$uploaded->id]])->items[0]->id === $uploaded->id, 'media page failed');
+        foreach (['update', 'replace', 'patch'] as $method) {
+            $alt = 'JOOWP-17 ' . $method;
+            requireConsumer($media->{$method}($uploaded->id, new MediaWrite(altText: $alt))->altText === $alt, 'media update failed');
+            $readBack = independentContentRead($url, 'joowp13_admin', $credentials['admin'], 'media', $uploaded->id);
+            requireConsumer(($readBack['alt_text'] ?? null) === $alt, 'media update not persisted');
+        }
+        foreach (['0', ''] as $title) {
+            $media->update($uploaded->id, new MediaWrite(title: ['raw' => $title]));
+            $titleRead = independentContentRead(
+                $url, 'joowp13_admin', $credentials['admin'], 'media', $uploaded->id, ['context' => 'edit'],
+            );
+            requireConsumer(($titleRead['title']['raw'] ?? null) === $title, 'raw media title did not persist');
+        }
+        if ($urlUploadAdvertised && ! $multipart) {
+            $path = parse_url($uploaded->sourceUrl, PHP_URL_PATH);
+            requireConsumer(is_string($path) && str_starts_with($path, '/wp-content/uploads/'), 'media source path invalid');
+            $sideloaded = $media->uploads()->createFromUrl(
+                'http://wordpress' . $path,
+                new MediaWrite(altText: 'JOOWP-17 URL sideload'),
+            );
+            $mediaIds[] = $sideloaded->id;
+            requireConsumer(
+                $sideloaded->altText === 'JOOWP-17 URL sideload' && is_string($sideloaded->sourceUrl),
+                'URL sideload response metadata invalid',
+            );
+            $sideloadedBytes = independentPublicHtml($url, $sideloaded->sourceUrl);
+            $imageSize = getimagesizefromstring($sideloadedBytes);
+            requireConsumer(
+                is_array($imageSize) && $imageSize[0] === 10 && $imageSize[1] === 20,
+                'URL sideload public image dimensions mismatch',
+            );
+            $sideloadedRaw = independentContentRead(
+                $url, 'joowp13_admin', $credentials['admin'], 'media', $sideloaded->id,
+            );
+            requireConsumer(
+                ($sideloadedRaw['alt_text'] ?? null) === 'JOOWP-17 URL sideload'
+                && ($sideloadedRaw['mime_type'] ?? null) === 'image/png',
+                'URL sideload independent metadata mismatch',
+            );
+            $media->delete($sideloaded->id);
+            $mediaIds = array_values(array_diff($mediaIds, [$sideloaded->id]));
+        }
+        requireConsumer($media->postProcess($uploaded->id)->id === $uploaded->id, 'media post-process failed');
+        $edited = $media->edit($uploaded->id, ['src' => $uploaded->sourceUrl, 'rotation' => 90]);
+        $mediaIds[] = $edited->id;
+        requireConsumer($edited->id !== $uploaded->id && is_string($edited->sourceUrl), 'media edit failed');
+        requireConsumer(independentPublicHtml($url, $edited->sourceUrl) !== $image, 'media edit did not change public bytes');
+        foreach ([$edited->id, $uploaded->id] as $id) {
+            requireConsumer($media->delete($id)->record->id === $id, 'media delete failed');
+            independentContentRead($url, 'joowp13_admin', $credentials['admin'], 'media', $id, expectedStatus: 404);
+            $mediaIds = array_values(array_diff($mediaIds, [$id]));
+        }
+    }
+    verifyMediaCreateArguments($admin, $url, $credentials['admin'], $image, $postId, $urlUploadAdvertised, $mediaIds);
+    verifyMediaUpdateArguments($admin, $url, $credentials['admin'], $image, $postId, $mediaIds);
+    verifyMediaCollectionFilters($admin, $url, $credentials['admin'], $image, $postId, $mediaIds);
+    verifyMediaEditArguments($admin, $url, $credentials['admin'], $image, $postId, $mediaIds);
+    try {
+        $media->uploads()->uploadBytes('large', 'joowp17-large.txt', 'text/plain', maxBytes: 2);
+        throw new RuntimeException('consumer: oversized upload succeeded');
+    } catch (WordPressSdkException $error) {
+        requireConsumer($error->errorCode() === 'wordpresssdk.upload.toolarge', 'upload size error category');
+    }
+    try {
+        $subscriber->media()->uploads()->uploadBytes('text', 'joowp17-private.txt', 'text/plain');
+        throw new RuntimeException('consumer: subscriber media upload succeeded');
+    } catch (WordPressSdkException $error) {
+        requireConsumer($error->errorCode() === 'wordpresssdk.auth.forbidden', 'media permission error category');
+    }
+    try {
+        $media->uploads()->uploadBytes('MZbad', 'joowp17-blocked.exe', 'application/x-msdownload');
+        throw new RuntimeException('consumer: unsupported media upload succeeded');
+    } catch (WordPressSdkException $error) {
+        requireConsumer($error->errorCode() === 'wordpresssdk.upload.rejected', 'media type error category');
+    }
     foreach (['posts', 'pages'] as $resource) {
         try {
             $subscriber->{$resource}()->create(new ContentWrite(title: 'Must not create', status: 'draft'));
@@ -348,6 +473,9 @@ try {
         'wordpresssdk.auth.unauthorized',
     );
 } finally {
+    foreach (array_reverse($mediaIds) as $id) {
+        $admin->media()->delete($id);
+    }
     if (is_int($stockId)) {
         $admin->posts()->delete($stockId, force: true);
     }
@@ -370,4 +498,4 @@ try {
         $admin->request('DELETE', 'wp/v2/posts/' . $postId, ['force' => true]);
     }
 }
-echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages and custom type/history CRUD/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages and custom type/history/media CRUD/format/cleanup passed via installed Composer package\n";

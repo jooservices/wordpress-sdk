@@ -1,0 +1,299 @@
+{
+  "source": "https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24739897/SDK+API+Inventory+and+Compatibility",
+  "families": [
+    {
+      "id": 1,
+      "domain": "Content",
+      "resource": "Posts",
+      "representative_route": "wp/v2/posts"
+    },
+    {
+      "id": 2,
+      "domain": "Content",
+      "resource": "Pages",
+      "representative_route": "wp/v2/pages"
+    },
+    {
+      "id": 3,
+      "domain": "Content",
+      "resource": "Custom post types",
+      "representative_route": "discovered rest_namespace/rest_base"
+    },
+    {
+      "id": 4,
+      "domain": "Content",
+      "resource": "Post/page/custom revisions",
+      "representative_route": "{type}/{id}/revisions"
+    },
+    {
+      "id": 5,
+      "domain": "Content",
+      "resource": "Post/page/custom autosaves",
+      "representative_route": "{type}/{id}/autosaves"
+    },
+    {
+      "id": 6,
+      "domain": "Content",
+      "resource": "Media/attachments",
+      "representative_route": "wp/v2/media (+ media actions)"
+    },
+    {
+      "id": 7,
+      "domain": "Content",
+      "resource": "Comments",
+      "representative_route": "wp/v2/comments"
+    },
+    {
+      "id": 8,
+      "domain": "Taxonomy",
+      "resource": "Categories",
+      "representative_route": "wp/v2/categories"
+    },
+    {
+      "id": 9,
+      "domain": "Taxonomy",
+      "resource": "Tags",
+      "representative_route": "wp/v2/tags"
+    },
+    {
+      "id": 10,
+      "domain": "Taxonomy",
+      "resource": "Custom taxonomy terms",
+      "representative_route": "discovered rest_namespace/rest_base"
+    },
+    {
+      "id": 11,
+      "domain": "Taxonomy",
+      "resource": "Taxonomy definitions",
+      "representative_route": "wp/v2/taxonomies"
+    },
+    {
+      "id": 12,
+      "domain": "Taxonomy",
+      "resource": "Post type definitions",
+      "representative_route": "wp/v2/types"
+    },
+    {
+      "id": 13,
+      "domain": "Taxonomy",
+      "resource": "Post statuses",
+      "representative_route": "wp/v2/statuses"
+    },
+    {
+      "id": 14,
+      "domain": "Identity",
+      "resource": "Users and current user",
+      "representative_route": "wp/v2/users, users/me"
+    },
+    {
+      "id": 15,
+      "domain": "Identity",
+      "resource": "Application Passwords",
+      "representative_route": "wp/v2/users/{id|me}/application-passwords"
+    },
+    {
+      "id": 16,
+      "domain": "Site",
+      "resource": "Search",
+      "representative_route": "wp/v2/search"
+    },
+    {
+      "id": 17,
+      "domain": "Site",
+      "resource": "REST-exposed site settings",
+      "representative_route": "wp/v2/settings"
+    },
+    {
+      "id": 18,
+      "domain": "Site",
+      "resource": "Plugins",
+      "representative_route": "wp/v2/plugins"
+    },
+    {
+      "id": 19,
+      "domain": "Site",
+      "resource": "Themes",
+      "representative_route": "wp/v2/themes"
+    },
+    {
+      "id": 20,
+      "domain": "Site",
+      "resource": "Site Health tests",
+      "representative_route": "wp-site-health/v1/tests"
+    },
+    {
+      "id": 21,
+      "domain": "Editor",
+      "resource": "Synced blocks",
+      "representative_route": "wp/v2/blocks"
+    },
+    {
+      "id": 22,
+      "domain": "Editor",
+      "resource": "Block types",
+      "representative_route": "wp/v2/block-types"
+    },
+    {
+      "id": 23,
+      "domain": "Editor",
+      "resource": "Block renderer",
+      "representative_route": "wp/v2/block-renderer"
+    },
+    {
+      "id": 24,
+      "domain": "Editor",
+      "resource": "Block directory",
+      "representative_route": "wp/v2/block-directory/search"
+    },
+    {
+      "id": 25,
+      "domain": "Editor",
+      "resource": "Block patterns",
+      "representative_route": "wp/v2/block-patterns/patterns"
+    },
+    {
+      "id": 26,
+      "domain": "Editor",
+      "resource": "Block pattern categories",
+      "representative_route": "wp/v2/block-patterns/categories"
+    },
+    {
+      "id": 27,
+      "domain": "Editor",
+      "resource": "Pattern directory",
+      "representative_route": "wp/v2/pattern-directory/patterns"
+    },
+    {
+      "id": 28,
+      "domain": "Navigation",
+      "resource": "Menus",
+      "representative_route": "wp/v2/menus"
+    },
+    {
+      "id": 29,
+      "domain": "Navigation",
+      "resource": "Menu items",
+      "representative_route": "wp/v2/menu-items"
+    },
+    {
+      "id": 30,
+      "domain": "Navigation",
+      "resource": "Menu locations",
+      "representative_route": "wp/v2/menu-locations"
+    },
+    {
+      "id": 31,
+      "domain": "Navigation",
+      "resource": "Navigation posts",
+      "representative_route": "wp/v2/navigation"
+    },
+    {
+      "id": 32,
+      "domain": "Navigation",
+      "resource": "Navigation revisions",
+      "representative_route": "wp/v2/navigation/{id}/revisions"
+    },
+    {
+      "id": 33,
+      "domain": "Navigation",
+      "resource": "Navigation fallback",
+      "representative_route": "wp-block-editor/v1/navigation-fallback"
+    },
+    {
+      "id": 34,
+      "domain": "Design",
+      "resource": "Templates",
+      "representative_route": "wp/v2/templates"
+    },
+    {
+      "id": 35,
+      "domain": "Design",
+      "resource": "Template parts",
+      "representative_route": "wp/v2/template-parts"
+    },
+    {
+      "id": 36,
+      "domain": "Design",
+      "resource": "Template revisions/autosaves",
+      "representative_route": "{template-type}/{id}/{revisions|autosaves}"
+    },
+    {
+      "id": 37,
+      "domain": "Design",
+      "resource": "Global styles, revisions, variations",
+      "representative_route": "wp/v2/global-styles"
+    },
+    {
+      "id": 38,
+      "domain": "Design",
+      "resource": "Sidebars",
+      "representative_route": "wp/v2/sidebars"
+    },
+    {
+      "id": 39,
+      "domain": "Design",
+      "resource": "Widgets and widget types",
+      "representative_route": "wp/v2/widgets, widget-types"
+    },
+    {
+      "id": 40,
+      "domain": "Design",
+      "resource": "Font families and faces",
+      "representative_route": "wp/v2/font-families, font-faces"
+    },
+    {
+      "id": 41,
+      "domain": "Design",
+      "resource": "Font collections",
+      "representative_route": "wp/v2/font-collections"
+    },
+    {
+      "id": 42,
+      "domain": "Design",
+      "resource": "Icons and icon collections",
+      "representative_route": "wp/v2/icons, icon-collections"
+    },
+    {
+      "id": 43,
+      "domain": "Editor utilities",
+      "resource": "View configuration",
+      "representative_route": "wp/v2/view-config"
+    },
+    {
+      "id": 44,
+      "domain": "Editor utilities",
+      "resource": "Site Editor export",
+      "representative_route": "wp-block-editor/v1/export"
+    },
+    {
+      "id": 45,
+      "domain": "Editor utilities",
+      "resource": "URL details",
+      "representative_route": "wp-block-editor/v1/url-details"
+    },
+    {
+      "id": 46,
+      "domain": "Other",
+      "resource": "Abilities categories, list, run",
+      "representative_route": "wp-abilities/v1"
+    },
+    {
+      "id": 47,
+      "domain": "Other",
+      "resource": "Batch",
+      "representative_route": "batch/v1"
+    },
+    {
+      "id": 48,
+      "domain": "Other",
+      "resource": "oEmbed",
+      "representative_route": "oembed/1.0"
+    },
+    {
+      "id": 49,
+      "domain": "Other",
+      "resource": "Plugin/theme/Core custom routes",
+      "representative_route": "site-discovered namespaces"
+    }
+  ]
+}

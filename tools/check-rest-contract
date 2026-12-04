@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Validate reviewed WordPress REST/OPTIONS contracts against the core route inventory."""
+
+from __future__ import annotations
+
+from collections import Counter
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+RESOURCES = ROOT / "resources" / "wordpress"
+VERSIONS = ("7.1.5", "7.0.9", "6.9.12")
+DISCOVERY_ROUTES = {"/", "/wp/v2", "/wp-block-editor/v1", "/wp-site-health/v1"}
+
+
+def load(path: Path) -> dict:
+    value = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(value, dict):
+        raise ValueError(f"{path.name} is not a JSON object")
+    return value
+
+
+def validate(version: str, contract: dict, rest: dict, families: dict) -> list[str]:
+    problems: list[str] = []
+    names = f"{version}-rest-contract.json"
+    if contract.get("wordpress_version") != version:
+        problems.append(f"{names}: wrong WordPress version")
+    family_list = families.get("families")
+    if not isinstance(family_list, list) or len(family_list) != 49:
+        return ["rest-families.json must have 49 families"]
+    ids = {item.get("id") for item in family_list if isinstance(item, dict)}
+    if ids != set(range(1, 50)):
+        return ["rest-families.json must cover family IDs 1–49 exactly"]
+    routes = contract.get("routes")
+    core_routes = rest.get("routes")
+    if not isinstance(routes, dict) or not isinstance(core_routes, dict):
+        return [f"{names}: missing route map"]
+    if set(routes) != set(core_routes):
+        problems.append(f"{names}: routes differ from the live core inventory")
+    if contract.get("route_count") != len(routes):
+        problems.append(f"{names}: route count differs")
+    counts: Counter[int] = Counter()
+    schemas = 0
+    for route, entry in routes.items():
+        if not isinstance(entry, dict):
+            problems.append(f"{names}: malformed route {route}")
+            continue
+        family = entry.get("family_id")
+        if family not in ids | {0} or (family == 0) != (route in DISCOVERY_ROUTES):
+            problems.append(f"{names}: unclassified or misplaced route {route}")
+        else:
+            counts[family] += 1
+        methods = entry.get("methods")
+        if not isinstance(methods, list) or not all(isinstance(m, str) for m in methods):
+            problems.append(f"{names}: invalid methods for {route}")
+        elif len(methods) != len(set(methods)) or set(methods) != set(core_routes.get(route, [])):
+            problems.append(f"{names}: methods differ from the live core inventory for {route}")
+        namespace = entry.get("namespace")
+        if not isinstance(namespace, str):
+            problems.append(f"{names}: missing namespace for {route}")
+        endpoints = entry.get("endpoints")
+        if not isinstance(endpoints, list) or not endpoints:
+            problems.append(f"{names}: missing OPTIONS endpoints for {route}")
+        else:
+            endpoint_methods = set()
+            for endpoint in endpoints:
+                if not isinstance(endpoint, dict):
+                    problems.append(f"{names}: invalid OPTIONS endpoint for {route}")
+                    continue
+                arguments = endpoint.get("args")
+                if not isinstance(arguments, dict) and arguments != []:
+                    problems.append(f"{names}: invalid OPTIONS endpoint arguments for {route}")
+                values = endpoint.get("methods")
+                if not isinstance(values, list) or not all(isinstance(m, str) for m in values):
+                    problems.append(f"{names}: invalid OPTIONS endpoint methods for {route}")
+                    continue
+                endpoint_methods.update(values)
+            if isinstance(methods, list) and endpoint_methods != set(methods):
+                problems.append(f"{names}: OPTIONS endpoint methods disagree for {route}")
+        schema = entry.get("schema")
+        if schema is not None:
+            if not isinstance(schema, dict):
+                problems.append(f"{names}: invalid response schema for {route}")
+            else:
+                schemas += 1
+        sample = entry.get("sample_route")
+        try:
+            if not isinstance(sample, str) or re.fullmatch(route, sample) is None:
+                problems.append(f"{names}: representative path does not match {route}")
+        except re.error:
+            problems.append(f"{names}: invalid route pattern {route}")
+    if contract.get("schema_count") != schemas:
+        problems.append(f"{names}: schema count differs")
+    if contract.get("discovery_route_count") != counts[0]:
+        problems.append(f"{names}: discovery count differs")
+    if contract.get("family_route_counts") != {str(i): counts[i] for i in range(1, 50)}:
+        problems.append(f"{names}: family route counts differ")
+    return problems
+
+
+def compare(expected: dict, observed: dict) -> bool:
+    """Structural comparison used by fixture checks and deliberate drift tests."""
+    return expected == observed
+
+
+def main() -> int:
+    problems: list[str] = []
+    families = load(RESOURCES / "rest-families.json")
+    for version in VERSIONS:
+        contract_path = RESOURCES / f"{version}-rest-contract.json"
+        contract = load(contract_path)
+        rest = load(RESOURCES / f"{version}-rest.json")
+        problems.extend(validate(version, contract, rest, families))
+        if re.search(r"127\.0\.0\.1|localhost|WP_TEST_APP_PASSWORD", contract_path.read_text(encoding="utf-8"), re.I):
+            problems.append(f"{version}-rest-contract.json contains a fixture-specific value")
+    if len(sys.argv) == 4 and sys.argv[1] == "--compare":
+        version = sys.argv[2]
+        if version not in VERSIONS:
+            problems.append(f"Unsupported WordPress version: {version}")
+        elif not compare(load(RESOURCES / f"{version}-rest-contract.json"), load(Path(sys.argv[3]))):
+            problems.append(f"WordPress {version} REST contract differs from the reviewed snapshot")
+    elif len(sys.argv) != 1:
+        problems.append("Usage: check-rest-contract [--compare VERSION CANDIDATE_JSON]")
+    for problem in problems:
+        print(f"rest-contract: {problem}", file=sys.stderr)
+    if problems:
+        return 1
+    print(f"REST/OPTIONS contracts coherent across {VERSIONS}: OK")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

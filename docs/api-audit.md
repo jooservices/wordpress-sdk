@@ -126,8 +126,7 @@ Open follow-ups, deliberately outside JOOWP-41:
   [JOOWP-110](https://jooservices.atlassian.net/browse/JOOWP-110).
 - **Multisite** REST route differences and **plugin-owned** typed adapters are audited
   separately; this single-site stock inventory is not evidence of their behavior.
-- The REST route list is runtime reflection; REST arguments and schemas are not inventoried
-  here (a generic route/method pair is not a contract).
+- [JOOWP-14](rest-contracts.md) now records REST index and OPTIONS methods, arguments and response schemas for every stock route. These advertised contracts do not establish SDK behavior, permissions or operation completion.
 
 No implementation ticket may mark an operation complete solely because it appears in this
 versioned inventory.

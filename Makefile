@@ -33,12 +33,14 @@ consumer-smoke:
 
 inventory-check:
 	python3 tools/check-inventory
+	python3 tools/check-rest-contract
 
 # Rebuild the versioned external-API inventory against a disposable WordPress
 # fixture (needs Docker and network; not part of the offline precheck gate).
 inventory-fixture:
 	tools/test-wordpress up $(VERSION)
 	tools/export-live-inventory $(VERSION)
+	tools/export-rest-contract
 	tools/export-core-source-map
 	python3 tools/check-operation-ledger --write
 	tools/test-wordpress down

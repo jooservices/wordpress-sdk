@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+test_env_file="${WP_TEST_ENV_FILE:-.env.test}"
+if [[ ! -f "$test_env_file" ]]; then
+  echo 'Start a disposable WordPress fixture first.' >&2
+  exit 2
+fi
+
+set -a
+# shellcheck disable=SC1091
+source "$test_env_file"
+set +a
+
+output="${1:-resources/wordpress/${WP_TEST_WP_VERSION}-rest-contract.json}"
+python3 tools/export-rest-contract.py "$output"

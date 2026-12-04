@@ -17,8 +17,10 @@ RUN set -eux; \
       --output /tmp/wordpress.tar.gz; \
     echo "$WORDPRESS_SHA256  /tmp/wordpress.tar.gz" | sha256sum --check; \
     cp /usr/src/wordpress/wp-config-docker.php /tmp/wp-config-docker.php; \
+    cp /usr/src/wordpress/.htaccess /tmp/wordpress.htaccess; \
     rm -rf /usr/src/wordpress; \
     tar -xzf /tmp/wordpress.tar.gz -C /usr/src; \
     cp /tmp/wp-config-docker.php /usr/src/wordpress/wp-config-docker.php; \
+    cp /tmp/wordpress.htaccess /usr/src/wordpress/.htaccess; \
     chown -R www-data:www-data /usr/src/wordpress; \
     rm /tmp/wordpress.tar.gz /tmp/wp-config-docker.php /tmp/wordpress.htaccess

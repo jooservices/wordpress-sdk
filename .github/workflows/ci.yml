@@ -69,9 +69,13 @@ jobs:
         run: tools/test-wordpress down
 
   disposable-smoke:
-    name: Disposable WordPress smoke
+    name: Disposable WordPress ${{ matrix.wp }} smoke
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        wp: ['7.1.5', '7.0.9', '6.9.12']
     steps:
       - uses: actions/checkout@v7
         with:
@@ -81,6 +85,7 @@ jobs:
       - name: Provision, check and remove loopback WordPress
         env:
           WP_FIXTURE_PHP_IMAGE: joowp13-php:8.5
+          WP_FIXTURE_VERSION: ${{ matrix.wp }}
         run: make smoke
 
   quality-gate:

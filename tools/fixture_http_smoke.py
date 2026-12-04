@@ -1,7 +1,7 @@
 """Fixture HTTP checks against the disposable WordPress site.
 
 These requests use the seeded application passwords directly. They prove the
-fixture, not the SDK. JOOWP-9 and JOOWP-10 still own SDK network and auth.
+fixture is ready before the independent installed SDK consumer runs.
 """
 
 from __future__ import annotations

@@ -206,15 +206,29 @@ config = {
 with open(output, "w", encoding="utf-8") as stream:
     json.dump(config, stream)
 PY
+  python3 - "$consumer_dir/credentials.json" <<'PYSECRETS'
+import json
+import os
+import sys
+
+path = sys.argv[1]
+values = {
+    "admin": os.environ["WP_FIXTURE_ADMIN_APP_PASSWORD"],
+    "subscriber": os.environ["WP_FIXTURE_SUBSCRIBER_APP_PASSWORD"],
+}
+fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+with os.fdopen(fd, "w", encoding="utf-8") as stream:
+    json.dump(values, stream)
+PYSECRETS
   set +e
   (
     set -e
     if [[ -n "${WP_FIXTURE_PHP_IMAGE:-}" ]]; then
       run_php "$consumer_dir" composer install --working-dir=/consumer --no-interaction --prefer-dist --no-progress --quiet
-      run_php "$consumer_dir" php /src/tools/consumer-fixture.php /consumer/vendor/autoload.php "$WP_FIXTURE_SITE_URL"
+      run_php "$consumer_dir" php /src/tools/consumer-fixture.php /consumer/vendor/autoload.php "$WP_FIXTURE_SITE_URL" /consumer/credentials.json
     else
       run_php "$consumer_dir" composer install --working-dir="$consumer_dir" --no-interaction --prefer-dist --no-progress --quiet
-      run_php "$consumer_dir" php "$root/tools/consumer-fixture.php" "$consumer_dir/vendor/autoload.php" "$WP_FIXTURE_SITE_URL"
+      run_php "$consumer_dir" php "$root/tools/consumer-fixture.php" "$consumer_dir/vendor/autoload.php" "$WP_FIXTURE_SITE_URL" "$consumer_dir/credentials.json"
     fi
   )
   status=$?
@@ -281,8 +295,8 @@ cmd_test() {
   python3 "$root/tools/fixture_http_smoke.py" || return 1
   run_consumer || return 1
   say "disposable-wordpress: package-consumer=ok"
-  say "disposable-wordpress: sdk-http=skipped reason=JOOWP-9"
-  say "disposable-wordpress: sdk-auth=skipped reason=JOOWP-10"
+  say "disposable-wordpress: sdk-http=ok"
+  say "disposable-wordpress: sdk-auth=ok"
 }
 
 cmd_down() {

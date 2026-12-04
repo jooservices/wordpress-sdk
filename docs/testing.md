@@ -22,7 +22,7 @@ The SDK runs outside WordPress. This fixture is a disposable site for integratio
 | 7.0.9 | `joowp13-wordpress:7.0.9-php8.5` | |
 | 6.9.12 | `joowp13-wordpress:6.9.12-php8.5` | |
 
-`7.0.9` and `6.9.12` are built from the wordpress.org tarball onto `wordpress:php8.5-apache`. The build checks the pinned sha256 and the sha1 wordpress.org publishes. Select one with `WP_FIXTURE_VERSION`. The WordPress container PHP is the fixture runtime. The package consumer remains PHP 8.5 or newer, and CI still runs the package checks on PHP 8.5 and 8.6.
+`7.0.9` and `6.9.12` are built from the wordpress.org tarball onto `wordpress:php8.5-apache`. The build checks the pinned sha256 and the sha1 wordpress.org publishes. Select one with `WP_FIXTURE_VERSION`. The WordPress container PHP is the fixture runtime. The package consumer remains PHP 8.5 or newer. CI runs package checks on PHP 8.5 and 8.6, and independent installed-SDK smoke jobs on all three WordPress versions.
 
 ## Seeded roster
 
@@ -45,19 +45,10 @@ Passwords and application passwords are generated into the env file with mode `0
 - A public read of that post returns 200.
 - The subscriber application password receives 403 for the same write.
 - Deleting the post makes the public read return 404.
-- A temporary Composer project installs `jooservices/wordpress-sdk` from this checkout and constructs `SiteClient` with the loopback URL.
+- A temporary Composer project installs `jooservices/wordpress-sdk` from this checkout and uses `SiteClient` with `ApplicationPassword` to authenticate, create a draft block post, read its raw content unchanged, verify subscriber 403 and missing/invalid credentials 401, then delete the draft.
 - Cleanup leaves no container, volume or network for that Compose project.
 
-These HTTP checks use WP-CLI and `curl`-level requests from the fixture tools. They do not go through the SDK.
-
-## Blocked SDK acceptance criteria
-
-JOOWP-13 also asks for an auth, read and write smoke of the package. This checkout cannot do that yet:
-
-- JOOWP-9 owns request construction and network behavior. `SiteClient` only keeps the site URL.
-- JOOWP-10 owns the application-password provider. The fixture creates application passwords so that ticket can consume them later.
-
-`make smoke` prints `sdk-http=skipped reason=JOOWP-9` and `sdk-auth=skipped reason=JOOWP-10` for those gaps. A green smoke is not evidence that the SDK can call WordPress.
+The fixture-level HTTP checks use direct requests to prove that WordPress and its seeded roles are ready. The independent Composer consumer then uses only the installed SDK package for authenticated read/write, permission failures and formatted-content round-trip. Credentials are copied into a private temporary file mounted for the consumer, not passed as command arguments or inherited environment variables. A green `make smoke` reports `sdk-http=ok` and `sdk-auth=ok` only after both layers pass.
 
 ## Isolation
 
@@ -68,3 +59,7 @@ JOOWP-13 also asks for an auth, read and write smoke of the package. This checko
 - `WP_FIXTURE_EXPECT_VERSION` compares `wp core version` with an expected value. A mismatch exits non-zero and `make smoke` still removes the project.
 
 Set `WP_FIXTURE_PHP_IMAGE` to run Composer and the consumer checker in a PHP 8.5 image, for example `joowp13-php:8.5`. The image name must not be a `joowp-sdk-*` tag. Leave it unset to use PHP 8.5 or newer on the host.
+
+## Verified local smoke runs
+
+On 2026-12-04, `make smoke` passed twice from clean state on WordPress 7.1.5: once with native PHP 8.5 and once with the PHP 8.5 consumer image. The same Docker consumer passed on WordPress 7.0.9 and 6.9.12. Every run verified SDK auth/read/write, 401/403 permission behavior, block-content formatting and cleanup with no Compose resources left behind. The CI matrix repeats this on fresh runners for each supported WordPress version.

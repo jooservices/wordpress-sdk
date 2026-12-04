@@ -37,25 +37,25 @@ def write_consumer(directory: Path, package_name: str) -> Path:
 
 
 class ConsumerFixtureTest(unittest.TestCase):
-    def test_checker_accepts_an_installed_package_and_loopback_url(self):
+    def test_checker_requires_private_credentials_file_after_package_validation(self):
         with tempfile.TemporaryDirectory() as directory:
             autoload = write_consumer(Path(directory), "jooservices/wordpress-sdk")
             result = subprocess.run(
-                [PHP, str(CHECKER), str(autoload), "http://127.0.0.1:18620"],
+                [PHP, str(CHECKER), str(autoload), "http://127.0.0.1:18620", str(Path(directory) / "missing.json")],
                 capture_output=True,
                 text=True,
                 check=False,
                 env={"PATH": os.environ.get("PATH", "")},
             )
-        self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertIn("jooservices/wordpress-sdk", result.stdout)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("private credentials file is missing", result.stderr)
 
     def test_checker_rejects_a_remote_url_without_echoing_it(self):
         with tempfile.TemporaryDirectory() as directory:
             autoload = write_consumer(Path(directory), "jooservices/wordpress-sdk")
             remote = "http://192.168.10.4"
             result = subprocess.run(
-                [PHP, str(CHECKER), str(autoload), remote],
+                [PHP, str(CHECKER), str(autoload), remote, str(Path(directory) / "missing.json")],
                 capture_output=True,
                 text=True,
                 check=False,
@@ -70,7 +70,7 @@ class ConsumerFixtureTest(unittest.TestCase):
             autoload = write_consumer(Path(directory), "jooservices/wordpress-sdk")
             env = {"PATH": os.environ.get("PATH", ""), "WP_FIXTURE_DB_PASSWORD": "not-printed-secret-value"}
             result = subprocess.run(
-                [PHP, str(CHECKER), str(autoload), "http://127.0.0.1:18620"],
+                [PHP, str(CHECKER), str(autoload), "http://127.0.0.1:18620", str(Path(directory) / "missing.json")],
                 capture_output=True,
                 text=True,
                 check=False,
@@ -84,7 +84,7 @@ class ConsumerFixtureTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             autoload = write_consumer(Path(directory), "other/package")
             result = subprocess.run(
-                [PHP, str(CHECKER), str(autoload), "http://127.0.0.1:18620"],
+                [PHP, str(CHECKER), str(autoload), "http://127.0.0.1:18620", str(Path(directory) / "missing.json")],
                 capture_output=True,
                 text=True,
                 check=False,

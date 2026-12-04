@@ -2,20 +2,22 @@
 
 declare(strict_types=1);
 
-if ($argc !== 3) {
-    fwrite(STDERR, "consumer: usage requires an autoload path and a loopback URL\n");
+use JOOservices\WordPressSdk\Configuration\SiteConfig;
+use JOOservices\WordPressSdk\Exception\WordPressSdkException;
+use JOOservices\WordPressSdk\Security\ApplicationPassword;
+use JOOservices\WordPressSdk\SiteClient;
+
+if ($argc !== 4) {
+    fwrite(STDERR, "consumer: expected autoload, loopback URL and a private credentials file\n");
     exit(2);
 }
-
 foreach (array_keys(getenv()) as $name) {
     if (str_starts_with($name, 'WP_FIXTURE_') && str_contains($name, 'PASSWORD')) {
-        fwrite(STDERR, "consumer: fixture secret was passed into the package consumer\n");
+        fwrite(STDERR, "consumer: fixture secret was passed in the environment\n");
         exit(1);
     }
 }
-
-$autoload = $argv[1];
-$url = $argv[2];
+[$script, $autoload, $url, $credentialsPath] = $argv;
 $parts = parse_url($url);
 $scheme = is_array($parts) ? (string) ($parts['scheme'] ?? '') : '';
 $host = is_array($parts) ? (string) ($parts['host'] ?? '') : '';
@@ -26,9 +28,7 @@ if ($scheme !== 'http' || $host !== '127.0.0.1' || $path !== '' || $hasExtra || 
     fwrite(STDERR, "consumer: refusing non-loopback site URL\n");
     exit(1);
 }
-
 require $autoload;
-
 $installedPath = dirname($autoload) . '/composer/installed.json';
 $payload = json_decode((string) file_get_contents($installedPath), true, 512, JSON_THROW_ON_ERROR);
 $packages = is_array($payload) && array_is_list($payload) ? $payload : (is_array($payload) ? ($payload['packages'] ?? []) : []);
@@ -42,11 +42,56 @@ if (!in_array('jooservices/wordpress-sdk', $names, true)) {
     fwrite(STDERR, "consumer: installed package set is missing jooservices/wordpress-sdk\n");
     exit(1);
 }
-
-$client = new JOOservices\WordPressSdk\SiteClient($url);
-if ($client->siteUrl !== $url) {
-    fwrite(STDERR, "consumer: SiteClient did not keep the fixture URL\n");
+if (!is_file($credentialsPath)) {
+    fwrite(STDERR, "consumer: private credentials file is missing\n");
     exit(1);
 }
-
-echo "consumer: installed jooservices/wordpress-sdk and constructed SiteClient\n";
+$credentials = json_decode((string) file_get_contents($credentialsPath), true, 512, JSON_THROW_ON_ERROR);
+if (!is_array($credentials) || !is_string($credentials['admin'] ?? null) || !is_string($credentials['subscriber'] ?? null)) {
+    fwrite(STDERR, "consumer: private credentials file is invalid\n");
+    exit(1);
+}
+function requireConsumer(bool $condition, string $message): void
+{
+    if (!$condition) {
+        throw new RuntimeException('consumer: ' . $message);
+    }
+}
+function expectAuthCode(SiteClient $client, string $code): void
+{
+    try {
+        $client->request('POST', 'wp/v2/posts', [], ['status' => 'draft', 'title' => 'Must not create']);
+        throw new RuntimeException('consumer: unauthorised write succeeded');
+    } catch (WordPressSdkException $error) {
+        requireConsumer($error->errorCode() === $code, 'unexpected auth failure code');
+    }
+}
+$config = new SiteConfig($url, allowHttp: true);
+$admin = new SiteClient($config, credentials: new ApplicationPassword('joowp13_admin', $credentials['admin']));
+$subscriber = new SiteClient($config, credentials: new ApplicationPassword('joowp13_subscriber', $credentials['subscriber']));
+$me = json_decode($admin->request('GET', 'wp/v2/users/me')->body, true, 512, JSON_THROW_ON_ERROR);
+requireConsumer(is_array($me) && ($me['slug'] ?? null) === 'joowp13_admin', 'authenticated read failed');
+$content = '<!-- wp:paragraph --><p>JOOWP-13 Tiếng Việt <strong>formatted</strong></p><!-- /wp:paragraph -->';
+$postId = null;
+try {
+    $created = $admin->request('POST', 'wp/v2/posts', [], [
+        'status' => 'draft', 'title' => 'JOOWP-13 SDK consumer smoke', 'content' => $content,
+    ]);
+    requireConsumer($created->status === 201, 'authenticated write failed');
+    $data = json_decode($created->body, true, 512, JSON_THROW_ON_ERROR);
+    $postId = is_array($data) ? ($data['id'] ?? null) : null;
+    requireConsumer(is_int($postId), 'created post ID missing');
+    $read = json_decode($admin->request('GET', 'wp/v2/posts/' . $postId, ['context' => 'edit'])->body, true, 512, JSON_THROW_ON_ERROR);
+    requireConsumer(is_array($read) && ($read['content']['raw'] ?? null) === $content, 'formatted post did not round-trip');
+    expectAuthCode($subscriber, 'wordpresssdk.auth.forbidden');
+    expectAuthCode(new SiteClient($config), 'wordpresssdk.auth.unauthorized');
+    expectAuthCode(
+        new SiteClient($config, credentials: new ApplicationPassword('joowp13_admin', 'invalid-test-password')),
+        'wordpresssdk.auth.unauthorized',
+    );
+} finally {
+    if (is_int($postId)) {
+        $admin->request('DELETE', 'wp/v2/posts/' . $postId, ['force' => true]);
+    }
+}
+echo "consumer: SDK auth/read/write/format/cleanup passed via installed Composer package\n";

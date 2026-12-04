@@ -20,6 +20,18 @@ The SDK package requires PHP **8.5 or newer**. Its consumer verification matrix 
 
 The owner's earlier “WebSocket” remark meant testing directly against a running WordPress site. It does **not** request a WebSocket feature. The SDK uses the relevant WordPress HTTP endpoints: JSON REST, XML-RPC where available, and other Core HTTP actions when inventoried. WordPress [Application Password authentication applies to REST and XML-RPC by default](https://developer.wordpress.org/reference/functions/wp_authenticate_application_password/); AJAX's cookie and nonce requirements need their own design and tests. The SDK must never imply that an Application Password alone authenticates an AJAX action.
 
+## Rationale and delivery effects
+
+| Decision | Reason | Required delivery evidence |
+| --- | --- | --- |
+| Latest stable WordPress plus two preceding feature releases | This is the owner-approved compatibility promise; the latest maintenance release in each branch contains the branch's current fixes. | Keep three versioned Core API manifests and exact-version disposable fixtures. Run the PHP 8.5/8.6 consumer matrix against each supported WordPress branch; review every manifest diff when a branch rolls forward. |
+| All externally callable stock WordPress operations block the first release | The SDK promises a complete external WordPress abstraction, so merely discovering an operation or offering a generic request method is insufficient. | Give each operation a stable protocol/route/action identity, version availability, owner ticket, PHP contract, permission/error scenarios and independent live WordPress evidence. Release fails while any available Core identity remains unimplemented or unverified. |
+| Plugin and WordPress.com adapters need separate approval | Their APIs are supplied by independently versioned providers, so WordPress's own release archive cannot define their availability or acceptance criteria. | Discover installed extension capabilities without promising typed support. A proposed typed adapter must name its provider, supported versions, fixture, consumer contract and business case in its own ticket before it can become a release gate. |
+| PHP 8.5 minimum and PHP 8.6 consumer testing | PHP 8.5 is the package baseline; the owner additionally requested PHP 8.6 compatibility evidence. | Composer platform constraints and CI distinguish the SDK consumer runtime from the WordPress container runtime. Both PHP versions must run the applicable package and live-site checks. |
+| No WebSocket feature | The owner clarified that the term meant live testing against WordPress, not a new network transport. | Do not add WebSocket code or a socket-related release gate; use disposable WordPress over the relevant HTTP protocol in integration and consumer E2E tests. |
+
+For a disabled or absent operation, the manifest must record the site/version condition and the SDK must report unavailability without inventing a successful response. Authentication and permission proof is required separately from operation discovery. These effects guide [JOOWP-41](https://jooservices.atlassian.net/browse/JOOWP-41) and the implementation phase tickets; they do not assert that the current package already passes them.
+
 ## Open follow-ups
 
 - [JOOWP-41](https://jooservices.atlassian.net/browse/JOOWP-41): finish the external Core API audit and keep the release inventory finite and machine checked.

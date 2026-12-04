@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace JOOservices\WordPressSdk\Discovery;
 
+use JOOservices\WordPressSdk\Dto\PostTypeRoute;
 use JOOservices\WordPressSdk\Dto\RestIndex;
 use JOOservices\WordPressSdk\Dto\RestResponse;
 use JOOservices\WordPressSdk\Dto\RouteCapability;
@@ -45,6 +46,23 @@ final readonly class SiteDiscovery
         }
 
         return new RestIndex($parsedNamespaces, $parsedRoutes);
+    }
+
+    public function postType(string $slug): PostTypeRoute
+    {
+        if (preg_match('~^[a-z0-9_-]{1,20}$~', $slug) !== 1) {
+            throw new WordPressSdkException('Invalid post type key.', sdkCode: 'wordpresssdk.request.invalid');
+        }
+
+        $response = $this->executor->request('GET', 'wp/v2/types/' . $slug);
+        if (! is_array($response->data)) {
+            throw self::invalid('post type');
+        }
+        $type = PostTypeRoute::fromWordPress($response->data, $slug);
+        $capability = $this->inspect($type->route);
+        $capability->requireRegistered('GET');
+
+        return $type;
     }
 
     public function inspect(string $route): RouteCapability

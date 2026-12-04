@@ -34,6 +34,8 @@ $marker = 'sdk-consumer-' . bin2hex(random_bytes(5));
 $content = '<!-- wp:heading {"level":2} --><h2>Xin chào SDK</h2><!-- /wp:heading -->';
 $postId = null;
 $typedIds = [];
+$bookId = null;
+$customPluginActive = false;
 
 try {
     $created = $sdk->request('POST', 'wp/v2/posts', body: [
@@ -180,8 +182,72 @@ try {
         unset($typedIds[$resource]);
     }
 
-    echo "Consumer package install, typed CRUD and template writes, independent REST and public view: OK\n";
+    $pluginRoute = 'wp/v2/plugins/sdk-custom-post-type/sdk-custom-post-type';
+    $sdk->request('POST', $pluginRoute, body: ['status' => 'active']);
+    $customPluginActive = true;
+    $books = $sdk->postType('sdk_book');
+    $book = $books->create(new ContentWrite(title: $marker . '-book', content: $content, status: 'publish'));
+    $bookId = $book->id;
+    if ($book->type !== 'sdk_book' || $books->get($bookId, 'edit')->content?->raw !== $content) {
+        throw new RuntimeException('Consumer custom post type failed to preserve block content.');
+    }
+    $bookRaw = IndependentVerifier::readContentRoute($siteUrl, $user, $password, 'sdk/v1/library-items', $bookId);
+    $bookContent = $bookRaw['content'] ?? null;
+    if (! is_array($bookContent) || ($bookContent['raw'] ?? null) !== $content) {
+        throw new RuntimeException('Independent verifier lost custom type block content.');
+    }
+    $books->update($bookId, new ContentWrite(content: 'Second book version'));
+    $revisions = $books->revisions($bookId)->list(['context' => 'edit']);
+    $revision = $revisions->items[0] ?? null;
+    if (
+        $revision === null || $revision->parent !== $bookId
+        || $books->revisions($bookId)->get($revision->id, 'edit')->id !== $revision->id
+    ) {
+        throw new RuntimeException('Consumer could not inspect custom type revisions.');
+    }
+    $revisionRaw = IndependentVerifier::readContentRoute(
+        $siteUrl,
+        $user,
+        $password,
+        'sdk/v1/library-items/' . $bookId . '/revisions',
+        $revision->id,
+    );
+    if (($revisionRaw['parent'] ?? null) !== $bookId) {
+        throw new RuntimeException('Independent verifier could not inspect the revision.');
+    }
+    $autosave = $books->autosaves($bookId)->create(new ContentWrite(content: 'Consumer autosave'));
+    if ($autosave->parent !== $bookId || $books->autosaves($bookId)->get($autosave->id, 'edit')->id !== $autosave->id) {
+        throw new RuntimeException('Consumer could not create and inspect custom type autosaves.');
+    }
+    $autosaveRaw = IndependentVerifier::readContentRoute(
+        $siteUrl,
+        $user,
+        $password,
+        'sdk/v1/library-items/' . $bookId . '/autosaves',
+        $autosave->id,
+    );
+    $autosaveContent = $autosaveRaw['content'] ?? null;
+    if (! is_array($autosaveContent) || ($autosaveContent['raw'] ?? null) !== 'Consumer autosave') {
+        throw new RuntimeException('Independent verifier lost the custom type autosave.');
+    }
+    $publishedRaw = IndependentVerifier::readContentRoute($siteUrl, $user, $password, 'sdk/v1/library-items', $bookId);
+    $publishedContent = $publishedRaw['content'] ?? null;
+    if (! is_array($publishedContent) || ($publishedContent['raw'] ?? null) !== 'Second book version') {
+        throw new RuntimeException('Autosave unexpectedly changed published custom type content.');
+    }
+
+    echo "Consumer package install, typed CRUD, history, custom type, independent REST and public view: OK\n";
 } finally {
+    if (is_int($bookId)) {
+        $sdk->postType('sdk_book')->delete($bookId, force: true);
+    }
+    if ($customPluginActive) {
+        $sdk->request(
+            'POST',
+            'wp/v2/plugins/sdk-custom-post-type/sdk-custom-post-type',
+            body: ['status' => 'inactive'],
+        );
+    }
     foreach ($typedIds as $resource => $id) {
         $sdk->{$resource}()->delete($id, force: true);
     }

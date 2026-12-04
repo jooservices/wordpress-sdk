@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace JOOservices\WordPressSdk\Dto;
 
 use JOOservices\Dto\Core\Dto;
+use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 
 final class RouteCapability extends Dto
 {
@@ -32,5 +33,20 @@ final class RouteCapability extends Dto
     public function allows(string $method): bool
     {
         return in_array(strtoupper($method), $this->allowedMethods, true);
+    }
+
+    public function requireRegistered(string $method): void
+    {
+        $category = match ($this->status) {
+            'unauthorized' => 'wordpresssdk.auth.unauthorized',
+            'forbidden' => 'wordpresssdk.auth.forbidden',
+            default => 'wordpresssdk.route.unavailable',
+        };
+        if ($this->status !== 'available' || ! in_array(strtoupper($method), $this->registeredMethods, true)) {
+            throw new WordPressSdkException(
+                'WordPress does not expose this route operation to the current site.',
+                sdkCode: $category,
+            );
+        }
     }
 }

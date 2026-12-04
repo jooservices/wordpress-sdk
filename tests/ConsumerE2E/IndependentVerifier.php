@@ -27,9 +27,25 @@ final class IndependentVerifier
         array $query = ['context' => 'edit'],
     ): array {
         self::assertContentResource($resource);
+        return self::readContentRoute($siteUrl, $user, $password, 'wp/v2/' . $resource, $id, $query);
+    }
+
+    /**
+     * @param array<string, mixed> $query
+     * @return array<array-key, mixed>
+     */
+    public static function readContentRoute(
+        string $siteUrl,
+        string $user,
+        string $password,
+        string $route,
+        int $id,
+        array $query = ['context' => 'edit'],
+    ): array {
+        self::assertRelativeRoute($route);
         $root = self::restRoot($siteUrl);
         $parameters = http_build_query($query, '', '&', PHP_QUERY_RFC3986);
-        $url = $root . 'wp/v2/' . $resource . '/' . $id;
+        $url = $root . $route . '/' . $id;
         if ($parameters !== '') {
             $url .= (str_contains($root, '?') ? '&' : '?') . $parameters;
         }
@@ -103,10 +119,28 @@ final class IndependentVerifier
         int $id,
     ): int {
         self::assertContentResource($resource);
+        return self::contentRouteStatus($siteUrl, $user, $password, 'wp/v2/' . $resource, $id);
+    }
+
+    public static function contentRouteStatus(
+        string $siteUrl,
+        string $user,
+        string $password,
+        string $route,
+        int $id,
+    ): int {
+        self::assertRelativeRoute($route);
         $root = self::restRoot($siteUrl);
-        [$status] = self::get($root . 'wp/v2/' . $resource . '/' . $id, $user, $password);
+        [$status] = self::get($root . $route . '/' . $id, $user, $password);
 
         return $status;
+    }
+
+    private static function assertRelativeRoute(string $route): void
+    {
+        if (preg_match('~^[a-zA-Z0-9_./-]+$~', $route) !== 1 || str_contains($route, '..')) {
+            throw new RuntimeException('Independent verifier received an invalid relative REST route.');
+        }
     }
 
     public static function readPublicHtml(string $siteUrl, string $link): string

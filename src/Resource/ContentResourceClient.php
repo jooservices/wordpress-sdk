@@ -158,6 +158,16 @@ abstract readonly class ContentResourceClient
         return ContentDeletion::fromWordPress($response->data, $this->type);
     }
 
+    public function revisions(int $parentId): RevisionsClient
+    {
+        return new RevisionsClient($this->executor, $this->route, $parentId);
+    }
+
+    public function autosaves(int $parentId): AutosavesClient
+    {
+        return new AutosavesClient($this->executor, $this->route, $parentId);
+    }
+
     private function itemRoute(int $id): string
     {
         if ($id < 1) {

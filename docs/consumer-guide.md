@@ -62,4 +62,18 @@ The same methods are available through `pages()`; its `additional` fields can in
 
 To select a non-default `template`, pass its slug through `ContentWrite(additional: ['template' => 'your-template.php'])`; the target WordPress site must register that template for the post type. WordPress rejects an unknown slug. Pass an empty string to restore the default template. The Composer consumer E2E exercises `replace()` and `patch()` with a template registered only on its disposable test site and checks the actual public HTML after each write.
 
-The current typed model covers common fields and preserves other fields in `additional`. Per-argument behavior across every WordPress version and the separate autosave/revision routes still need operation-level validation. Media upload and other resource clients remain planned.
+## Custom post types and content history
+
+`postType('your_type')` reads `/wp/v2/types/{slug}` and uses the advertised `rest_namespace` and `rest_base`. It checks the collection route through `OPTIONS` before returning a typed `PostTypeClient`. It supports the same content methods and DTOs as posts and pages. The type must be exposed through REST, and its namespace/base must be static route segments. A missing route raises `wordpresssdk.route.unavailable`; malformed route metadata raises `wordpresssdk.discovery.invalid`. The SDK does not infer a route from the type slug.
+
+```php
+$books = $client->postType('sdk_book');
+$book = $books->create(new ContentWrite(title: 'Book', status: 'draft'));
+$books->update($book->id, new ContentWrite(content: 'Updated'));
+$revisions = $books->revisions($book->id)->list(['context' => 'edit']);
+$autosave = $books->autosaves($book->id)->create(new ContentWrite(content: 'Work in progress'));
+```
+
+`revisions(parentId)` and `autosaves(parentId)` also work on `posts()` and `pages()`. Both expose typed `list(filters)` and `get(id, context)` returning `RevisionRecord` values. `autosaves()->create(ContentWrite)` creates an autosave without publishing it. `revisions()->delete(id)` requests permanent revision deletion and returns a `RevisionDeletion` when WordPress permits it. WordPress may deny deletion even when `OPTIONS` advertises DELETE; the SDK preserves the 403 and WordPress error code. Each call checks its concrete route and method. A type without history controllers yields `wordpresssdk.route.unavailable`.
+
+The current typed model covers common fields and preserves other fields in `additional`. Per-argument and permission behavior across every WordPress version still need operation-level validation. Media upload and other resource clients remain planned.

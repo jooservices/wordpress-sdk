@@ -13,6 +13,7 @@ use JOOservices\WordPressSdk\Http\RestRootLocator;
 use JOOservices\WordPressSdk\Pagination\Paginator;
 use JOOservices\WordPressSdk\Resource\PagesClient;
 use JOOservices\WordPressSdk\Resource\PostsClient;
+use JOOservices\WordPressSdk\Resource\PostTypeClient;
 use Psr\Http\Client\ClientInterface;
 
 final readonly class SiteClient
@@ -72,5 +73,10 @@ final readonly class SiteClient
     public function pages(): PagesClient
     {
         return new PagesClient($this->executor);
+    }
+
+    public function postType(string $slug): PostTypeClient
+    {
+        return new PostTypeClient($this->executor, $this->discovery()->postType($slug));
     }
 }

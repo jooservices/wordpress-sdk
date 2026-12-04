@@ -32,6 +32,7 @@ services:
     volumes:
       - wordpress_data:/var/www/html
       - ./resources/wordpress/fixture-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./resources/wordpress/fixture-custom-type:/var/www/html/wp-content/plugins/sdk-custom-post-type:ro
 
   wpcli:
     image: wordpress:cli-php8.5
@@ -49,6 +50,7 @@ services:
     volumes:
       - wordpress_data:/var/www/html
       - ./resources/wordpress/fixture-plugins:/var/www/html/wp-content/mu-plugins:ro
+      - ./resources/wordpress/fixture-custom-type:/var/www/html/wp-content/plugins/sdk-custom-post-type:ro
 
 volumes:
   db_data:

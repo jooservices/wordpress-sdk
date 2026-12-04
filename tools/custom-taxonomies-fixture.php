@@ -21,6 +21,7 @@ function verifyCustomTaxonomyTerms(
     requireConsumer($labels->route === 'sdk/v1/labels' && ! $labels->hierarchical,
         'custom nonhierarchical taxonomy route mismatch');
     $ids = ['genres' => [], 'labels' => []];
+    $verificationFailure = null;
     try {
         $parent = $genres->create(new TermWrite(name: 'JOOWP-121 genre parent ' . $suffix));
         $ids['genres'][] = $parent->id;
@@ -106,12 +107,30 @@ function verifyCustomTaxonomyTerms(
         $ids['genres'] = array_values(array_diff($ids['genres'], [$child->id]));
         independentContentRead($siteUrl, 'joowp13_admin', $adminPassword,
             'sdk/v1/genres', $child->id, expectedStatus: 404);
+    } catch (Throwable $error) {
+        $verificationFailure = $error;
+        throw $error;
     } finally {
+        $cleanupFailures = 0;
         foreach (array_reverse($ids['labels']) as $id) {
-            $labels->delete($id);
+            try {
+                $labels->delete($id);
+            } catch (Throwable) {
+                ++$cleanupFailures;
+            }
         }
         foreach (array_reverse($ids['genres']) as $id) {
-            $genres->delete($id);
+            try {
+                $genres->delete($id);
+            } catch (Throwable) {
+                ++$cleanupFailures;
+            }
+        }
+        if ($cleanupFailures > 0) {
+            fwrite(STDERR, 'consumer: custom taxonomy cleanup failed for ' . $cleanupFailures . " term(s)\n");
+            if ($verificationFailure === null) {
+                throw new RuntimeException('consumer: custom taxonomy cleanup failed');
+            }
         }
     }
 }

@@ -1,0 +1,873 @@
+{
+    "wordpress_version": "7.1.5",
+    "fixture": "stock WordPress, no plugins; registered core callbacks",
+    "rest": {
+        "operation_count": 257,
+        "operations": {
+            "DELETE /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\\-\\/]+?)/run": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82"
+            ],
+            "DELETE /wp/v2/blocks/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090"
+            ],
+            "DELETE /wp/v2/blocks/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503"
+            ],
+            "DELETE /wp/v2/categories/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:770"
+            ],
+            "DELETE /wp/v2/comments/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:1092"
+            ],
+            "DELETE /wp/v2/font-families/(?P<font_family_id>[\\d]+)/font-faces/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:408"
+            ],
+            "DELETE /wp/v2/font-families/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-font-families-controller.php:214"
+            ],
+            "DELETE /wp/v2/media/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090"
+            ],
+            "DELETE /wp/v2/menu-items/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:292"
+            ],
+            "DELETE /wp/v2/menus/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:373"
+            ],
+            "DELETE /wp/v2/navigation/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090"
+            ],
+            "DELETE /wp/v2/navigation/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503"
+            ],
+            "DELETE /wp/v2/pages/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090"
+            ],
+            "DELETE /wp/v2/pages/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503"
+            ],
+            "DELETE /wp/v2/plugins/(?P<plugin>[^.\\/]+(?:\\/[^.\\/]+)?)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:529"
+            ],
+            "DELETE /wp/v2/posts/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090"
+            ],
+            "DELETE /wp/v2/posts/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503"
+            ],
+            "DELETE /wp/v2/tags/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:770"
+            ],
+            "DELETE /wp/v2/template-parts/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:512"
+            ],
+            "DELETE /wp/v2/template-parts/(?P<parent>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)/revisions/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503"
+            ],
+            "DELETE /wp/v2/templates/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:512"
+            ],
+            "DELETE /wp/v2/templates/(?P<parent>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)/revisions/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503"
+            ],
+            "DELETE /wp/v2/users/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:918"
+            ],
+            "DELETE /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:392"
+            ],
+            "DELETE /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/(?P<uuid>[\\w\\-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:447"
+            ],
+            "DELETE /wp/v2/users/me": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:1019"
+            ],
+            "DELETE /wp/v2/widgets/(?P<id>[\\w\\-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:371"
+            ],
+            "DELETE /wp/v2/wp_pattern_category/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:770"
+            ],
+            "GET /": [
+                "wp-includes/rest-api/class-wp-rest-server.php:1360"
+            ],
+            "GET /oembed/1.0": [
+                "wp-includes/rest-api/class-wp-rest-server.php:1542"
+            ],
+            "GET /oembed/1.0/embed": [
+                "wp-includes/class-wp-oembed-controller.php:119"
+            ],
+            "GET /oembed/1.0/proxy": [
+                "wp-includes/class-wp-oembed-controller.php:169"
+            ],
+            "GET /wp-abilities/v1": [
+                "wp-includes/rest-api/class-wp-rest-server.php:1542"
+            ],
+            "GET /wp-abilities/v1/abilities": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-list-controller.php:88"
+            ],
+            "GET /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\\-\\/]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-list-controller.php:158"
+            ],
+            "GET /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\\-\\/]+?)/run": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82"
+            ],
+            "GET /wp-abilities/v1/categories": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-categories-controller.php:88"
+            ],
+            "GET /wp-abilities/v1/categories/(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-categories-controller.php:144"
+            ],
+            "GET /wp-block-editor/v1": [
+                "wp-includes/rest-api/class-wp-rest-server.php:1542"
+            ],
+            "GET /wp-block-editor/v1/export": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-edit-site-export-controller.php:75"
+            ],
+            "GET /wp-block-editor/v1/navigation-fallback": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-navigation-fallback-controller.php:102"
+            ],
+            "GET /wp-block-editor/v1/url-details": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-url-details-controller.php:134"
+            ],
+            "GET /wp-site-health/v1": [
+                "wp-includes/rest-api/class-wp-rest-server.php:1542"
+            ],
+            "GET /wp-site-health/v1/directory-sizes": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:283"
+            ],
+            "GET /wp-site-health/v1/tests/authorization-header": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:259"
+            ],
+            "GET /wp-site-health/v1/tests/background-updates": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:211"
+            ],
+            "GET /wp-site-health/v1/tests/dotorg-communication": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:223"
+            ],
+            "GET /wp-site-health/v1/tests/https-status": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:247"
+            ],
+            "GET /wp-site-health/v1/tests/loopback-requests": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:235"
+            ],
+            "GET /wp-site-health/v1/tests/page-cache": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:271"
+            ],
+            "GET /wp/v2": [
+                "wp-includes/rest-api/class-wp-rest-server.php:1542"
+            ],
+            "GET /wp/v2/block-directory/search": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-block-directory-controller.php:74"
+            ],
+            "GET /wp/v2/block-patterns/categories": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-block-pattern-categories-controller.php:83"
+            ],
+            "GET /wp/v2/block-patterns/patterns": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-block-patterns-controller.php:104"
+            ],
+            "GET /wp/v2/block-renderer/(?P<name>[a-z0-9-]+/[a-z0-9-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-block-renderer-controller.php:153"
+            ],
+            "GET /wp/v2/block-types": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:133"
+            ],
+            "GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:133"
+            ],
+            "GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+)/(?P<name>[a-zA-Z0-9_-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:231"
+            ],
+            "GET /wp/v2/blocks": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215"
+            ],
+            "GET /wp/v2/blocks/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663"
+            ],
+            "GET /wp/v2/blocks/(?P<id>[\\d]+)/autosaves": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314"
+            ],
+            "GET /wp/v2/blocks/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279"
+            ],
+            "GET /wp/v2/blocks/(?P<parent>[\\d]+)/revisions": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234"
+            ],
+            "GET /wp/v2/blocks/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428"
+            ],
+            "GET /wp/v2/categories": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235"
+            ],
+            "GET /wp/v2/categories/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:478"
+            ],
+            "GET /wp/v2/comments": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:236"
+            ],
+            "GET /wp/v2/comments/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:479"
+            ],
+            "GET /wp/v2/font-collections": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-font-collections-controller.php:75"
+            ],
+            "GET /wp/v2/font-collections/(?P<slug>[\\/\\w-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-font-collections-controller.php:154"
+            ],
+            "GET /wp/v2/font-families": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215"
+            ],
+            "GET /wp/v2/font-families/(?P<font_family_id>[\\d]+)/font-faces": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:276"
+            ],
+            "GET /wp/v2/font-families/(?P<font_family_id>[\\d]+)/font-faces/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:293"
+            ],
+            "GET /wp/v2/font-families/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663"
+            ],
+            "GET /wp/v2/global-styles/(?P<id>[\\/\\d+]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663"
+            ],
+            "GET /wp/v2/global-styles/(?P<parent>[\\d]+)/revisions": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-global-styles-revisions-controller.php:153"
+            ],
+            "GET /wp/v2/global-styles/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428"
+            ],
+            "GET /wp/v2/global-styles/themes/(?P<stylesheet>[\\/\\s%\\w\\.\\(\\)\\[\\]\\@_\\-]+)/variations": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-global-styles-controller.php:632"
+            ],
+            "GET /wp/v2/global-styles/themes/(?P<stylesheet>[^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-global-styles-controller.php:563"
+            ],
+            "GET /wp/v2/icon-collections": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-icon-collections-controller.php:127"
+            ],
+            "GET /wp/v2/icon-collections/(?P<slug>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-icon-collections-controller.php:145"
+            ],
+            "GET /wp/v2/icons": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:150"
+            ],
+            "GET /wp/v2/icons/(?P<collection>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:150"
+            ],
+            "GET /wp/v2/icons/(?P<name>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?/[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:187"
+            ],
+            "GET /wp/v2/media": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215"
+            ],
+            "GET /wp/v2/media/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663"
+            ],
+            "GET /wp/v2/menu-items": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215"
+            ],
+            "GET /wp/v2/menu-items/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663"
+            ],
+            "GET /wp/v2/menu-items/(?P<id>[\\d]+)/autosaves": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314"
+            ],
+            "GET /wp/v2/menu-items/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279"
+            ],
+            "GET /wp/v2/menu-locations": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-menu-locations-controller.php:94"
+            ],
+            "GET /wp/v2/menu-locations/(?P<location>[\\w-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-menu-locations-controller.php:129"
+            ],
+            "GET /wp/v2/menus": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235"
+            ],
+            "GET /wp/v2/menus/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:478"
+            ],
+            "GET /wp/v2/navigation": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215"
+            ],
+            "GET /wp/v2/navigation/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663"
+            ],
+            "GET /wp/v2/navigation/(?P<id>[\\d]+)/autosaves": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314"
+            ],
+            "GET /wp/v2/navigation/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279"
+            ],
+            "GET /wp/v2/navigation/(?P<parent>[\\d]+)/revisions": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234"
+            ],
+            "GET /wp/v2/navigation/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428"
+            ],
+            "GET /wp/v2/pages": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215"
+            ],
+            "GET /wp/v2/pages/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663"
+            ],
+            "GET /wp/v2/pages/(?P<id>[\\d]+)/autosaves": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314"
+            ],
+            "GET /wp/v2/pages/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279"
+            ],
+            "GET /wp/v2/pages/(?P<parent>[\\d]+)/revisions": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234"
+            ],
+            "GET /wp/v2/pages/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428"
+            ],
+            "GET /wp/v2/pattern-directory/patterns": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-pattern-directory-controller.php:89"
+            ],
+            "GET /wp/v2/plugins": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:132"
+            ],
+            "GET /wp/v2/plugins/(?P<plugin>[^.\\/]+(?:\\/[^.\\/]+)?)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:188"
+            ],
+            "GET /wp/v2/posts": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215"
+            ],
+            "GET /wp/v2/posts/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663"
+            ],
+            "GET /wp/v2/posts/(?P<id>[\\d]+)/autosaves": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314"
+            ],
+            "GET /wp/v2/posts/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279"
+            ],
+            "GET /wp/v2/posts/(?P<parent>[\\d]+)/revisions": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234"
+            ],
+            "GET /wp/v2/posts/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428"
+            ],
+            "GET /wp/v2/search": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-search-controller.php:127"
+            ],
+            "GET /wp/v2/settings": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:79"
+            ],
+            "GET /wp/v2/sidebars": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:121"
+            ],
+            "GET /wp/v2/sidebars/(?P<id>[\\w-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:190"
+            ],
+            "GET /wp/v2/statuses": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-post-statuses-controller.php:111"
+            ],
+            "GET /wp/v2/statuses/(?P<status>[\\w-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-post-statuses-controller.php:196"
+            ],
+            "GET /wp/v2/tags": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235"
+            ],
+            "GET /wp/v2/tags/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:478"
+            ],
+            "GET /wp/v2/taxonomies": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-taxonomies-controller.php:115"
+            ],
+            "GET /wp/v2/taxonomies/(?P<taxonomy>[\\w-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-taxonomies-controller.php:187"
+            ],
+            "GET /wp/v2/template-parts": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:271"
+            ],
+            "GET /wp/v2/template-parts/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:333"
+            ],
+            "GET /wp/v2/template-parts/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)/autosaves": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314"
+            ],
+            "GET /wp/v2/template-parts/(?P<parent>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)/autosaves/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-template-autosaves-controller.php:212"
+            ],
+            "GET /wp/v2/template-parts/(?P<parent>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)/revisions": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234"
+            ],
+            "GET /wp/v2/template-parts/(?P<parent>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)/revisions/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428"
+            ],
+            "GET /wp/v2/template-parts/lookup": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:160"
+            ],
+            "GET /wp/v2/templates": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:271"
+            ],
+            "GET /wp/v2/templates/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:333"
+            ],
+            "GET /wp/v2/templates/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)/autosaves": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314"
+            ],
+            "GET /wp/v2/templates/(?P<parent>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)/autosaves/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-template-autosaves-controller.php:212"
+            ],
+            "GET /wp/v2/templates/(?P<parent>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)/revisions": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234"
+            ],
+            "GET /wp/v2/templates/(?P<parent>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)/revisions/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428"
+            ],
+            "GET /wp/v2/templates/lookup": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:160"
+            ],
+            "GET /wp/v2/themes": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-themes-controller.php:197"
+            ],
+            "GET /wp/v2/themes/(?P<stylesheet>[^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-themes-controller.php:175"
+            ],
+            "GET /wp/v2/types": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-post-types-controller.php:111"
+            ],
+            "GET /wp/v2/types/(?P<type>[\\w-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-post-types-controller.php:140"
+            ],
+            "GET /wp/v2/users": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:265"
+            ],
+            "GET /wp/v2/users/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:514"
+            ],
+            "GET /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:138"
+            ],
+            "GET /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/(?P<uuid>[\\w\\-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:191"
+            ],
+            "GET /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/introspect": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:510"
+            ],
+            "GET /wp/v2/users/me": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:534"
+            ],
+            "GET /wp/v2/view-config": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-view-config-controller.php:147"
+            ],
+            "GET /wp/v2/widget-types": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:147"
+            ],
+            "GET /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:281"
+            ],
+            "GET /wp/v2/widgets": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:138"
+            ],
+            "GET /wp/v2/widgets/(?P<id>[\\w\\-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:213"
+            ],
+            "GET /wp/v2/wp_pattern_category": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235"
+            ],
+            "GET /wp/v2/wp_pattern_category/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:478"
+            ],
+            "PATCH /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\\-\\/]+?)/run": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82"
+            ],
+            "PATCH /wp/v2/blocks/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "PATCH /wp/v2/categories/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669"
+            ],
+            "PATCH /wp/v2/comments/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:935"
+            ],
+            "PATCH /wp/v2/font-families/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "PATCH /wp/v2/global-styles/(?P<id>[\\/\\d+]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "PATCH /wp/v2/media/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:971"
+            ],
+            "PATCH /wp/v2/menu-items/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:218"
+            ],
+            "PATCH /wp/v2/menus/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:293"
+            ],
+            "PATCH /wp/v2/navigation/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "PATCH /wp/v2/pages/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "PATCH /wp/v2/plugins/(?P<plugin>[^.\\/]+(?:\\/[^.\\/]+)?)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:461"
+            ],
+            "PATCH /wp/v2/posts/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "PATCH /wp/v2/settings": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:145"
+            ],
+            "PATCH /wp/v2/sidebars/(?P<id>[\\w-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221"
+            ],
+            "PATCH /wp/v2/tags/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669"
+            ],
+            "PATCH /wp/v2/template-parts/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367"
+            ],
+            "PATCH /wp/v2/templates/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367"
+            ],
+            "PATCH /wp/v2/users/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:764"
+            ],
+            "PATCH /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/(?P<uuid>[\\w\\-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:318"
+            ],
+            "PATCH /wp/v2/users/me": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:879"
+            ],
+            "PATCH /wp/v2/widgets/(?P<id>[\\w\\-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296"
+            ],
+            "PATCH /wp/v2/wp_pattern_category/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669"
+            ],
+            "POST /batch/v1": [
+                "wp-includes/rest-api/class-wp-rest-server.php:1741"
+            ],
+            "POST /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\\-\\/]+?)/run": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82"
+            ],
+            "POST /wp/v2/block-renderer/(?P<name>[a-z0-9-]+/[a-z0-9-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-block-renderer-controller.php:153"
+            ],
+            "POST /wp/v2/blocks": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:741"
+            ],
+            "POST /wp/v2/blocks/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "POST /wp/v2/blocks/(?P<id>[\\d]+)/autosaves": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211"
+            ],
+            "POST /wp/v2/categories": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:527"
+            ],
+            "POST /wp/v2/categories/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669"
+            ],
+            "POST /wp/v2/comments": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:652"
+            ],
+            "POST /wp/v2/comments/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:935"
+            ],
+            "POST /wp/v2/font-families": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-font-families-controller.php:181"
+            ],
+            "POST /wp/v2/font-families/(?P<font_family_id>[\\d]+)/font-faces": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:325"
+            ],
+            "POST /wp/v2/font-families/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "POST /wp/v2/global-styles/(?P<id>[\\/\\d+]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "POST /wp/v2/media": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:510"
+            ],
+            "POST /wp/v2/media/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:971"
+            ],
+            "POST /wp/v2/media/(?P<id>[\\d]+)/edit": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:1086"
+            ],
+            "POST /wp/v2/media/(?P<id>[\\d]+)/post-process": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:1031"
+            ],
+            "POST /wp/v2/menu-items": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:127"
+            ],
+            "POST /wp/v2/menu-items/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:218"
+            ],
+            "POST /wp/v2/menu-items/(?P<id>[\\d]+)/autosaves": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211"
+            ],
+            "POST /wp/v2/menus": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:204"
+            ],
+            "POST /wp/v2/menus/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:293"
+            ],
+            "POST /wp/v2/navigation": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:741"
+            ],
+            "POST /wp/v2/navigation/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "POST /wp/v2/navigation/(?P<id>[\\d]+)/autosaves": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211"
+            ],
+            "POST /wp/v2/pages": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:741"
+            ],
+            "POST /wp/v2/pages/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "POST /wp/v2/pages/(?P<id>[\\d]+)/autosaves": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211"
+            ],
+            "POST /wp/v2/plugins": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:273"
+            ],
+            "POST /wp/v2/plugins/(?P<plugin>[^.\\/]+(?:\\/[^.\\/]+)?)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:461"
+            ],
+            "POST /wp/v2/posts": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:741"
+            ],
+            "POST /wp/v2/posts/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "POST /wp/v2/posts/(?P<id>[\\d]+)/autosaves": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211"
+            ],
+            "POST /wp/v2/settings": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:145"
+            ],
+            "POST /wp/v2/sidebars/(?P<id>[\\w-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221"
+            ],
+            "POST /wp/v2/tags": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:527"
+            ],
+            "POST /wp/v2/tags/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669"
+            ],
+            "POST /wp/v2/template-parts": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:448"
+            ],
+            "POST /wp/v2/template-parts/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367"
+            ],
+            "POST /wp/v2/template-parts/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)/autosaves": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211"
+            ],
+            "POST /wp/v2/templates": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:448"
+            ],
+            "POST /wp/v2/templates/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367"
+            ],
+            "POST /wp/v2/templates/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)/autosaves": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211"
+            ],
+            "POST /wp/v2/users": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:581"
+            ],
+            "POST /wp/v2/users/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:764"
+            ],
+            "POST /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:235"
+            ],
+            "POST /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/(?P<uuid>[\\w\\-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:318"
+            ],
+            "POST /wp/v2/users/me": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:879"
+            ],
+            "POST /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+)/encode": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:465"
+            ],
+            "POST /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+)/render": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:610"
+            ],
+            "POST /wp/v2/widgets": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:250"
+            ],
+            "POST /wp/v2/widgets/(?P<id>[\\w\\-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296"
+            ],
+            "POST /wp/v2/wp_pattern_category": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:527"
+            ],
+            "POST /wp/v2/wp_pattern_category/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669"
+            ],
+            "PUT /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\\-\\/]+?)/run": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82"
+            ],
+            "PUT /wp/v2/blocks/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "PUT /wp/v2/categories/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669"
+            ],
+            "PUT /wp/v2/comments/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:935"
+            ],
+            "PUT /wp/v2/font-families/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "PUT /wp/v2/global-styles/(?P<id>[\\/\\d+]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "PUT /wp/v2/media/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:971"
+            ],
+            "PUT /wp/v2/menu-items/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:218"
+            ],
+            "PUT /wp/v2/menus/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-menus-controller.php:293"
+            ],
+            "PUT /wp/v2/navigation/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "PUT /wp/v2/pages/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "PUT /wp/v2/plugins/(?P<plugin>[^.\\/]+(?:\\/[^.\\/]+)?)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:461"
+            ],
+            "PUT /wp/v2/posts/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944"
+            ],
+            "PUT /wp/v2/settings": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:145"
+            ],
+            "PUT /wp/v2/sidebars/(?P<id>[\\w-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221"
+            ],
+            "PUT /wp/v2/tags/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669"
+            ],
+            "PUT /wp/v2/template-parts/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367"
+            ],
+            "PUT /wp/v2/templates/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367"
+            ],
+            "PUT /wp/v2/users/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:764"
+            ],
+            "PUT /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/(?P<uuid>[\\w\\-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:318"
+            ],
+            "PUT /wp/v2/users/me": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:879"
+            ],
+            "PUT /wp/v2/widgets/(?P<id>[\\w\\-]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296"
+            ],
+            "PUT /wp/v2/wp_pattern_category/(?P<id>[\\d]+)": [
+                "wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669"
+            ]
+        }
+    },
+    "xmlrpc": {
+        "registered_method_count": 80,
+        "methods": {
+            "blogger.deletePost": "wp-includes/class-wp-xmlrpc-server.php:5359",
+            "blogger.editPost": "wp-includes/class-wp-xmlrpc-server.php:5282",
+            "blogger.getPost": "wp-includes/class-wp-xmlrpc-server.php:5044",
+            "blogger.getRecentPosts": "wp-includes/class-wp-xmlrpc-server.php:5100",
+            "blogger.getUserInfo": "wp-includes/class-wp-xmlrpc-server.php:5000",
+            "blogger.getUsersBlogs": "wp-includes/class-wp-xmlrpc-server.php:4912",
+            "blogger.newPost": "wp-includes/class-wp-xmlrpc-server.php:5199",
+            "demo.addTwoNumbers": "wp-includes/class-wp-xmlrpc-server.php:286",
+            "demo.sayHello": "wp-includes/class-wp-xmlrpc-server.php:269",
+            "metaWeblog.deletePost": "wp-includes/class-wp-xmlrpc-server.php:5359",
+            "metaWeblog.editPost": "wp-includes/class-wp-xmlrpc-server.php:5841",
+            "metaWeblog.getCategories": "wp-includes/class-wp-xmlrpc-server.php:6462",
+            "metaWeblog.getPost": "wp-includes/class-wp-xmlrpc-server.php:6194",
+            "metaWeblog.getRecentPosts": "wp-includes/class-wp-xmlrpc-server.php:6336",
+            "metaWeblog.getUsersBlogs": "wp-includes/class-wp-xmlrpc-server.php:4912",
+            "metaWeblog.newMediaObject": "wp-includes/class-wp-xmlrpc-server.php:6529",
+            "metaWeblog.newPost": "wp-includes/class-wp-xmlrpc-server.php:5446",
+            "mt.getCategoryList": "wp-includes/class-wp-xmlrpc-server.php:6730",
+            "mt.getPostCategories": "wp-includes/class-wp-xmlrpc-server.php:6783",
+            "mt.getRecentPostTitles": "wp-includes/class-wp-xmlrpc-server.php:6667",
+            "mt.getTrackbackPings": "wp-includes/class-wp-xmlrpc-server.php:6914",
+            "mt.publishPost": "wp-includes/class-wp-xmlrpc-server.php:6962",
+            "mt.setPostCategories": "wp-includes/class-wp-xmlrpc-server.php:6837",
+            "mt.supportedMethods": "wp-includes/class-wp-xmlrpc-server.php:6878",
+            "mt.supportedTextFilters": "wp-includes/class-wp-xmlrpc-server.php:6890",
+            "pingback.extensions.getPingbacks": "wp-includes/class-wp-xmlrpc-server.php:7282",
+            "pingback.ping": "wp-includes/class-wp-xmlrpc-server.php:7015",
+            "system.getCapabilities": "wp-includes/IXR/class-IXR-server.php:178",
+            "system.listMethods": "wp-includes/IXR/class-IXR-server.php:190",
+            "system.multicall": "wp-includes/IXR/class-IXR-server.php:197",
+            "wp.deleteCategory": "wp-includes/class-wp-xmlrpc-server.php:3548",
+            "wp.deleteComment": "wp-includes/class-wp-xmlrpc-server.php:3817",
+            "wp.deleteFile": "wp-includes/class-wp-xmlrpc-server.php:1874",
+            "wp.deletePage": "wp-includes/class-wp-xmlrpc-server.php:3174",
+            "wp.deletePost": "wp-includes/class-wp-xmlrpc-server.php:1874",
+            "wp.deleteTerm": "wp-includes/class-wp-xmlrpc-server.php:2357",
+            "wp.editComment": "wp-includes/class-wp-xmlrpc-server.php:3884",
+            "wp.editPage": "wp-includes/class-wp-xmlrpc-server.php:3239",
+            "wp.editPost": "wp-includes/class-wp-xmlrpc-server.php:1790",
+            "wp.editProfile": "wp-includes/class-wp-xmlrpc-server.php:2946",
+            "wp.editTerm": "wp-includes/class-wp-xmlrpc-server.php:2239",
+            "wp.getAuthors": "wp-includes/class-wp-xmlrpc-server.php:3364",
+            "wp.getCategories": "wp-includes/class-wp-xmlrpc-server.php:6462",
+            "wp.getComment": "wp-includes/class-wp-xmlrpc-server.php:3651",
+            "wp.getCommentCount": "wp-includes/class-wp-xmlrpc-server.php:4174",
+            "wp.getCommentStatusList": "wp-includes/class-wp-xmlrpc-server.php:4138",
+            "wp.getComments": "wp-includes/class-wp-xmlrpc-server.php:3707",
+            "wp.getMediaItem": "wp-includes/class-wp-xmlrpc-server.php:4449",
+            "wp.getMediaLibrary": "wp-includes/class-wp-xmlrpc-server.php:4505",
+            "wp.getOptions": "wp-includes/class-wp-xmlrpc-server.php:4328",
+            "wp.getPage": "wp-includes/class-wp-xmlrpc-server.php:3030",
+            "wp.getPageList": "wp-includes/class-wp-xmlrpc-server.php:3301",
+            "wp.getPageStatusList": "wp-includes/class-wp-xmlrpc-server.php:4257",
+            "wp.getPageTemplates": "wp-includes/class-wp-xmlrpc-server.php:4292",
+            "wp.getPages": "wp-includes/class-wp-xmlrpc-server.php:3078",
+            "wp.getPost": "wp-includes/class-wp-xmlrpc-server.php:1960",
+            "wp.getPostFormats": "wp-includes/class-wp-xmlrpc-server.php:4562",
+            "wp.getPostStatusList": "wp-includes/class-wp-xmlrpc-server.php:4222",
+            "wp.getPostType": "wp-includes/class-wp-xmlrpc-server.php:4627",
+            "wp.getPostTypes": "wp-includes/class-wp-xmlrpc-server.php:4692",
+            "wp.getPosts": "wp-includes/class-wp-xmlrpc-server.php:2029",
+            "wp.getProfile": "wp-includes/class-wp-xmlrpc-server.php:2890",
+            "wp.getRevisions": "wp-includes/class-wp-xmlrpc-server.php:4755",
+            "wp.getTags": "wp-includes/class-wp-xmlrpc-server.php:3408",
+            "wp.getTaxonomies": "wp-includes/class-wp-xmlrpc-server.php:2660",
+            "wp.getTaxonomy": "wp-includes/class-wp-xmlrpc-server.php:2594",
+            "wp.getTerm": "wp-includes/class-wp-xmlrpc-server.php:2436",
+            "wp.getTerms": "wp-includes/class-wp-xmlrpc-server.php:2501",
+            "wp.getUser": "wp-includes/class-wp-xmlrpc-server.php:2739",
+            "wp.getUsers": "wp-includes/class-wp-xmlrpc-server.php:2809",
+            "wp.getUsersBlogs": "wp-includes/class-wp-xmlrpc-server.php:728",
+            "wp.newCategory": "wp-includes/class-wp-xmlrpc-server.php:3461",
+            "wp.newComment": "wp-includes/class-wp-xmlrpc-server.php:3985",
+            "wp.newPage": "wp-includes/class-wp-xmlrpc-server.php:3139",
+            "wp.newPost": "wp-includes/class-wp-xmlrpc-server.php:1346",
+            "wp.newTerm": "wp-includes/class-wp-xmlrpc-server.php:2135",
+            "wp.restoreRevision": "wp-includes/class-wp-xmlrpc-server.php:4844",
+            "wp.setOptions": "wp-includes/class-wp-xmlrpc-server.php:4392",
+            "wp.suggestCategories": "wp-includes/class-wp-xmlrpc-server.php:3600",
+            "wp.uploadFile": "wp-includes/class-wp-xmlrpc-server.php:6529"
+        }
+    },
+    "abilities": {
+        "registered_count": 3,
+        "names": {
+            "core/get-environment-info": "wp-includes/abilities.php:42",
+            "core/get-site-info": "wp-includes/abilities.php:42",
+            "core/get-user-info": "wp-includes/abilities.php:42"
+        }
+    }
+}

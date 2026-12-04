@@ -1,0 +1,53 @@
+name: ${WP_TEST_PROJECT:-joowp-sdk-inventory}
+
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: joowp_sdk_inventory
+      MARIADB_USER: joowp_sdk_inventory
+      MARIADB_PASSWORD: ${WP_TEST_DB_PASSWORD:?Run tools/test-wordpress up to create the fixture env}
+      MARIADB_ROOT_PASSWORD: ${WP_TEST_DB_ROOT_PASSWORD:?Run tools/test-wordpress up to create the fixture env}
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: ${WP_TEST_WORDPRESS_IMAGE:-wordpress:php8.5-apache}
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: joowp_sdk_inventory
+      WORDPRESS_DB_USER: joowp_sdk_inventory
+      WORDPRESS_DB_PASSWORD: ${WP_TEST_DB_PASSWORD:?Run tools/test-wordpress up to create the fixture env}
+      WORDPRESS_CONFIG_EXTRA: "define('WP_ENVIRONMENT_TYPE', 'local');"
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WP_TEST_PORT:-18487}:80"
+    volumes:
+      - wordpress_data:/var/www/html
+
+  wpcli:
+    image: wordpress:cli-php8.5
+    profiles: [tools]
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: joowp_sdk_inventory
+      WORDPRESS_DB_USER: joowp_sdk_inventory
+      WORDPRESS_DB_PASSWORD: ${WP_TEST_DB_PASSWORD:?Run tools/test-wordpress up to create the fixture env}
+    depends_on:
+      db:
+        condition: service_healthy
+      wordpress:
+        condition: service_started
+    volumes:
+      - wordpress_data:/var/www/html
+
+volumes:
+  db_data:
+  wordpress_data:

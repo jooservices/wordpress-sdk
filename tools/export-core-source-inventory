@@ -1,0 +1,193 @@
+#!/usr/bin/env python3
+"""Extract the stock WordPress external-API surface from an official source tree.
+
+Reads an extracted official WordPress release archive and emits a deterministic,
+versioned JSON snapshot of every surface that is registered by stock WordPress
+source alone: XML-RPC methods, core AJAX actions, built-in Abilities and core
+capabilities. REST routes are intentionally *not* enumerated here because their
+registration strings are assembled at runtime (object properties, class
+constants and concatenation), so the runtime route map is produced by the live
+fixture export instead. This script is the offline, reproducible half of the
+inventory; the live fixture provides the runtime cross-check.
+
+Usage: export-core-source-inventory <source-dir> <wordpress-version> <output-json>
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+
+XMLRPC_FILE = "wp-includes/class-wp-xmlrpc-server.php"
+IXR_FILE = "wp-includes/IXR/class-IXR-server.php"
+AJAX_FILE = "wp-admin/admin-ajax.php"
+ABILITIES_FILE = "wp-includes/abilities.php"
+SCHEMA_FILE = "wp-admin/includes/schema.php"
+
+# `wp_xmlrpc_server extends IXR_Server`, whose `setCallbacks()` registers exactly
+# these three system methods (getCapabilities, listMethods, multiCall).
+IXR_SYSTEM_METHODS = {
+    "system.getCapabilities": "getCapabilities",
+    "system.listMethods": "listMethods",
+    "system.multicall": "multiCall",
+}
+
+
+def fail(message: str) -> None:
+    print(message, file=sys.stderr)
+    raise SystemExit(1)
+
+
+def extract_xmlrpc(root: Path) -> dict[str, str]:
+    """Map every stock XML-RPC method to its source file:line."""
+    server = root / XMLRPC_FILE
+    ixr = root / IXR_FILE
+    if not server.is_file() or not ixr.is_file():
+        fail(f"Missing XML-RPC source under {root}")
+
+    text = server.read_text(encoding="utf-8")
+    match = re.search(r"\$this->methods\s*=\s*array\((.*?)\);", text, re.DOTALL)
+    if match is None:
+        fail("Could not locate the XML-RPC methods array")
+    block = match.group(1)
+
+    methods: dict[str, str] = {}
+    base_line = text[: match.start()].count("\n") + 1
+    for line_no, raw in enumerate(block.splitlines(), start=base_line):
+        entry = re.search(r"'([A-Za-z][A-Za-z0-9.]*)'\s*=>\s*'this:([A-Za-z0-9_]+)'", raw)
+        if entry:
+            name, callback = entry.group(1), entry.group(2)
+            if name in methods:
+                fail(f"Duplicate XML-RPC method {name}")
+            methods[name] = f"{XMLRPC_FILE}:{line_no + 1}"
+
+    ixr_text = ixr.read_text(encoding="utf-8")
+    for method, callback in IXR_SYSTEM_METHODS.items():
+        match = re.search(rf"function\s+{callback}\b", ixr_text)
+        if match is None:
+            fail(f"Could not locate IXR_Server::{callback} for {method}")
+        methods[method] = f"{IXR_FILE}:{ixr_text[: match.start()].count(chr(10)) + 1}"
+
+    return dict(sorted(methods.items()))
+
+
+def _array_strings(text: str, var: str) -> list[str]:
+    """Return the string literals of a `$var = array( ... );` assignment."""
+    match = re.search(rf"\${var}\s*=\s*array\((.*?)\);", text, re.DOTALL)
+    if match is None:
+        return []
+    return re.findall(r"'([^']+)'", match.group(1))
+
+
+def extract_ajax(root: Path) -> dict[str, dict[str, object]]:
+    """Map every core AJAX action to its registration evidence.
+
+    Privileged actions are registered through the `$core_actions_get`,
+    `$core_actions_post` and deprecated lists in `admin-ajax.php`; unprivileged
+    (nopriv) actions are registered with explicit `add_action( 'wp_ajax_nopriv_...' )`.
+    """
+    ajax = root / AJAX_FILE
+    if not ajax.is_file():
+        fail(f"Missing {AJAX_FILE}")
+    text = ajax.read_text(encoding="utf-8")
+
+    get_actions = set(_array_strings(text, "core_actions_get"))
+    post_actions = set(_array_strings(text, "core_actions_post"))
+    deprecated = set(_array_strings(text, "core_actions_post_deprecated"))
+    privileged = (get_actions | post_actions | deprecated) - {""}
+
+    nopriv = set(re.findall(r"add_action\(\s*'wp_ajax_nopriv_([A-Za-z0-9_-]+)'", text))
+    extra_privileged = set(
+        re.findall(r"add_action\(\s*'wp_ajax_([A-Za-z0-9_-]+)'", text)
+    ) - nopriv
+    privileged |= extra_privileged
+
+    actions: dict[str, dict[str, object]] = {}
+    for action in sorted(privileged | nopriv):
+        method = "GET" if action in get_actions else "POST"
+        actions[action] = {
+            "method": method,
+            "privileged": action in privileged,
+            "nopriv": action in nopriv,
+            "deprecated": action in deprecated,
+            "source": f"{AJAX_FILE}",
+        }
+    return actions
+
+
+def extract_abilities(root: Path) -> dict[str, str]:
+    """Map every built-in Ability name to its registration line."""
+    abilities = root / ABILITIES_FILE
+    if not abilities.is_file():
+        fail(f"Missing {ABILITIES_FILE}")
+    text = abilities.read_text(encoding="utf-8")
+    names: dict[str, str] = {}
+    for match in re.finditer(r"wp_register_ability\(\s*\n?\s*'(core/[A-Za-z0-9_-]+)'", text):
+        name = match.group(1)
+        names[name] = f"{ABILITIES_FILE}:{text[: match.start()].count(chr(10)) + 1}"
+    if not names:
+        fail("No core Abilities found")
+    return dict(sorted(names.items()))
+
+
+def extract_capabilities(root: Path) -> list[str]:
+    """Return the core primitive capabilities granted to the default roles."""
+    schema = root / SCHEMA_FILE
+    if not schema.is_file():
+        fail(f"Missing {SCHEMA_FILE}")
+    text = schema.read_text(encoding="utf-8")
+    capabilities = set(re.findall(r"\$role->add_cap\(\s*'([a-z0-9_]+)'", text))
+    return sorted(capabilities)
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) != 4:
+        print(f"Usage: {Path(argv[0]).name} <source-dir> <wordpress-version> <output-json>", file=sys.stderr)
+        return 2
+    source_dir, version, output = argv[1], argv[2], argv[3]
+    root = Path(source_dir)
+    if not (root / "wp-includes").is_dir():
+        fail(f"{source_dir} does not look like a WordPress source tree")
+
+    xmlrpc = extract_xmlrpc(root)
+    ajax = extract_ajax(root)
+    abilities = extract_abilities(root)
+    capabilities = extract_capabilities(root)
+
+    snapshot = {
+        "wordpress_version": version,
+        "fixture": "official WordPress source, static extraction",
+        "xmlrpc": {
+            "registered_method_count": len(xmlrpc),
+            "methods": xmlrpc,
+        },
+        "ajax": {
+            "action_count": len(ajax),
+            "privileged_count": sum(1 for a in ajax.values() if a["privileged"]),
+            "nopriv_count": sum(1 for a in ajax.values() if a["nopriv"]),
+            "actions": ajax,
+        },
+        "abilities": {
+            "registered_count": len(abilities),
+            "names": abilities,
+        },
+        "capabilities": {
+            "capability_count": len(capabilities),
+            "names": capabilities,
+        },
+    }
+    Path(output).write_text(
+        json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    print(
+        f"Exported {len(xmlrpc)} XML-RPC methods, {len(ajax)} AJAX actions, "
+        f"{len(abilities)} Abilities and {len(capabilities)} capabilities for WordPress {version}."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

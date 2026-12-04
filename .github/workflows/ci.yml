@@ -44,13 +44,38 @@ jobs:
           fi
           docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/app" --workdir /app joowp-sdk-php make "${targets[@]}"
 
+  inventory:
+    name: WordPress ${{ matrix.wp }} inventory
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        wp: ['7.1.5', '7.0.9', '6.9.12']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Rebuild the live inventory on a disposable WordPress site
+        env:
+          WP_VERSION: ${{ matrix.wp }}
+        run: make inventory-fixture VERSION="$WP_VERSION"
+      - name: Fail on inventory drift
+        run: |
+          git diff --exit-code -- resources/wordpress
+          make inventory-check
+      - name: Remove the disposable WordPress site
+        if: always()
+        run: tools/test-wordpress down
+
   quality-gate:
     name: SDK quality gate
     runs-on: ubuntu-latest
     if: always()
-    needs: [verify]
+    needs: [verify, inventory]
     steps:
-      - name: Require both PHP package jobs
+      - name: Require PHP and live WordPress inventory jobs
         env:
           VERIFY_RESULT: ${{ needs.verify.result }}
-        run: test "$VERIFY_RESULT" = success
+          INVENTORY_RESULT: ${{ needs.inventory.result }}
+        run: test "$VERIFY_RESULT" = success && test "$INVENTORY_RESULT" = success

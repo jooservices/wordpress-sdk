@@ -67,6 +67,26 @@
         "POST /wp/v2/categories/(?P<id>[\\d]+)",
         "PUT /wp/v2/categories/(?P<id>[\\d]+)"
       ]
+    },
+    {
+      "ticket": "JOOWP-120",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/tags.md",
+      "evidence": [
+        "tests/Unit/TagsClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/tags-fixture.php"
+      ],
+      "operations": [
+        "DELETE /wp/v2/tags/(?P<id>[\\d]+)",
+        "GET /wp/v2/tags",
+        "GET /wp/v2/tags/(?P<id>[\\d]+)",
+        "PATCH /wp/v2/tags/(?P<id>[\\d]+)",
+        "POST /wp/v2/tags",
+        "POST /wp/v2/tags/(?P<id>[\\d]+)",
+        "PUT /wp/v2/tags/(?P<id>[\\d]+)"
+      ]
     }
   ]
 }

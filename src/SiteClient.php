@@ -24,6 +24,7 @@ use Psr\Http\Message\StreamInterface;
 use JOOservices\WordPressSdk\Resource\MediaClient;
 use JOOservices\WordPressSdk\Resource\CommentsClient;
 use JOOservices\WordPressSdk\Resource\CategoriesClient;
+use JOOservices\WordPressSdk\Resource\TagsClient;
 
 final readonly class SiteClient
 {
@@ -84,6 +85,11 @@ final readonly class SiteClient
     public function categories(): CategoriesClient
     {
         return new CategoriesClient($this);
+    }
+
+    public function tags(): TagsClient
+    {
+        return new TagsClient($this);
     }
 
     public function media(): MediaClient

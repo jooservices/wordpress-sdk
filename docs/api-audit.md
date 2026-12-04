@@ -83,8 +83,8 @@ A green inventory comparison is not operation coverage. The separate `operation-
 links implementation tickets to individual operations, contracts and runnable evidence. Rows stay
 `unmapped` until their owning ticket supplies a PHP contract, permission/error scenarios and
 independent live evidence. JOOWP-17 classifies nine media REST identities, JOOWP-18
-classifies seven comments REST identities, and JOOWP-122 classifies seven category REST
-identities as `implemented`; all other rows remain `unmapped`.
+classifies seven comments REST identities, JOOWP-122 classifies seven category REST
+identities, and JOOWP-120 classifies seven tag REST identities as `implemented`; all other rows remain `unmapped`.
 
 ## Reproducible commands
 
@@ -125,7 +125,7 @@ the core capabilities that gate them.
 Open follow-ups, deliberately outside JOOWP-41:
 
 - **Per-operation contracts, permission and error scenarios, and live behavior evidence**
-  belong to implementation tickets. JOOWP-17 covers nine media REST rows, JOOWP-18 covers seven comments REST rows, and JOOWP-122 covers seven category REST rows; remaining rows are `unmapped`.
+  belong to implementation tickets. JOOWP-17 covers nine media REST rows, JOOWP-18 covers seven comments REST rows, JOOWP-122 covers seven category REST rows, and JOOWP-120 covers seven tag REST rows; remaining rows are `unmapped`.
 - **AJAX transport, nonce and authentication design** is owned by
   [JOOWP-110](https://jooservices.atlassian.net/browse/JOOWP-110).
 - **Multisite** REST route differences and **plugin-owned** typed adapters are audited

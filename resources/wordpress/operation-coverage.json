@@ -1,0 +1,29 @@
+{
+  "tickets": [
+    {
+      "ticket": "JOOWP-17",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/media.md",
+      "evidence": [
+        "tests/Unit/MediaClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/media-create-fixture.php",
+        "tools/media-update-fixture.php",
+        "tools/media-list-fixture.php",
+        "tools/media-edit-fixture.php"
+      ],
+      "operations": [
+        "DELETE /wp/v2/media/(?P<id>[\\d]+)",
+        "GET /wp/v2/media",
+        "GET /wp/v2/media/(?P<id>[\\d]+)",
+        "PATCH /wp/v2/media/(?P<id>[\\d]+)",
+        "POST /wp/v2/media",
+        "POST /wp/v2/media/(?P<id>[\\d]+)",
+        "POST /wp/v2/media/(?P<id>[\\d]+)/edit",
+        "POST /wp/v2/media/(?P<id>[\\d]+)/post-process",
+        "PUT /wp/v2/media/(?P<id>[\\d]+)"
+      ]
+    }
+  ]
+}

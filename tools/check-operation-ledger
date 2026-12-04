@@ -25,6 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 VERSIONS = ("7.1.5", "7.0.9", "6.9.12")
 LEDGER = ROOT / "resources" / "wordpress" / "operation-ledger.csv"
+COVERAGE = ROOT / "resources" / "wordpress" / "operation-coverage.json"
 FIELDS = (
     "surface",
     "operation",
@@ -101,6 +102,21 @@ def build() -> str:
         if key[0] == "XML-RPC" and key[1] == "pingback.ping":
             notes[key] = "absent from system.listMethods on the 7.1.5 local fixture"
 
+    # Implementation tickets supply their own reviewed contract and runnable evidence.
+    # Keep the coverage mapping separate from the stock WordPress source inventory.
+    coverage: dict[tuple[str, str], dict[str, str]] = {}
+    for ticket in json.loads(COVERAGE.read_text(encoding="utf-8"))["tickets"]:
+        if ticket["status"] not in {"implemented", "partial"}:
+            raise SystemExit(f"Invalid coverage status for {ticket['ticket']}")
+        for evidence in [ticket["contract"], *ticket["evidence"]]:
+            if not (ROOT / evidence).is_file():
+                raise SystemExit(f"Missing coverage evidence {evidence}")
+        for operation in ticket["operations"]:
+            key = (ticket["surface"], operation)
+            if key not in registered or key in coverage:
+                raise SystemExit(f"Unknown or duplicate coverage operation {key}")
+            coverage[key] = {"owner": ticket["ticket"], "status": ticket["status"]}
+
     rows: list[dict[str, str]] = []
     for (surface, operation), versions in sorted(registered.items()):
         adv = advertised.get((surface, operation), set())
@@ -112,13 +128,13 @@ def build() -> str:
             "classification": "core",
             "note": notes.get((surface, operation), ""),
             "source": sources.get((surface, operation), ""),
-            "owner": {
+            "owner": coverage.get((surface, operation), {}).get("owner", {
                 "REST": "JOOWP-3",
                 "XML-RPC": "JOOWP-3",
                 "Ability": "JOOWP-4",
                 "AJAX": "JOOWP-110",
-            }[surface],
-            "status": "unmapped",
+            }[surface]),
+            "status": coverage.get((surface, operation), {}).get("status", "unmapped"),
         }
         rows.append(row)
 

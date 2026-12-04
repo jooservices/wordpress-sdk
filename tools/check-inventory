@@ -144,7 +144,7 @@ def check_ledger() -> list[str]:
     unknown = classifications - {"core", "plugin-owned", "dynamic-extension-hook", "unavailable", "forbidden"}
     if unknown:
         return [f"unknown classification {sorted(unknown)}"]
-    if any(row["owner"] not in {"JOOWP-3", "JOOWP-4", "JOOWP-110"} for row in rows):
+    if any(row["owner"] not in {"JOOWP-3", "JOOWP-4", "JOOWP-110", "JOOWP-17"} for row in rows):
         return ["a ledger row lacks an owning implementation phase or ticket"]
     if any(not row["registered_versions"] for row in rows):
         return ["a ledger row has no registered version"]

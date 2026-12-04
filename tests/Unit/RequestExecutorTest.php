@@ -9,6 +9,7 @@ use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\Http\RequestExecutor;
 use JOOservices\WordPressSdk\Tests\Fixtures\RecordingClient;
 use Nyholm\Psr7\Response;
+use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Http\Client\ClientExceptionInterface;
@@ -93,6 +94,40 @@ final class RequestExecutorTest extends TestCase
             } catch (WordPressSdkException $error) {
                 self::assertSame('wordpresssdk.request.invalid', $error->errorCode());
             }
+        }
+    }
+
+    public function testStreamRejectsUnapprovedOrUnsafeHeadersBeforeTransport(): void
+    {
+        $http = new RecordingClient(new Response());
+        $executor = new RequestExecutor(new SiteConfig('https://example.test'), $http);
+        $stream = (new Psr17Factory())->createStream('bytes');
+        $invalidHeaders = [
+            ['X-Unsafe' => 'value'],
+            ['Content-Type' => "text/plain\r\nX-Unsafe: value"],
+            ['Content-Type' => ''],
+        ];
+        foreach ($invalidHeaders as $headers) {
+            try {
+                $executor->requestStream('POST', 'wp/v2/media', $stream, $headers);
+                self::fail('Expected unsafe upload header rejection.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame('wordpresssdk.request.invalid', $error->errorCode());
+            }
+        }
+        self::assertNull($http->request);
+    }
+
+    public function testMediaQuotaErrorHasStableCategoryWithoutBodyExposure(): void
+    {
+        $body = '{"code":"rest_upload_limited_space","message":"sdk-canary-secret"}';
+        $http = new RecordingClient(new Response(400, [], $body));
+        try {
+            (new RequestExecutor(new SiteConfig('https://example.test'), $http))->request('POST', 'wp/v2/media');
+            self::fail('Expected media quota failure.');
+        } catch (WordPressSdkException $error) {
+            self::assertSame('wordpresssdk.upload.quota', $error->errorCode());
+            self::assertStringNotContainsString('sdk-canary-secret', (string) $error);
         }
     }
 

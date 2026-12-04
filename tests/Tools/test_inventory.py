@@ -45,6 +45,18 @@ class InventorySnapshotTest(unittest.TestCase):
             self.assertEqual(row["classification"], "core", row["operation"])
             self.assertNotEqual(row["registered_versions"], "", row["operation"])
 
+    def test_media_ticket_classifies_only_its_nine_rest_operations(self):
+        import json
+
+        coverage = json.loads((RESOURCES / "operation-coverage.json").read_text())
+        ticket = next(item for item in coverage["tickets"] if item["ticket"] == "JOOWP-17")
+        with (RESOURCES / "operation-ledger.csv").open(newline="") as stream:
+            rows = list(csv.DictReader(stream))
+        implemented = [row for row in rows if row["owner"] == "JOOWP-17"]
+        self.assertEqual(len(implemented), 9)
+        self.assertEqual({row["operation"] for row in implemented}, set(ticket["operations"]))
+        self.assertTrue(all(row["surface"] == "REST" and row["status"] == "implemented" for row in implemented))
+
     def test_snapshots_are_coherent(self):
         checker = load_tool("check-inventory")
         self.assertEqual(checker.validate_snapshots(), [])

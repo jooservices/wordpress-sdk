@@ -79,8 +79,11 @@ supplies and what a site adds is recorded per surface in `resources/wordpress/co
   multisite-only endpoints (`wp-signup.php`, `wp-activate.php`) are absent on a single site,
   and `pingback.ping` is not advertised on the local 7.1.5 fixture.
 
-A green inventory comparison is not operation coverage. Every ledger row is `unmapped` until
-its owning ticket supplies a PHP contract, permission/error scenarios and independent live evidence.
+A green inventory comparison is not operation coverage. The separate `operation-coverage.json`
+links implementation tickets to individual operations, contracts and runnable evidence. Rows stay
+`unmapped` until their owning ticket supplies a PHP contract, permission/error scenarios and
+independent live evidence. JOOWP-17 classifies nine media REST identities as `implemented`;
+all other rows currently remain `unmapped`.
 
 ## Reproducible commands
 
@@ -121,7 +124,7 @@ the core capabilities that gate them.
 Open follow-ups, deliberately outside JOOWP-41:
 
 - **Per-operation contracts, permission and error scenarios, and live behavior evidence**
-  belong to the implementation tickets; every row is `unmapped` here on purpose.
+  belong to implementation tickets. JOOWP-17 covers nine media REST rows; remaining rows are `unmapped`.
 - **AJAX transport, nonce and authentication design** is owned by
   [JOOWP-110](https://jooservices.atlassian.net/browse/JOOWP-110).
 - **Multisite** REST route differences and **plugin-owned** typed adapters are audited

@@ -2,7 +2,7 @@
 
 Standalone PHP 8.5+ Composer package for applications that will talk to WordPress through its APIs. It has no runtime dependency on WordPress or its database. The project is developed under [JOOWP-1](https://jooservices.atlassian.net/browse/JOOWP-1) and is licensed under MIT.
 
-The package foundation is tracked in [JOOWP-7](https://jooservices.atlassian.net/browse/JOOWP-7). JOOWP-9 adds REST request execution through `SiteClient`; JOOWP-10 adds caller-supplied WordPress Application Password authentication. JOOWP-12 provides decoded responses, pagination and detailed error categories. JOOWP-15 adds typed posts and pages clients. JOOWP-16 adds discovered custom post type routes, revisions and autosaves.
+The package foundation is tracked in [JOOWP-7](https://jooservices.atlassian.net/browse/JOOWP-7). JOOWP-9 adds REST request execution through `SiteClient`; JOOWP-10 adds caller-supplied WordPress Application Password authentication. JOOWP-12 provides decoded responses, pagination and detailed error categories. JOOWP-15 adds typed posts and pages clients. JOOWP-16 adds discovered custom post type routes, revisions and autosaves. JOOWP-17 adds media uploads and attachment/image operations.
 
 ```bash
 composer require jooservices/wordpress-sdk
@@ -18,7 +18,7 @@ $posts = $page->items;
 
 The package enforces PHP 8.5+ and provides a PHP 8.5/8.6 CI matrix for Composer validation, static analysis, code style, unit coverage, dependency audit and an independent Composer consumer smoke test.
 
-See [typed posts and pages](docs/content-resources.md), [custom types and history](docs/custom-types-history.md), [REST operation contracts](docs/rest-contracts.md), [HTTP configuration and safety](docs/site-http.md), [authentication](docs/authentication.md), [discovery](docs/discovery.md), [response and pagination](docs/response-pagination.md) and [contributing guidance](docs/contributing.md) for development commands.
+See [media attachments](docs/media.md), [typed posts and pages](docs/content-resources.md), [custom types and history](docs/custom-types-history.md), [REST operation contracts](docs/rest-contracts.md), [HTTP configuration and safety](docs/site-http.md), [authentication](docs/authentication.md), [discovery](docs/discovery.md), [response and pagination](docs/response-pagination.md) and [contributing guidance](docs/contributing.md) for development commands.
 
 The [delivery plan](https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24805448/SDK+Delivery+Plan+and+Decisions) tracks the planned phases. The documentation here describes implemented behavior unless explicitly marked as planned.
 

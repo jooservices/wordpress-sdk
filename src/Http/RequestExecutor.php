@@ -12,6 +12,8 @@ use JsonException;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface;
+use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\StreamInterface;
 
 final readonly class RequestExecutor
 {
@@ -27,6 +29,50 @@ final readonly class RequestExecutor
      *  @param array<string, mixed>|null $body
      */
     public function request(string $method, string $route, array $query = [], ?array $body = null): HttpResult
+    {
+        $request = $this->prepareRequest($method, $route, $query);
+        if ($body !== null) {
+            try {
+                $json = json_encode($body, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            } catch (JsonException) {
+                throw new WordPressSdkException(
+                    'Request body is not valid JSON.',
+                    sdkCode: 'wordpresssdk.request.invalid',
+                );
+            }
+            $request = $request->withHeader('Content-Type', 'application/json')
+                ->withBody($this->factory->createStream($json));
+        }
+
+        return $this->send($request, $route);
+    }
+
+    /** @param array<string, string> $headers
+     *  @param array<string, mixed> $query
+     */
+    public function requestStream(
+        string $method,
+        string $route,
+        StreamInterface $body,
+        array $headers,
+        array $query = [],
+    ): HttpResult {
+        $request = $this->prepareRequest($method, $route, $query)->withBody($body);
+        foreach ($headers as $name => $value) {
+            if (
+                ! in_array(strtolower($name), ['content-type', 'content-disposition'], true)
+                || $value === '' || preg_match('/[\x00-\x1F\x7F]/', $value) === 1
+            ) {
+                throw new WordPressSdkException('Invalid upload header.', sdkCode: 'wordpresssdk.request.invalid');
+            }
+            $request = $request->withHeader($name, $value);
+        }
+
+        return $this->send($request, $route);
+    }
+
+    /** @param array<string, mixed> $query */
+    private function prepareRequest(string $method, string $route, array $query): RequestInterface
     {
         $method = strtoupper($method);
         if (! in_array($method, ['GET', 'HEAD', 'OPTIONS', 'POST', 'PUT', 'PATCH', 'DELETE'], true)) {
@@ -56,19 +102,12 @@ final readonly class RequestExecutor
             }
             $request = $request->withHeader('Authorization', $authorization);
         }
-        if ($body !== null) {
-            try {
-                $json = json_encode($body, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
-            } catch (JsonException) {
-                throw new WordPressSdkException(
-                    'Request body is not valid JSON.',
-                    sdkCode: 'wordpresssdk.request.invalid',
-                );
-            }
-            $request = $request->withHeader('Content-Type', 'application/json')
-                ->withBody($this->factory->createStream($json));
-        }
+        return $request;
+    }
 
+    private function send(RequestInterface $request, string $route): HttpResult
+    {
+        $requestId = $request->getHeaderLine('X-Correlation-ID');
         try {
             $response = $this->http->sendRequest($request);
         } catch (ClientExceptionInterface) {
@@ -87,6 +126,12 @@ final readonly class RequestExecutor
                 // A non-JSON error body never enters public exception context.
             }
             $sdkCode = match (true) {
+                $status === 413 || $wpCode === 'rest_upload_file_too_big' => 'wordpresssdk.upload.toolarge',
+                $wpCode === 'rest_upload_image_type_not_supported' => 'wordpresssdk.upload.unsupported',
+                $wpCode === 'rest_upload_sideload_error' => 'wordpresssdk.upload.rejected',
+                in_array($wpCode, ['rest_upload_limited_space', 'rest_upload_user_quota_exceeded'], true)
+                    => 'wordpresssdk.upload.quota',
+                $wpCode === 'rest_trash_not_supported' => 'wordpresssdk.resource.trashunsupported',
                 in_array($status, [400, 422], true) => 'wordpresssdk.validation.failed',
                 $status === 401 => 'wordpresssdk.auth.unauthorized',
                 $status === 403 => 'wordpresssdk.auth.forbidden',

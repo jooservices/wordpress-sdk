@@ -20,6 +20,8 @@ use JOOservices\WordPressSdk\Resource\PostsClient;
 use JOOservices\WordPressSdk\Resource\PostTypeClient;
 use InvalidArgumentException;
 use Psr\Http\Client\ClientInterface;
+use Psr\Http\Message\StreamInterface;
+use JOOservices\WordPressSdk\Resource\MediaClient;
 
 final readonly class SiteClient
 {
@@ -70,6 +72,24 @@ final readonly class SiteClient
     public function paginate(string $route, array $filters = []): Paginator
     {
         return new Paginator($this, $route, $filters);
+    }
+
+    public function media(): MediaClient
+    {
+        return new MediaClient($this);
+    }
+
+    /** @param array<string, string> $headers
+     *  @param array<string, mixed> $query
+     */
+    public function requestStream(
+        string $method,
+        string $route,
+        StreamInterface $body,
+        array $headers,
+        array $query = [],
+    ): HttpResult {
+        return $this->executor->requestStream($method, $route, $body, $headers, $query);
     }
 
     public function posts(): PostsClient

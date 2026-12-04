@@ -17,6 +17,7 @@ use JOOservices\WordPressSdk\Security\CredentialProvider;
 use JOOservices\WordPressSdk\Pagination\Paginator;
 use JOOservices\WordPressSdk\Resource\PagesClient;
 use JOOservices\WordPressSdk\Resource\PostsClient;
+use JOOservices\WordPressSdk\Resource\PostTypeClient;
 use InvalidArgumentException;
 use Psr\Http\Client\ClientInterface;
 
@@ -79,6 +80,11 @@ final readonly class SiteClient
     public function pages(): PagesClient
     {
         return new PagesClient($this);
+    }
+
+    public function postType(string $slug): PostTypeClient
+    {
+        return new PostTypeClient($this, $this->discovery()->postType($slug));
     }
 
     public function discovery(): DiscoveryClient

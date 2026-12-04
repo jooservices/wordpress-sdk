@@ -120,6 +120,8 @@ final class DiscoveryClientTest extends TestCase
             ['index', '{"namespaces":[],"routes":{"/bad":{"methods":["GE T"]}}}'],
             ['index', '[]'],
             ['options', '{"methods":["GET"],"schema":[]}'],
+            ['options', 'invalid-json'],
+            ['options', 'true'],
             ['capabilities', '{"id":"bad","capabilities":{}}'],
             ['capabilities', '{"id":1,"capabilities":{"edit_posts":"yes"}}'],
         ];
@@ -140,6 +142,16 @@ final class DiscoveryClientTest extends TestCase
                 self::assertSame('wordpresssdk.discovery.invalid', $error->errorCode());
             }
         }
+    }
+
+    public function testWordPressEmptyOptionsForAbsentRouteMeansNoMethods(): void
+    {
+        $discovery = (new SiteClient('https://example.test', new DiscoverySequenceClient(
+            new Response(200, [], '[]'),
+        )))->discovery();
+        $options = $discovery->options('wp/v2/missing');
+        self::assertSame([], $options->methods);
+        self::assertSame([], $options->schema);
     }
 
     public function testAbsentAndForbiddenOptionsRemainExplicitHttpFailures(): void

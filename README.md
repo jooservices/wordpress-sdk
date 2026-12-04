@@ -2,7 +2,7 @@
 
 Standalone PHP 8.5+ Composer package for applications that will talk to WordPress through its APIs. It has no runtime dependency on WordPress or its database. The project is developed under [JOOWP-1](https://jooservices.atlassian.net/browse/JOOWP-1) and is licensed under MIT.
 
-The package foundation is tracked in [JOOWP-7](https://jooservices.atlassian.net/browse/JOOWP-7). JOOWP-9 adds REST request execution through `SiteClient`; JOOWP-10 adds caller-supplied WordPress Application Password authentication. JOOWP-12 provides decoded responses, pagination and detailed error categories. JOOWP-15 adds typed posts and pages clients.
+The package foundation is tracked in [JOOWP-7](https://jooservices.atlassian.net/browse/JOOWP-7). JOOWP-9 adds REST request execution through `SiteClient`; JOOWP-10 adds caller-supplied WordPress Application Password authentication. JOOWP-12 provides decoded responses, pagination and detailed error categories. JOOWP-15 adds typed posts and pages clients. JOOWP-16 adds discovered custom post type routes, revisions and autosaves.
 
 ```bash
 composer require jooservices/wordpress-sdk
@@ -18,11 +18,11 @@ $posts = $page->items;
 
 The package enforces PHP 8.5+ and provides a PHP 8.5/8.6 CI matrix for Composer validation, static analysis, code style, unit coverage, dependency audit and an independent Composer consumer smoke test.
 
-See [typed posts and pages](docs/content-resources.md), [REST operation contracts](docs/rest-contracts.md), [HTTP configuration and safety](docs/site-http.md), [authentication](docs/authentication.md), [discovery](docs/discovery.md), [response and pagination](docs/response-pagination.md) and [contributing guidance](docs/contributing.md) for development commands.
+See [typed posts and pages](docs/content-resources.md), [custom types and history](docs/custom-types-history.md), [REST operation contracts](docs/rest-contracts.md), [HTTP configuration and safety](docs/site-http.md), [authentication](docs/authentication.md), [discovery](docs/discovery.md), [response and pagination](docs/response-pagination.md) and [contributing guidance](docs/contributing.md) for development commands.
 
 The [delivery plan](https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24805448/SDK+Delivery+Plan+and+Decisions) tracks the planned phases. The documentation here describes implemented behavior unless explicitly marked as planned.
 
-`make smoke` provisions WordPress 7.1.5 on `127.0.0.1`, seeds users and roles, checks that fixture over HTTP, installs this package in a temporary Composer project, and removes the containers, volumes and generated secrets. `make fixture-up`, `make fixture-test` and `make fixture-down` run those steps separately. `WP_FIXTURE_VERSION` selects `7.1.5`, `7.0.9` or `6.9.12`. The independent Composer consumer calls WordPress through the SDK and verifies authentication, typed posts/pages CRUD, permission errors and formatted-content round-trip through direct REST and public HTML checks. See [docs/testing.md](docs/testing.md).
+`make smoke` provisions WordPress 7.1.5 on `127.0.0.1`, seeds users and roles, checks that fixture over HTTP, installs this package in a temporary Composer project, and removes the containers, volumes and generated secrets. `make fixture-up`, `make fixture-test` and `make fixture-down` run those steps separately. `WP_FIXTURE_VERSION` selects `7.1.5`, `7.0.9` or `6.9.12`. The independent Composer consumer calls WordPress through the SDK and verifies authentication, typed posts/pages/custom type and history operations, permission errors and formatted-content round-trip through direct REST and public HTML checks. See [docs/testing.md](docs/testing.md).
 
 The approved release scope and compatibility policy are recorded in [ADR 0001](docs/decisions/0001-compatibility.md). Run `make smoke` for a disposable WordPress site and an independent Composer consumer that exercises SDK auth/read/write/format/cleanup. CI runs this smoke and the versioned inventory matrix.
 The shared Client, DTO and Exceptions package boundaries are recorded in [ADR 0002](docs/decisions/0002-shared-package-boundaries.md).

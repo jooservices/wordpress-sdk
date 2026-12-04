@@ -77,9 +77,16 @@ function independentContentRead(
     string $resource,
     ?int $id = null,
     array $query = [],
+    int $expectedStatus = 200,
 ): array {
-    requireConsumer(in_array($resource, ['posts', 'pages'], true), 'invalid independent resource');
-    $route = '/wp-json/wp/v2/' . $resource . ($id !== null ? '/' . $id : '');
+    if (in_array($resource, ['posts', 'pages'], true)) {
+        $route = 'wp/v2/' . $resource;
+    } elseif (preg_match('~^sdk/v1/library-items(?:/[1-9][0-9]*/(?:revisions|autosaves))?$~D', $resource) === 1) {
+        $route = $resource;
+    } else {
+        throw new RuntimeException('consumer: invalid independent resource');
+    }
+    $route = '/wp-json/' . $route . ($id !== null ? '/' . $id : '');
     $url = $siteUrl . $route;
     if ($query !== []) {
         $url .= '?' . http_build_query($query, '', '&', PHP_QUERY_RFC3986);
@@ -94,7 +101,7 @@ function independentContentRead(
     ]);
     $body = curl_exec($handle);
     $status = curl_getinfo($handle, CURLINFO_RESPONSE_CODE);
-    requireConsumer(is_string($body) && $status === 200, 'independent REST read failed');
+    requireConsumer(is_string($body) && $status === $expectedStatus, 'independent REST read failed');
     $data = json_decode($body, true, 512, JSON_THROW_ON_ERROR);
     requireConsumer(is_array($data), 'independent REST response is malformed');
 
@@ -145,6 +152,10 @@ $content = '<!-- wp:paragraph --><p>JOOWP-13 Tiếng Việt <strong>formatted</s
 $postId = null;
 $secondPostId = null;
 $typedIds = [];
+$bookId = null;
+$noteId = null;
+$stockId = null;
+$customPluginActive = false;
 try {
     $created = $admin->request('POST', 'wp/v2/posts', [], [
         'status' => 'draft', 'title' => 'JOOWP-13 SDK consumer smoke', 'content' => $content,
@@ -240,6 +251,82 @@ try {
         requireConsumer($deleted->permanent && $deleted->record->id === $created->id, 'typed permanent delete failed');
         unset($typedIds[$resource]);
     }
+    $pluginRoute = 'wp/v2/plugins/sdk-custom-post-type/sdk-custom-post-type';
+    $admin->request('POST', $pluginRoute, body: ['status' => 'active']);
+    $customPluginActive = true;
+    $type = $admin->discovery()->postType('sdk_book');
+    requireConsumer(
+        $type->namespace === 'sdk/v1' && $type->base === 'library-items'
+        && $type->route === 'sdk/v1/library-items',
+        'custom post type route discovery failed',
+    );
+    $books = $admin->postType('sdk_book');
+    $book = $books->create(new ContentWrite(title: 'JOOWP-16 book', content: $content, status: 'publish'));
+    $bookId = $book->id;
+    requireConsumer($book->type === 'sdk_book', 'typed custom post type create failed');
+    requireConsumer($books->get($bookId, 'edit')->content?->raw === $content, 'custom post type raw read failed');
+    $bookRaw = independentContentRead($url, 'joowp13_admin', $credentials['admin'], $type->route, $bookId, ['context' => 'edit']);
+    $bookContent = $bookRaw['content'] ?? null;
+    requireConsumer(is_array($bookContent) && ($bookContent['raw'] ?? null) === $content, 'independent custom type read failed');
+    $books->update($bookId, new ContentWrite(content: 'JOOWP-16 published version two'));
+    $history = $books->revisions($bookId)->list(['context' => 'edit']);
+    $revision = $history->items[0] ?? null;
+    requireConsumer($revision !== null && $revision->parent === $bookId, 'custom revision list failed');
+    requireConsumer($books->revisions($bookId)->get($revision->id, 'edit')->id === $revision->id, 'custom revision get failed');
+    $revisionRaw = independentContentRead(
+        $url, 'joowp13_admin', $credentials['admin'],
+        $type->route . '/' . $bookId . '/revisions', $revision->id,
+        ['context' => 'edit'],
+    );
+    requireConsumer(($revisionRaw['parent'] ?? null) === $bookId, 'independent revision state failed');
+    $autosave = $books->autosaves($bookId)->create(new ContentWrite(content: 'JOOWP-16 autosaved draft'));
+    requireConsumer($autosave->parent === $bookId, 'custom autosave create failed');
+    requireConsumer($books->autosaves($bookId)->get($autosave->id, 'edit')->id === $autosave->id, 'custom autosave get failed');
+    $autosaveRaw = independentContentRead(
+        $url, 'joowp13_admin', $credentials['admin'],
+        $type->route . '/' . $bookId . '/autosaves', $autosave->id,
+        ['context' => 'edit'],
+    );
+    $autosavedContent = $autosaveRaw['content'] ?? null;
+    requireConsumer(
+        is_array($autosavedContent) && ($autosavedContent['raw'] ?? null) === 'JOOWP-16 autosaved draft',
+        'independent autosave state failed',
+    );
+    $bookAfterAutosave = independentContentRead($url, 'joowp13_admin', $credentials['admin'], $type->route, $bookId, ['context' => 'edit']);
+    $publishedContent = $bookAfterAutosave['content'] ?? null;
+    requireConsumer(
+        is_array($publishedContent) && ($publishedContent['raw'] ?? null) === 'JOOWP-16 published version two',
+        'autosave changed published content',
+    );
+    $revisionDelete = $books->revisions($bookId)->delete($revision->id);
+    requireConsumer($revisionDelete->deleted && $revisionDelete->previous->id === $revision->id, 'custom revision delete failed');
+    independentContentRead(
+        $url, 'joowp13_admin', $credentials['admin'],
+        $type->route . '/' . $bookId . '/revisions', $revision->id,
+        expectedStatus: 404,
+    );
+    $notes = $admin->postType('sdk_note');
+    $note = $notes->create(new ContentWrite(title: 'JOOWP-16 no history', status: 'draft'));
+    $noteId = $note->id;
+    foreach ([$notes->revisions($noteId), $notes->autosaves($noteId)] as $missingHistory) {
+        try {
+            $missingHistory->list();
+            throw new RuntimeException('consumer: absent custom history route succeeded');
+        } catch (WordPressSdkException $error) {
+            requireConsumer($error->errorCode() === 'wordpresssdk.route.unavailable', 'absent history category: ' . $error->errorCode());
+        }
+    }
+    $stock = $admin->posts()->create(new ContentWrite(title: 'JOOWP-16 stock revision', status: 'publish'));
+    $stockId = $stock->id;
+    $admin->posts()->update($stockId, new ContentWrite(content: 'Revision check'));
+    $stockRevision = $admin->posts()->revisions($stockId)->list()->items[0] ?? null;
+    requireConsumer($stockRevision !== null, 'stock revision missing');
+    try {
+        $admin->posts()->revisions($stockId)->delete($stockRevision->id);
+        throw new RuntimeException('consumer: stock revision delete unexpectedly succeeded');
+    } catch (WordPressSdkException $error) {
+        requireConsumer($error->errorCode() === 'wordpresssdk.auth.forbidden', 'stock revision permission category');
+    }
     foreach (['posts', 'pages'] as $resource) {
         try {
             $subscriber->{$resource}()->create(new ContentWrite(title: 'Must not create', status: 'draft'));
@@ -261,6 +348,18 @@ try {
         'wordpresssdk.auth.unauthorized',
     );
 } finally {
+    if (is_int($stockId)) {
+        $admin->posts()->delete($stockId, force: true);
+    }
+    if (is_int($noteId)) {
+        $admin->postType('sdk_note')->delete($noteId, force: true);
+    }
+    if (is_int($bookId)) {
+        $admin->postType('sdk_book')->delete($bookId, force: true);
+    }
+    if ($customPluginActive) {
+        $admin->request('POST', 'wp/v2/plugins/sdk-custom-post-type/sdk-custom-post-type', body: ['status' => 'inactive']);
+    }
     foreach ($typedIds as $resource => $id) {
         $admin->{$resource}()->delete($id, force: true);
     }
@@ -271,4 +370,4 @@ try {
         $admin->request('DELETE', 'wp/v2/posts/' . $postId, ['force' => true]);
     }
 }
-echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages CRUD/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages and custom type/history CRUD/format/cleanup passed via installed Composer package\n";

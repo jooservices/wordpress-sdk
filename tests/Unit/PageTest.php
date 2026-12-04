@@ -67,6 +67,7 @@ final class PageTest extends TestCase
                     '<https://example.test/?page=2>; rel="next"',
                 ]]),
                 new RestResponse(200, [], ['Link' => ['<https://example.test/?page=1>; rel="next"']]),
+                new RestResponse(200, [], ['Link' => ['<https://example.test/?page=3>; rel="next"']]),
             ] as $response
         ) {
             try {
@@ -89,6 +90,15 @@ final class PageTest extends TestCase
                 'Link' => ['<https://example.test/?page=2>; rel="prev"'],
             ]), 2, []);
             self::fail('Expected a previous link error.');
+        } catch (WordPressSdkException $error) {
+            self::assertSame('wordpresssdk.pagination.invalid', $error->errorCode());
+        }
+
+        try {
+            Page::fromResponse(new RestResponse(200, [], [
+                'Link' => ['<https://example.test/?page=2>; rel="prev"'],
+            ]), 4, []);
+            self::fail('Expected a skipped previous page error.');
         } catch (WordPressSdkException $error) {
             self::assertSame('wordpresssdk.pagination.invalid', $error->errorCode());
         }

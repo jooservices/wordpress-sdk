@@ -77,4 +77,35 @@ final class PaginatorTest extends TestCase
             }
         }
     }
+
+    public function testIteratorStopsAtConfiguredPageLimit(): void
+    {
+        $http = new class implements ClientInterface {
+            public int $requests = 0;
+
+            public function sendRequest(RequestInterface $request): ResponseInterface
+            {
+                $this->requests++;
+
+                return new Response(200, ['X-WP-TotalPages' => '3'], '[]');
+            }
+        };
+        $pages = new Paginator(new RequestExecutor('https://example.test/wp-json/', $http), 'wp/v2/posts');
+
+        try {
+            iterator_to_array($pages->pages(maxPages: 2));
+            self::fail('Expected bounded pagination to stop.');
+        } catch (WordPressSdkException $error) {
+            self::assertSame('wordpresssdk.pagination.limit', $error->errorCode());
+            self::assertSame(2, $http->requests);
+        }
+
+        try {
+            iterator_to_array($pages->pages(maxPages: 0));
+            self::fail('Expected an invalid page limit.');
+        } catch (WordPressSdkException $error) {
+            self::assertSame('wordpresssdk.pagination.invalid', $error->errorCode());
+            self::assertSame(2, $http->requests);
+        }
+    }
 }

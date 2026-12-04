@@ -41,13 +41,28 @@ final readonly class Paginator
     }
 
     /** @return Generator<int, Page<array<array-key, mixed>>> */
-    public function pages(): Generator
+    public function pages(int $maxPages = 1000): Generator
     {
+        if ($maxPages < 1) {
+            throw new WordPressSdkException(
+                'The page limit must be positive.',
+                sdkCode: 'wordpresssdk.pagination.invalid',
+            );
+        }
+
         $number = 1;
+        $count = 0;
         while ($number !== null) {
+            if ($count >= $maxPages) {
+                throw new WordPressSdkException(
+                    'Pagination reached the configured page limit.',
+                    sdkCode: 'wordpresssdk.pagination.limit',
+                );
+            }
             $page = $this->page($number);
             yield $page;
             $number = $page->nextPage;
+            $count++;
         }
     }
 }

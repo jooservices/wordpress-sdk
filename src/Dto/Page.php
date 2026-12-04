@@ -98,11 +98,11 @@ final class Page extends Dto
     ): void {
         if (
             ($totalPages !== null && $next !== null && $next !== $nextFromTotal)
-            || ($next !== null && $next <= $number)
+            || ($next !== null && $next !== $number + 1)
         ) {
             throw self::invalid('next link');
         }
-        if ($previous !== null && $previous >= $number) {
+        if ($previous !== null && $previous !== $number - 1) {
             throw self::invalid('previous link');
         }
     }

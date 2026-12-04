@@ -1,0 +1,103 @@
+{
+  "wordpress_version": "7.1.5",
+  "source": "official WordPress source, root and wp-admin entry points",
+  "fixture": "stock WordPress, no plugins",
+  "surfaces": [
+    {
+      "endpoint": "index.php?rest_route=/",
+      "name": "JSON REST API",
+      "kind": "core-api",
+      "classification": "core",
+      "inventory": "rest.json (route/method pairs)",
+      "note": "Enumerated per release; see {version}-rest.json."
+    },
+    {
+      "endpoint": "xmlrpc.php",
+      "name": "XML-RPC",
+      "kind": "core-api",
+      "classification": "core",
+      "inventory": "xmlrpc.json (advertised) and source.json (registered)",
+      "note": "system.listMethods enumerates the advertised methods; the xmlrpc_methods filter is a dynamic extension hook for plugins."
+    },
+    {
+      "endpoint": "wp-admin/admin-ajax.php",
+      "name": "AJAX",
+      "kind": "core-api",
+      "classification": "core",
+      "inventory": "source.json ajax section (98 core actions)",
+      "note": "Dispatch hook wp_ajax_{action} / wp_ajax_nopriv_{action}. The 98 stock actions are enumerated; any other action is plugin or theme owned (dynamic extension hook)."
+    },
+    {
+      "endpoint": "wp-admin/admin-post.php",
+      "name": "Admin POST actions",
+      "kind": "dynamic-extension-hook",
+      "classification": "dynamic-extension-hook",
+      "inventory": "none (no stock core actions)",
+      "note": "Exposes only admin_post_{action} and admin_post_nopriv_{action} hooks; stock WordPress registers no static action here."
+    },
+    {
+      "endpoint": "wp-admin/async-upload.php",
+      "name": "Async upload",
+      "kind": "dynamic-extension-hook",
+      "classification": "dynamic-extension-hook",
+      "inventory": "none",
+      "note": "Media uploader plumbing used by the admin UI; not an application API."
+    },
+    {
+      "endpoint": "wp-comments-post.php",
+      "name": "Comment submission",
+      "kind": "fixed-endpoint",
+      "classification": "core",
+      "inventory": "none (single POST action)",
+      "note": "Accepts a comment POST; gated by discussion settings and the preprocess_comment filters."
+    },
+    {
+      "endpoint": "wp-trackback.php",
+      "name": "Trackbacks",
+      "kind": "fixed-endpoint",
+      "classification": "core",
+      "inventory": "none (single trackback action)",
+      "note": "Legacy trackback receiver; gated by pings_open() and the trackback filter."
+    },
+    {
+      "endpoint": "wp-cron.php",
+      "name": "Cron trigger",
+      "kind": "fixed-endpoint",
+      "classification": "core",
+      "inventory": "none",
+      "note": "Runs due scheduled events; gated by DISABLE_WP_CRON and the doing_cron check."
+    },
+    {
+      "endpoint": "wp-links-opml.php",
+      "name": "OPML export",
+      "kind": "fixed-endpoint",
+      "classification": "core",
+      "inventory": "none",
+      "note": "Exports the link roll as OPML; no authentication."
+    },
+    {
+      "endpoint": "wp-login.php",
+      "name": "Authentication",
+      "kind": "fixed-endpoint",
+      "classification": "core",
+      "inventory": "none",
+      "note": "Login, logout, password reset and application-password issuance."
+    },
+    {
+      "endpoint": "wp-mail.php",
+      "name": "Post by email",
+      "kind": "fixed-endpoint",
+      "classification": "unavailable",
+      "inventory": "none",
+      "note": "Disabled by default (enable_post_by_email_configuration and a configured mail server are required); returns 403 otherwise."
+    },
+    {
+      "endpoint": "wp-signup.php / wp-activate.php",
+      "name": "Multisite signup and activation",
+      "kind": "fixed-endpoint",
+      "classification": "unavailable",
+      "inventory": "none",
+      "note": "Present only on multisite installations; absent or inert on single site."
+    }
+  ]
+}

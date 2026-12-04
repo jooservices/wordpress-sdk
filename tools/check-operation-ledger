@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Generate or verify the versioned WordPress external-API operation ledger.
+
+The ledger is the release gate: the exact union of every externally callable
+operation supplied by stock WordPress across the three supported releases. It
+distinguishes, per operation, the versions that register it in source from the
+versions that advertise it on a disposable no-plugin site, and assigns every
+row a deterministic classification. `tools/check-inventory` refuses a drift
+between this ledger and the versioned snapshots.
+
+Usage:
+  check-operation-ledger            verify the committed ledger matches snapshots
+  check-operation-ledger --write    regenerate the ledger from snapshots
+"""
+
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import json
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSIONS = ("7.1.5", "7.0.9", "6.9.12")
+LEDGER = ROOT / "resources" / "wordpress" / "operation-ledger.csv"
+FIELDS = (
+    "surface",
+    "operation",
+    "registered_versions",
+    "advertised_versions",
+    "classification",
+    "note",
+    "source",
+    "status",
+)
+CLASSIFICATIONS = ("core", "plugin-owned", "dynamic-extension-hook", "unavailable", "forbidden")
+
+
+def load(version: str, suffix: str) -> dict:
+    path = ROOT / "resources" / "wordpress" / f"{version}-{suffix}.json"
+    if not path.is_file():
+        raise SystemExit(f"Missing {path.name}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def build() -> str:
+    registered: dict[tuple[str, str], set[str]] = {}
+    advertised: dict[tuple[str, str], set[str]] = {}
+    sources: dict[tuple[str, str], str] = {}
+    notes: dict[tuple[str, str], str] = {}
+
+    for version in VERSIONS:
+        source = load(version, "source")
+        rest = load(version, "rest")
+        xmlrpc = load(version, "xmlrpc")
+        abilities = load(version, "abilities")
+        core_source = load(version, "core-source")
+
+        if source["wordpress_version"] != version:
+            raise SystemExit(f"Source inventory version mismatch for {version}")
+        if rest["wordpress_version"] != version:
+            raise SystemExit(f"REST inventory version mismatch for {version}")
+
+        # REST: advertised route/method pairs, source from runtime reflection.
+        for route, methods in rest["routes"].items():
+            for method in methods:
+                key = ("REST", f"{method} {route}")
+                registered.setdefault(key, set()).add(version)
+                advertised.setdefault(key, set()).add(version)
+                refs = core_source["rest"]["operations"].get(f"{method} {route}", [])
+                sources.setdefault(key, ";".join(sorted(set(refs))))
+
+        # XML-RPC: registered from source, advertised via system.listMethods.
+        for method, ref in source["xmlrpc"]["methods"].items():
+            key = ("XML-RPC", method)
+            registered.setdefault(key, set()).add(version)
+            sources.setdefault(key, ref)
+        for method in xmlrpc["methods"]:
+            advertised.setdefault(("XML-RPC", method), set()).add(version)
+
+        # Abilities: registered from source, advertised via authenticated REST.
+        for name, ref in source["abilities"]["names"].items():
+            key = ("Ability", name)
+            registered.setdefault(key, set()).add(version)
+            sources.setdefault(key, ref)
+        for name in abilities["abilities"]:
+            advertised.setdefault(("Ability", name), set()).add(version)
+
+        # AJAX: registered from source only; no discovery endpoint exists.
+        for action, detail in source["ajax"]["actions"].items():
+            key = ("AJAX", action)
+            registered.setdefault(key, set()).add(version)
+            sources.setdefault(key, detail["source"])
+
+    # The environment-gated XML-RPC method is registered everywhere but is not
+    # advertised on the 7.1.5 local fixture (see docs/api-audit.md).
+    for key in registered:
+        if key[0] == "XML-RPC" and key[1] == "pingback.ping":
+            notes[key] = "absent from system.listMethods on the 7.1.5 local fixture"
+
+    rows: list[dict[str, str]] = []
+    for (surface, operation), versions in sorted(registered.items()):
+        adv = advertised.get((surface, operation), set())
+        row = {
+            "surface": surface,
+            "operation": operation,
+            "registered_versions": ";".join(v for v in VERSIONS if v in versions),
+            "advertised_versions": ";".join(v for v in VERSIONS if v in adv),
+            "classification": "core",
+            "note": notes.get((surface, operation), ""),
+            "source": sources.get((surface, operation), ""),
+            "status": "unmapped",
+        }
+        rows.append(row)
+
+    output = io.StringIO()
+    writer = csv.DictWriter(output, fieldnames=FIELDS, lineterminator="\n")
+    writer.writeheader()
+    for row in rows:
+        writer.writerow(row)
+    return output.getvalue()
+
+
+def main(argv: list[str]) -> int:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args(argv)
+    expected = build()
+    if args.write:
+        LEDGER.write_text(expected, encoding="utf-8")
+        print(f"Wrote {LEDGER.relative_to(ROOT)}")
+        return 0
+    if not LEDGER.is_file() or LEDGER.read_text(encoding="utf-8") != expected:
+        print("Operation ledger differs from the versioned API snapshots.", file=sys.stderr)
+        return 1
+    print(f"Operation ledger matches snapshots: {expected.count(chr(10)) - 1} rows")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv[1:]))

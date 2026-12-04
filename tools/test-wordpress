@@ -1,0 +1,185 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+# Disposable WordPress fixture lifecycle for the API inventory. Each supported
+# release is built into a version-pinned image and run on loopback with no
+# plugins, so every advertised surface is supplied by stock WordPress.
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+ROOT="$PWD"
+ENV_FILE="${WP_TEST_ENV_FILE:-.env.test}"
+DEFAULT_VERSION="7.1.5"
+PROJECT="${WP_TEST_PROJECT:-joowp-sdk-inventory}"
+PORT="${WP_TEST_PORT:-18487}"
+
+versions_json() {
+  python3 - "$ROOT/resources/wordpress/versions.json" "$1" <<'PY'
+import json, sys
+data = json.load(open(sys.argv[1]))
+version = sys.argv[2]
+for r in data["releases"]:
+    if r["version"] == version:
+        print(r["sha256"])
+        raise SystemExit(0)
+raise SystemExit(f"Unknown WordPress version {version}")
+PY
+}
+
+image_for() {
+  local version="$1"
+  echo "joowp-sdk-wordpress:${version}-php8.5"
+}
+
+build_image() {
+  local version="$1" sha256="$2" image
+  image="$(image_for "$version")"
+  if ! docker image inspect "$image" >/dev/null 2>&1; then
+    echo "Building $image from wordpress-${version}.tar.gz"
+    docker build \
+      --build-arg PHP_VERSION=8.5 \
+      --build-arg WORDPRESS_VERSION="$version" \
+      --build-arg WORDPRESS_SHA256="$sha256" \
+      --file docker/wordpress/Dockerfile \
+      --tag "$image" \
+      .
+  fi
+}
+
+write_env() {
+  local version="$1" sha256="$2"
+  local db_password root_password admin_password
+  db_password="$(python3 -c 'import secrets;print(secrets.token_urlsafe(32))')"
+  root_password="$(python3 -c 'import secrets;print(secrets.token_urlsafe(32))')"
+  admin_password="$(python3 -c 'import secrets;print(secrets.token_urlsafe(24))')"
+  cat > "$ENV_FILE" <<EOF
+WP_TEST_PROJECT="$PROJECT"
+WP_TEST_PORT="$PORT"
+WP_TEST_WP_VERSION="$version"
+WP_TEST_WORDPRESS_SHA256="$sha256"
+WP_TEST_WORDPRESS_IMAGE="$(image_for "$version")"
+WP_TEST_DB_PASSWORD="$db_password"
+WP_TEST_DB_ROOT_PASSWORD="$root_password"
+WP_TEST_ADMIN_USER="admin"
+WP_TEST_ADMIN_PASSWORD="$admin_password"
+WP_TEST_SITE_TITLE="SDK Inventory Test"
+WP_TEST_SITE_URL="http://127.0.0.1:$PORT"
+WP_TEST_APP_PASSWORD=""
+EOF
+  chmod 600 "$ENV_FILE"
+}
+
+load_env() {
+  set -a
+  # shellcheck disable=SC1090
+  source "$ENV_FILE"
+  set +a
+}
+
+wpcli() {
+  docker compose --project-name "$PROJECT" --env-file "$ENV_FILE" -f compose.test.yaml \
+    run --rm -T wpcli wp "$@"
+}
+
+ensure_installed() {
+  load_env
+  local attempt=0
+  until wpcli core is-installed >/dev/null 2>&1; do
+    attempt=$((attempt + 1))
+    if [[ "$attempt" -ge 60 ]]; then
+      echo "WordPress installation did not complete." >&2
+      exit 1
+    fi
+    if wpcli core install \
+      --url="$WP_TEST_SITE_URL" \
+      --title="$WP_TEST_SITE_TITLE" \
+      --admin_user="$WP_TEST_ADMIN_USER" \
+      --admin_password="$WP_TEST_ADMIN_PASSWORD" \
+      --admin_email="admin@example.test" \
+      --skip-email >/dev/null 2>&1; then
+      return
+    fi
+    sleep 2
+  done
+}
+
+ensure_app_password() {
+  load_env
+  local existing
+  existing="$(wpcli user application-password list admin --format=csv --fields=uuid 2>/dev/null \
+    | tail -n +2 | head -1 || true)"
+  if [[ -n "$existing" ]]; then
+    return
+  fi
+  local password
+  password="$(wpcli user application-password create admin "sdk-inventory" --porcelain 2>/dev/null \
+    | tail -n 1 | tr -d '[:space:]')"
+  if [[ -z "$password" ]]; then
+    echo "Could not create an application password." >&2
+    exit 1
+  fi
+  sed -i "s/^WP_TEST_APP_PASSWORD=.*/WP_TEST_APP_PASSWORD=\"$password\"/" "$ENV_FILE"
+}
+
+cmd_up() {
+  local version="${1:-$DEFAULT_VERSION}"
+  local sha256
+  sha256="$(versions_json "$version")"
+  build_image "$version" "$sha256"
+  write_env "$version" "$sha256"
+  load_env
+  docker compose --project-name "$PROJECT" --env-file "$ENV_FILE" -f compose.test.yaml up -d db wordpress
+  echo "Waiting for WordPress ${version} on http://127.0.0.1:${WP_TEST_PORT} ..."
+  ensure_installed
+  ensure_app_password
+  echo "Fixture ready: WordPress ${version} (${WP_TEST_WP_VERSION}) at http://127.0.0.1:${WP_TEST_PORT}"
+}
+
+cmd_down() {
+  if [[ ! -f "$ENV_FILE" ]]; then
+    echo "No fixture environment present."
+    return 0
+  fi
+  load_env
+  docker compose --project-name "$PROJECT" --env-file "$ENV_FILE" -f compose.test.yaml down --volumes --remove-orphans
+  rm -f "$ENV_FILE"
+}
+
+cmd_version() {
+  if [[ ! -f "$ENV_FILE" ]]; then
+    echo "No fixture running." >&2
+    exit 1
+  fi
+  load_env
+  echo "$WP_TEST_WP_VERSION"
+}
+
+cmd_port() {
+  if [[ ! -f "$ENV_FILE" ]]; then
+    echo "No fixture running." >&2
+    exit 1
+  fi
+  load_env
+  echo "$WP_TEST_PORT"
+}
+
+cmd_status() {
+  if [[ ! -f "$ENV_FILE" ]]; then
+    echo "No fixture running."
+    return 0
+  fi
+  load_env
+  docker compose --project-name "$PROJECT" --env-file "$ENV_FILE" -f compose.test.yaml ps
+}
+
+case "${1:-}" in
+  up) shift; cmd_up "$@" ;;
+  down) cmd_down ;;
+  version) cmd_version ;;
+  port) cmd_port ;;
+  status) cmd_status ;;
+  *)
+    echo "Usage: test-wordpress {up [version]|down|version|port|status}" >&2
+    exit 2
+    ;;
+esac

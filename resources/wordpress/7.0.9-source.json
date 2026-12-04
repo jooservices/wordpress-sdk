@@ -1,0 +1,856 @@
+{
+  "abilities": {
+    "names": {
+      "core/get-environment-info": "wp-includes/abilities.php:199",
+      "core/get-site-info": "wp-includes/abilities.php:82",
+      "core/get-user-info": "wp-includes/abilities.php:133"
+    },
+    "registered_count": 3
+  },
+  "ajax": {
+    "action_count": 98,
+    "actions": {
+      "activate-plugin": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "add-link-category": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "add-menu-item": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "add-meta": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "add-tag": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "add-user": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "ajax-tag-search": {
+        "deprecated": false,
+        "method": "GET",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "autocomplete-user": {
+        "deprecated": false,
+        "method": "GET",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "check_plugin_dependencies": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "closed-postboxes": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "crop-image": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "dashboard-widgets": {
+        "deprecated": false,
+        "method": "GET",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "date_format": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "delete-comment": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "delete-inactive-widgets": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "delete-link": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "delete-meta": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "delete-page": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "delete-plugin": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "delete-post": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "delete-tag": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "delete-theme": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "destroy-sessions": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "dim-comment": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "dismiss-wp-pointer": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "edit-comment": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "edit-theme-plugin-file": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "fetch-list": {
+        "deprecated": false,
+        "method": "GET",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "find_posts": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "generate-password": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": true,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "get-attachment": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "get-comments": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "get-community-events": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "get-permalink": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "get-post-thumbnail-html": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "get-revision-diffs": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "get-tagcloud": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "health-check-background-updates": {
+        "deprecated": true,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "health-check-dotorg-communication": {
+        "deprecated": true,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "health-check-get-sizes": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "health-check-is-in-debug-mode": {
+        "deprecated": true,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "health-check-loopback-requests": {
+        "deprecated": true,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "health-check-site-status-result": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "heartbeat": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": true,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "hidden-columns": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "image-editor": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "imgedit-preview": {
+        "deprecated": false,
+        "method": "GET",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "inline-save": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "inline-save-tax": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "install-plugin": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "install-theme": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "logged-in": {
+        "deprecated": false,
+        "method": "GET",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "media-create-image-subsizes": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "menu-get-metabox": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "menu-locations-save": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "menu-quick-search": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "meta-box-order": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "nopriv_generate-password": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "nopriv_heartbeat": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "oembed-cache": {
+        "deprecated": false,
+        "method": "GET",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "parse-embed": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "parse-media-shortcode": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "press-this-add-category": {
+        "deprecated": true,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "press-this-save-post": {
+        "deprecated": true,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "query-attachments": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "query-themes": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "replyto-comment": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "rest-nonce": {
+        "deprecated": false,
+        "method": "GET",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "sample-permalink": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "save-attachment": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "save-attachment-compat": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "save-attachment-order": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "save-user-color-scheme": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "save-widget": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "save-wporg-username": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "search-install-plugins": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "search-plugins": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "send-attachment-to-editor": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "send-link-to-editor": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "send-password-reset": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "set-attachment-thumbnail": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "set-post-thumbnail": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "time_format": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "toggle-auto-updates": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "trash-post": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "untrash-post": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "update-plugin": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "update-theme": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "update-welcome-panel": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "update-widget": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "upload-attachment": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "widgets-order": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "wp-compression-test": {
+        "deprecated": false,
+        "method": "GET",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "wp-fullscreen-save-post": {
+        "deprecated": true,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "wp-link-ajax": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "wp-privacy-erase-personal-data": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "wp-privacy-export-personal-data": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      },
+      "wp-remove-post-lock": {
+        "deprecated": false,
+        "method": "POST",
+        "nopriv": false,
+        "privileged": true,
+        "source": "wp-admin/admin-ajax.php"
+      }
+    },
+    "nopriv_count": 2,
+    "privileged_count": 98
+  },
+  "capabilities": {
+    "capability_count": 61,
+    "names": [
+      "activate_plugins",
+      "create_users",
+      "delete_others_pages",
+      "delete_others_posts",
+      "delete_pages",
+      "delete_plugins",
+      "delete_posts",
+      "delete_private_pages",
+      "delete_private_posts",
+      "delete_published_pages",
+      "delete_published_posts",
+      "delete_themes",
+      "delete_users",
+      "edit_dashboard",
+      "edit_files",
+      "edit_others_pages",
+      "edit_others_posts",
+      "edit_pages",
+      "edit_plugins",
+      "edit_posts",
+      "edit_private_pages",
+      "edit_private_posts",
+      "edit_published_pages",
+      "edit_published_posts",
+      "edit_theme_options",
+      "edit_themes",
+      "edit_users",
+      "export",
+      "import",
+      "install_plugins",
+      "install_themes",
+      "level_0",
+      "level_1",
+      "level_10",
+      "level_2",
+      "level_3",
+      "level_4",
+      "level_5",
+      "level_6",
+      "level_7",
+      "level_8",
+      "level_9",
+      "list_users",
+      "manage_categories",
+      "manage_links",
+      "manage_options",
+      "moderate_comments",
+      "promote_users",
+      "publish_pages",
+      "publish_posts",
+      "read",
+      "read_private_pages",
+      "read_private_posts",
+      "remove_users",
+      "switch_themes",
+      "unfiltered_html",
+      "unfiltered_upload",
+      "update_core",
+      "update_plugins",
+      "update_themes",
+      "upload_files"
+    ]
+  },
+  "fixture": "official WordPress source, static extraction",
+  "wordpress_version": "7.0.9",
+  "xmlrpc": {
+    "methods": {
+      "blogger.deletePost": "wp-includes/class-wp-xmlrpc-server.php:142",
+      "blogger.editPost": "wp-includes/class-wp-xmlrpc-server.php:141",
+      "blogger.getPost": "wp-includes/class-wp-xmlrpc-server.php:138",
+      "blogger.getRecentPosts": "wp-includes/class-wp-xmlrpc-server.php:139",
+      "blogger.getUserInfo": "wp-includes/class-wp-xmlrpc-server.php:137",
+      "blogger.getUsersBlogs": "wp-includes/class-wp-xmlrpc-server.php:136",
+      "blogger.newPost": "wp-includes/class-wp-xmlrpc-server.php:140",
+      "demo.addTwoNumbers": "wp-includes/class-wp-xmlrpc-server.php:174",
+      "demo.sayHello": "wp-includes/class-wp-xmlrpc-server.php:173",
+      "metaWeblog.deletePost": "wp-includes/class-wp-xmlrpc-server.php:156",
+      "metaWeblog.editPost": "wp-includes/class-wp-xmlrpc-server.php:146",
+      "metaWeblog.getCategories": "wp-includes/class-wp-xmlrpc-server.php:149",
+      "metaWeblog.getPost": "wp-includes/class-wp-xmlrpc-server.php:147",
+      "metaWeblog.getRecentPosts": "wp-includes/class-wp-xmlrpc-server.php:148",
+      "metaWeblog.getUsersBlogs": "wp-includes/class-wp-xmlrpc-server.php:157",
+      "metaWeblog.newMediaObject": "wp-includes/class-wp-xmlrpc-server.php:150",
+      "metaWeblog.newPost": "wp-includes/class-wp-xmlrpc-server.php:145",
+      "mt.getCategoryList": "wp-includes/class-wp-xmlrpc-server.php:160",
+      "mt.getPostCategories": "wp-includes/class-wp-xmlrpc-server.php:162",
+      "mt.getRecentPostTitles": "wp-includes/class-wp-xmlrpc-server.php:161",
+      "mt.getTrackbackPings": "wp-includes/class-wp-xmlrpc-server.php:166",
+      "mt.publishPost": "wp-includes/class-wp-xmlrpc-server.php:167",
+      "mt.setPostCategories": "wp-includes/class-wp-xmlrpc-server.php:163",
+      "mt.supportedMethods": "wp-includes/class-wp-xmlrpc-server.php:164",
+      "mt.supportedTextFilters": "wp-includes/class-wp-xmlrpc-server.php:165",
+      "pingback.extensions.getPingbacks": "wp-includes/class-wp-xmlrpc-server.php:171",
+      "pingback.ping": "wp-includes/class-wp-xmlrpc-server.php:170",
+      "system.getCapabilities": "wp-includes/IXR/class-IXR-server.php:178",
+      "system.listMethods": "wp-includes/IXR/class-IXR-server.php:190",
+      "system.multicall": "wp-includes/IXR/class-IXR-server.php:197",
+      "wp.deleteCategory": "wp-includes/class-wp-xmlrpc-server.php:111",
+      "wp.deleteComment": "wp-includes/class-wp-xmlrpc-server.php:123",
+      "wp.deleteFile": "wp-includes/class-wp-xmlrpc-server.php:114",
+      "wp.deletePage": "wp-includes/class-wp-xmlrpc-server.php:104",
+      "wp.deletePost": "wp-includes/class-wp-xmlrpc-server.php:87",
+      "wp.deleteTerm": "wp-includes/class-wp-xmlrpc-server.php:92",
+      "wp.editComment": "wp-includes/class-wp-xmlrpc-server.php:124",
+      "wp.editPage": "wp-includes/class-wp-xmlrpc-server.php:105",
+      "wp.editPost": "wp-includes/class-wp-xmlrpc-server.php:86",
+      "wp.editProfile": "wp-includes/class-wp-xmlrpc-server.php:100",
+      "wp.editTerm": "wp-includes/class-wp-xmlrpc-server.php:91",
+      "wp.getAuthors": "wp-includes/class-wp-xmlrpc-server.php:107",
+      "wp.getCategories": "wp-includes/class-wp-xmlrpc-server.php:108",
+      "wp.getComment": "wp-includes/class-wp-xmlrpc-server.php:121",
+      "wp.getCommentCount": "wp-includes/class-wp-xmlrpc-server.php:115",
+      "wp.getCommentStatusList": "wp-includes/class-wp-xmlrpc-server.php:126",
+      "wp.getComments": "wp-includes/class-wp-xmlrpc-server.php:122",
+      "wp.getMediaItem": "wp-includes/class-wp-xmlrpc-server.php:127",
+      "wp.getMediaLibrary": "wp-includes/class-wp-xmlrpc-server.php:128",
+      "wp.getOptions": "wp-includes/class-wp-xmlrpc-server.php:119",
+      "wp.getPage": "wp-includes/class-wp-xmlrpc-server.php:101",
+      "wp.getPageList": "wp-includes/class-wp-xmlrpc-server.php:106",
+      "wp.getPageStatusList": "wp-includes/class-wp-xmlrpc-server.php:117",
+      "wp.getPageTemplates": "wp-includes/class-wp-xmlrpc-server.php:118",
+      "wp.getPages": "wp-includes/class-wp-xmlrpc-server.php:102",
+      "wp.getPost": "wp-includes/class-wp-xmlrpc-server.php:88",
+      "wp.getPostFormats": "wp-includes/class-wp-xmlrpc-server.php:129",
+      "wp.getPostStatusList": "wp-includes/class-wp-xmlrpc-server.php:116",
+      "wp.getPostType": "wp-includes/class-wp-xmlrpc-server.php:130",
+      "wp.getPostTypes": "wp-includes/class-wp-xmlrpc-server.php:131",
+      "wp.getPosts": "wp-includes/class-wp-xmlrpc-server.php:89",
+      "wp.getProfile": "wp-includes/class-wp-xmlrpc-server.php:99",
+      "wp.getRevisions": "wp-includes/class-wp-xmlrpc-server.php:132",
+      "wp.getTags": "wp-includes/class-wp-xmlrpc-server.php:109",
+      "wp.getTaxonomies": "wp-includes/class-wp-xmlrpc-server.php:96",
+      "wp.getTaxonomy": "wp-includes/class-wp-xmlrpc-server.php:95",
+      "wp.getTerm": "wp-includes/class-wp-xmlrpc-server.php:93",
+      "wp.getTerms": "wp-includes/class-wp-xmlrpc-server.php:94",
+      "wp.getUser": "wp-includes/class-wp-xmlrpc-server.php:97",
+      "wp.getUsers": "wp-includes/class-wp-xmlrpc-server.php:98",
+      "wp.getUsersBlogs": "wp-includes/class-wp-xmlrpc-server.php:84",
+      "wp.newCategory": "wp-includes/class-wp-xmlrpc-server.php:110",
+      "wp.newComment": "wp-includes/class-wp-xmlrpc-server.php:125",
+      "wp.newPage": "wp-includes/class-wp-xmlrpc-server.php:103",
+      "wp.newPost": "wp-includes/class-wp-xmlrpc-server.php:85",
+      "wp.newTerm": "wp-includes/class-wp-xmlrpc-server.php:90",
+      "wp.restoreRevision": "wp-includes/class-wp-xmlrpc-server.php:133",
+      "wp.setOptions": "wp-includes/class-wp-xmlrpc-server.php:120",
+      "wp.suggestCategories": "wp-includes/class-wp-xmlrpc-server.php:112",
+      "wp.uploadFile": "wp-includes/class-wp-xmlrpc-server.php:113"
+    },
+    "registered_method_count": 80
+  }
+}

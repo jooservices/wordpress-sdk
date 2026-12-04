@@ -24,3 +24,5 @@ The [delivery plan](https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24
 
 The approved release scope and compatibility policy are recorded in [ADR 0001](docs/decisions/0001-compatibility.md). Live WordPress verification in Docker is a planned delivery gate.
 The shared Client, DTO and Exceptions package boundaries are recorded in [ADR 0002](docs/decisions/0002-shared-package-boundaries.md).
+
+The [external API inventory and release gate](docs/api-audit.md) records every externally callable operation supplied by stock WordPress across the three supported releases (REST route/method pairs, XML-RPC methods, built-in Abilities and core AJAX actions), with reproducible source and disposable-fixture evidence. `make inventory-check` keeps it coherent.

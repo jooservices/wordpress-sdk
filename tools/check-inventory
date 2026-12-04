@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Offline machine checks for the versioned WordPress external-API inventory.
+
+Verifies, without a running fixture, that the committed snapshots under
+`resources/wordpress/` are well formed, mutually consistent, trace-free and that
+the operation ledger is the exact union of the snapshots. The live-fixture
+export is reproduced with `tools/export-live-inventory`; this script proves the
+committed data stays coherent across releases and owners.
+
+Usage: check-inventory
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RESOURCES = ROOT / "resources" / "wordpress"
+VERSIONS = ("7.1.5", "7.0.9", "6.9.12")
+SUFFIXES = ("source", "rest", "xmlrpc", "abilities", "core-source")
+
+FORBIDDEN_TRACES = [
+    re.compile(r"(?i)co-authored-by:.*(claude|anthropic|codex|openai|chatgpt|gpt|copilot|gemini|grok|opencode|deepseek|cursor)"),
+    re.compile(r"(?i)generated (with|by)\b"),
+    re.compile(r"(?i)\bclaude code\b"),
+]
+
+
+def load(version: str, suffix: str) -> dict:
+    path = RESOURCES / f"{version}-{suffix}.json"
+    if not path.is_file():
+        raise SystemExit(f"Missing {path.name}")
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def validate_snapshots() -> list[str]:
+    problems: list[str] = []
+    manifest = json.loads((RESOURCES / "versions.json").read_text(encoding="utf-8"))
+    manifest_versions = [release["version"] for release in manifest["releases"]]
+    if tuple(manifest_versions) != VERSIONS:
+        problems.append(f"versions.json lists {manifest_versions}, expected {list(VERSIONS)}")
+    for release in manifest["releases"]:
+        for digest, length in (("md5", 32), ("sha1", 40), ("sha256", 64)):
+            value = release.get(digest, "")
+            if not re.fullmatch(rf"[0-9a-f]{{{length}}}", value):
+                problems.append(f"{release['version']} has an invalid {digest} checksum")
+
+    for version in VERSIONS:
+        for suffix in SUFFIXES:
+            try:
+                data = load(version, suffix)
+            except json.JSONDecodeError as error:
+                problems.append(f"{version}-{suffix}.json is not valid JSON: {error}")
+                continue
+            if data.get("wordpress_version") != version:
+                problems.append(f"{version}-{suffix}.json reports version {data.get('wordpress_version')}")
+
+        source = load(version, "source")
+        rest = load(version, "rest")
+        xmlrpc = load(version, "xmlrpc")
+        abilities = load(version, "abilities")
+        core_source = load(version, "core-source")
+
+        # Advertised surface must be a subset of what stock WordPress registers.
+        if not set(xmlrpc["methods"]).issubset(source["xmlrpc"]["methods"]):
+            problems.append(f"{version} advertises an XML-RPC method missing from source")
+        if not set(abilities["abilities"]).issubset(source["abilities"]["names"]):
+            problems.append(f"{version} advertises an Ability missing from source")
+
+        # Runtime REST route/method pairs must equal the reflected source map.
+        rest_operations = {
+            f"{method} {route}" for route, methods in rest["routes"].items() for method in methods
+        }
+        if rest_operations != set(core_source["rest"]["operations"]):
+            problems.append(f"{version} REST operations differ from the reflected source map")
+        if rest["operation_count"] != len(rest_operations):
+            problems.append(f"{version} REST operation_count does not match the route map")
+
+        # Every callback must live under wp-* (i.e. bundled core, not a plugin).
+        for operation, refs in core_source["rest"]["operations"].items():
+            if any(not ref.startswith("wp-") for ref in refs):
+                problems.append(f"{version} REST operation {operation} has a non-core source")
+        if any(not ref.startswith("wp-") for ref in core_source["xmlrpc"]["methods"].values()):
+            problems.append(f"{version} has a non-core XML-RPC source")
+        if any(not ref.startswith("wp-") for ref in core_source["abilities"]["names"].values()):
+            problems.append(f"{version} has a non-core Ability source")
+
+    # The static source surface is identical across these releases by name; only
+    # REST routes and REST-exposed Abilities move between branches. Source line
+    # references may legitimately shift, so compare name sets, not line numbers.
+    first = load(VERSIONS[0], "source")
+    for version in VERSIONS[1:]:
+        source = load(version, "source")
+        if set(source["xmlrpc"]["methods"]) != set(first["xmlrpc"]["methods"]):
+            problems.append(f"{version} XML-RPC method names differ from {VERSIONS[0]}")
+        if set(source["ajax"]["actions"]) != set(first["ajax"]["actions"]):
+            problems.append(f"{version} AJAX action names differ from {VERSIONS[0]}")
+        if set(source["abilities"]["names"]) != set(first["abilities"]["names"]):
+            problems.append(f"{version} Ability names differ from {VERSIONS[0]}")
+        if set(source["capabilities"]["names"]) != set(first["capabilities"]["names"]):
+            problems.append(f"{version} capability names differ from {VERSIONS[0]}")
+    rest_counts = {version: load(version, "rest")["route_count"] for version in VERSIONS}
+    if len(set(rest_counts.values())) != 3:
+        problems.append(f"REST route counts are unexpectedly identical across releases: {rest_counts}")
+
+    surfaces = json.loads((RESOURCES / "core-surfaces.json").read_text(encoding="utf-8"))
+    valid = {"core", "plugin-owned", "dynamic-extension-hook", "unavailable", "forbidden"}
+    if not surfaces["surfaces"]:
+        problems.append("core-surfaces.json has no surfaces")
+    for surface in surfaces["surfaces"]:
+        if surface["classification"] not in valid:
+            problems.append(f"core-surfaces.json has unknown classification {surface['classification']}")
+        if not surface["endpoint"] or not surface["name"]:
+            problems.append("core-surfaces.json has a surface missing endpoint or name")
+    return problems
+
+
+def check_ledger() -> list[str]:
+    import csv
+    import io
+
+    # Reuse the ledger builder to guarantee a single source of truth.
+    import importlib.machinery
+    import importlib.util
+
+    loader = importlib.machinery.SourceFileLoader(
+        "check_operation_ledger", str(ROOT / "tools" / "check-operation-ledger")
+    )
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    if spec is None:
+        return ["could not load check-operation-ledger"]
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+
+    expected = module.build()
+    ledger = ROOT / "resources" / "wordpress" / "operation-ledger.csv"
+    if not ledger.is_file() or ledger.read_text(encoding="utf-8") != expected:
+        return ["operation-ledger.csv differs from the versioned snapshots"]
+    rows = list(csv.DictReader(io.StringIO(expected)))
+    classifications = {row["classification"] for row in rows}
+    unknown = classifications - {"core", "plugin-owned", "dynamic-extension-hook", "unavailable", "forbidden"}
+    if unknown:
+        return [f"unknown classification {sorted(unknown)}"]
+    if any(not row["registered_versions"] for row in rows):
+        return ["a ledger row has no registered version"]
+    return []
+
+
+def check_traces() -> list[str]:
+    """Only the human-facing inventory content is scanned: the project's own
+    tooling and `.ai/project.json` legitimately embed these patterns as regexes."""
+    problems: list[str] = []
+    for path in list((RESOURCES).rglob("*")) + list((ROOT / "docs").rglob("*.md")):
+        if not path.is_file():
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        for pattern in FORBIDDEN_TRACES:
+            if pattern.search(text):
+                problems.append(f"{path} carries a forbidden trace")
+                break
+    return problems
+
+
+def main() -> int:
+    problems = validate_snapshots() + check_ledger() + check_traces()
+    if problems:
+        for problem in problems:
+            print(f"inventory: {problem}", file=sys.stderr)
+        print(f"inventory: {len(problems)} problem(s)")
+        return 1
+    rest = {version: load(version, "rest") for version in VERSIONS}
+    xmlrpc = {version: load(version, "xmlrpc") for version in VERSIONS}
+    abilities = {version: load(version, "abilities") for version in VERSIONS}
+    ajax = load(VERSIONS[0], "source")["ajax"]["action_count"]
+    summary = " ".join(
+        f"{v}={rest[v]['route_count']}r/{xmlrpc[v]['method_count']}x/{abilities[v]['ability_count']}a"
+        for v in VERSIONS
+    )
+    print(f"Inventory coherent across {VERSIONS}: {summary}; {ajax} core AJAX actions. OK")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

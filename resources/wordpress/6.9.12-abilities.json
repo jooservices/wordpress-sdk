@@ -1,0 +1,9 @@
+{
+  "abilities": [
+    "core/get-environment-info",
+    "core/get-site-info"
+  ],
+  "ability_count": 2,
+  "fixture": "stock WordPress, no plugins; authenticated administrator",
+  "wordpress_version": "6.9.12"
+}

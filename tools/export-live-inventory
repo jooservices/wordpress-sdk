@@ -1,0 +1,173 @@
+#!/usr/bin/env python3
+"""Export the externally advertised surface of a disposable stock WordPress site.
+
+Reads the fixture environment (see tools/test-wordpress) and writes the three
+versioned runtime snapshots to `resources/wordpress/`:
+
+  * `{version}-rest.json`       - route/method pairs from the unauthenticated REST index
+  * `{version}-xmlrpc.json`     - methods advertised by `system.listMethods`
+  * `{version}-abilities.json`  - Ability names listed to an authenticated administrator
+
+Every request is loopback-only and targets a disposable fixture; the site runs no
+plugins, so an advertised surface is stock WordPress by construction. The
+runtime list is cross-checked against the official source in `tools/check-inventory`.
+
+Usage: export-live-inventory [version]
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+import sys
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+RESOURCES = ROOT / "resources" / "wordpress"
+DEFAULT_VERSION = "7.1.5"
+
+
+def fail(message: str) -> None:
+    print(message, file=sys.stderr)
+    raise SystemExit(1)
+
+
+def env_file() -> Path:
+    path = Path(os.environ.get("WP_TEST_ENV_FILE", ROOT / ".env.test"))
+    if not path.is_file():
+        fail("Start a disposable WordPress fixture first: tools/test-wordpress up")
+    return path
+
+
+def load_env(path: Path) -> dict[str, str]:
+    values: dict[str, str] = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        match = re.match(r'^([A-Z0-9_]+)=["\']?(.*?)["\']?$', line)
+        if match:
+            values[match.group(1)] = match.group(2)
+    return values
+
+
+def fetch(url: str, data: bytes | None = None, headers: dict[str, str] | None = None) -> tuple[int, bytes]:
+    request = urllib.request.Request(url, data=data, method="POST" if data is not None else "GET")
+    for key, value in (headers or {}).items():
+        request.add_header(key, value)
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return response.status, response.read()
+
+
+def export_rest(base: str, version: str) -> None:
+    status, body = fetch(f"{base}/index.php?rest_route=/")
+    if status != 200:
+        fail(f"REST index returned HTTP {status}")
+    index = json.loads(body)
+    routes = index.get("routes", {})
+    if not routes:
+        fail("REST index returned no routes")
+    operations = 0
+    normalized: dict[str, list[str]] = {}
+    for route, endpoint in routes.items():
+        methods = sorted(endpoint.get("methods", []))
+        normalized[route] = methods
+        operations += len(methods)
+    snapshot = {
+        "wordpress_version": version,
+        "fixture": "stock WordPress, no plugins; unauthenticated REST index",
+        "namespaces": sorted(index.get("namespaces", [])),
+        "route_count": len(normalized),
+        "operation_count": operations,
+        "routes": dict(sorted(normalized.items())),
+    }
+    (RESOURCES / f"{version}-rest.json").write_text(
+        json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    print(f"Exported {len(normalized)} routes and {operations} route/method operations.")
+
+
+def export_xmlrpc(base: str, version: str) -> None:
+    body = (
+        '<?xml version="1.0"?><methodCall><methodName>system.listMethods</methodName>'
+        "<params/></methodCall>"
+    ).encode()
+    status, response = fetch(
+        f"{base}/xmlrpc.php",
+        data=body,
+        headers={"Content-Type": "text/xml"},
+    )
+    if status != 200:
+        fail(f"XML-RPC discovery returned HTTP {status}")
+    methods = re.findall(r"<string>([^<]+)</string>", response.decode())
+    methods = sorted(set(methods))
+    if not methods:
+        fail("system.listMethods returned no methods")
+    snapshot = {
+        "wordpress_version": version,
+        "fixture": "stock WordPress, no plugins; system.listMethods",
+        "method_count": len(methods),
+        "methods": methods,
+    }
+    (RESOURCES / f"{version}-xmlrpc.json").write_text(
+        json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    print(f"Exported {len(methods)} XML-RPC methods.")
+
+
+def export_abilities(base: str, version: str, env: dict[str, str]) -> None:
+    username = env.get("WP_TEST_ADMIN_USER", "")
+    password = env.get("WP_TEST_APP_PASSWORD", "")
+    if not username or not password:
+        fail("Missing disposable fixture application-password credentials")
+    import base64 as b64
+
+    token = b64.b64encode(f"{username}:{password}".encode()).decode()
+    abilities: list[str] = []
+    page = 1
+    while True:
+        status, body = fetch(
+            f"{base}/index.php?rest_route=/wp-abilities/v1/abilities&per_page=100&page={page}",
+            headers={"Authorization": f"Basic {token}"},
+        )
+        if status != 200:
+            fail(f"Ability listing returned HTTP {status}")
+        items = json.loads(body)
+        if not items:
+            break
+        for item in items:
+            name = item.get("name")
+            if not isinstance(name, str):
+                fail("Ability listing contains an invalid item")
+            abilities.append(name)
+        page += 1
+    abilities = sorted(set(abilities))
+    snapshot = {
+        "wordpress_version": version,
+        "fixture": "stock WordPress, no plugins; authenticated administrator",
+        "ability_count": len(abilities),
+        "abilities": abilities,
+    }
+    (RESOURCES / f"{version}-abilities.json").write_text(
+        json.dumps(snapshot, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    print(f"Exported {len(abilities)} REST-exposed abilities.")
+
+
+def main(argv: list[str]) -> int:
+    if len(argv) > 2:
+        print(f"Usage: {Path(argv[0]).name} [version]", file=sys.stderr)
+        return 2
+    env = load_env(env_file())
+    version = argv[1] if len(argv) == 2 else env.get("WP_TEST_WP_VERSION", DEFAULT_VERSION)
+    base = f"http://127.0.0.1:{env.get('WP_TEST_PORT', '18487')}"
+    export_rest(base, version)
+    export_xmlrpc(base, version)
+    export_abilities(base, version, env)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv))

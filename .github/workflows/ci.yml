@@ -68,14 +68,30 @@ jobs:
         if: always()
         run: tools/test-wordpress down
 
+  disposable-smoke:
+    name: Disposable WordPress smoke
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Build PHP 8.5 consumer image
+        run: docker build --build-arg PHP_VERSION=8.5 --file docker/php/Dockerfile --tag joowp13-php:8.5 .
+      - name: Provision, check and remove loopback WordPress
+        env:
+          WP_FIXTURE_PHP_IMAGE: joowp13-php:8.5
+        run: make smoke
+
   quality-gate:
     name: SDK quality gate
     runs-on: ubuntu-latest
     if: always()
-    needs: [verify, inventory]
+    needs: [verify, inventory, disposable-smoke]
     steps:
-      - name: Require PHP and live WordPress inventory jobs
+      - name: Require PHP, live inventory and disposable smoke jobs
         env:
           VERIFY_RESULT: ${{ needs.verify.result }}
           INVENTORY_RESULT: ${{ needs.inventory.result }}
-        run: test "$VERIFY_RESULT" = success && test "$INVENTORY_RESULT" = success
+          SMOKE_RESULT: ${{ needs.disposable-smoke.result }}
+        run: test "$VERIFY_RESULT" = success && test "$INVENTORY_RESULT" = success && test "$SMOKE_RESULT" = success

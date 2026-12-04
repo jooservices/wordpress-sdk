@@ -22,6 +22,8 @@ See [HTTP configuration and safety](docs/site-http.md), [authentication](docs/au
 
 The [delivery plan](https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24805448/SDK+Delivery+Plan+and+Decisions) tracks the planned phases. The documentation here describes implemented behavior unless explicitly marked as planned.
 
+`make smoke` provisions WordPress 7.1.5 on `127.0.0.1`, seeds users and roles, checks that fixture over HTTP, installs this package in a temporary Composer project, and removes the containers, volumes and generated secrets. `make fixture-up`, `make fixture-test` and `make fixture-down` run those steps separately. `WP_FIXTURE_VERSION` selects `7.1.5`, `7.0.9` or `6.9.12`. The SDK itself still cannot call or authenticate to WordPress; those checks are blocked on JOOWP-9 and JOOWP-10. See [docs/testing.md](docs/testing.md).
+
 The approved release scope and compatibility policy are recorded in [ADR 0001](docs/decisions/0001-compatibility.md). Live WordPress verification in Docker is a planned delivery gate.
 The shared Client, DTO and Exceptions package boundaries are recorded in [ADR 0002](docs/decisions/0002-shared-package-boundaries.md).
 

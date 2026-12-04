@@ -1,0 +1,70 @@
+# Disposable WordPress smoke
+
+The SDK runs outside WordPress. This fixture is a disposable site for integration and smoke checks. It binds loopback only and rejects every other host.
+
+`make smoke` is the one-command lifecycle:
+
+1. Create a unique Compose project whose name starts with `joowp13-`.
+2. Start MariaDB and the selected WordPress image. The site port is published on `127.0.0.1` only. The database port is not published.
+3. Install WordPress with WP-CLI and seed a fixed roster.
+4. Run fixture HTTP checks and an independent Composer consumer.
+5. Remove that project's containers, volumes and network, then delete the generated env file.
+
+`make fixture-up`, `make fixture-test` and `make fixture-down` are the same steps separately. `up` and `down` use the ignored `.env.test` file unless `WP_FIXTURE_ENV_FILE` points somewhere else. `smoke` always uses a private temporary env file, so it does not touch a site you already started.
+
+## Versions
+
+[ADR 0001](decisions/0001-compatibility.md) supports the latest stable WordPress feature release and the two preceding feature releases. The fixture versions are the newest maintenance release of each branch recorded there:
+
+| Version | Image | Default |
+| --- | --- | --- |
+| 7.1.5 | `wordpress:7.1.5-php8.5-apache` | yes |
+| 7.0.9 | `joowp13-wordpress:7.0.9-php8.5` | |
+| 6.9.12 | `joowp13-wordpress:6.9.12-php8.5` | |
+
+`7.0.9` and `6.9.12` are built from the wordpress.org tarball onto `wordpress:php8.5-apache`. The build checks the pinned sha256 and the sha1 wordpress.org publishes. Select one with `WP_FIXTURE_VERSION`. The WordPress container PHP is the fixture runtime. The package consumer remains PHP 8.5 or newer, and CI still runs the package checks on PHP 8.5 and 8.6.
+
+## Seeded roster
+
+| Login | Role |
+| --- | --- |
+| `joowp13_admin` | `administrator` |
+| `joowp13_editor` | `editor` |
+| `joowp13_author` | `author` |
+| `joowp13_subscriber` | `subscriber` |
+| `joowp13_reviewer` | `joowp13_reviewer` (`read`) |
+
+Passwords and application passwords are generated into the env file with mode `0600`. The commands do not print them. The package-consumer process is started without those variables.
+
+## What a successful smoke proves
+
+- The running WordPress version matches the requested maintenance release.
+- The seeded users and roles match the roster above.
+- Anonymous `POST /wp-json/wp/v2/posts` returns 401.
+- The administrator application password can read `/wp-json/wp/v2/users/me` and create a published post.
+- A public read of that post returns 200.
+- The subscriber application password receives 403 for the same write.
+- Deleting the post makes the public read return 404.
+- A temporary Composer project installs `jooservices/wordpress-sdk` from this checkout and constructs `SiteClient` with the loopback URL.
+- Cleanup leaves no container, volume or network for that Compose project.
+
+These HTTP checks use WP-CLI and `curl`-level requests from the fixture tools. They do not go through the SDK.
+
+## Blocked SDK acceptance criteria
+
+JOOWP-13 also asks for an auth, read and write smoke of the package. This checkout cannot do that yet:
+
+- JOOWP-9 owns request construction and network behavior. `SiteClient` only keeps the site URL.
+- JOOWP-10 owns the application-password provider. The fixture creates application passwords so that ticket can consume them later.
+
+`make smoke` prints `sdk-http=skipped reason=JOOWP-9` and `sdk-auth=skipped reason=JOOWP-10` for those gaps. A green smoke is not evidence that the SDK can call WordPress.
+
+## Isolation
+
+- Project names must match `joowp13` with optional lowercase suffixes. Names containing `joowp-sdk` are rejected, so this tool does not select the existing `joowp-sdk-*` projects.
+- The only accepted site host is `127.0.0.1`. Other addresses, including LAN addresses, are rejected and are not echoed.
+- Automatic ports come from `18620-18719`.
+- Two `make smoke` runs use different project names and different env files. Run `make smoke` twice from a clean tree when checking that the lifecycle is repeatable.
+- `WP_FIXTURE_EXPECT_VERSION` compares `wp core version` with an expected value. A mismatch exits non-zero and `make smoke` still removes the project.
+
+Set `WP_FIXTURE_PHP_IMAGE` to run Composer and the consumer checker in a PHP 8.5 image, for example `joowp13-php:8.5`. The image name must not be a `joowp-sdk-*` tag. Leave it unset to use PHP 8.5 or newer on the host.

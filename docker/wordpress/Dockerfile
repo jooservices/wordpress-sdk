@@ -21,4 +21,4 @@ RUN set -eux; \
     tar -xzf /tmp/wordpress.tar.gz -C /usr/src; \
     cp /tmp/wp-config-docker.php /usr/src/wordpress/wp-config-docker.php; \
     chown -R www-data:www-data /usr/src/wordpress; \
-    rm /tmp/wordpress.tar.gz /tmp/wp-config-docker.php
+    rm /tmp/wordpress.tar.gz /tmp/wp-config-docker.php /tmp/wordpress.htaccess

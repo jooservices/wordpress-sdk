@@ -1,0 +1,328 @@
+#!/usr/bin/env bash
+# disposable-wordpress - provision, check and remove a loopback WordPress fixture.
+#
+# Usage:
+#   tools/disposable-wordpress up
+#   tools/disposable-wordpress test
+#   tools/disposable-wordpress down
+#   tools/disposable-wordpress smoke
+#
+# smoke creates a unique Compose project, seeds users and roles, runs the fixture
+# HTTP checks and an independent Composer consumer, then removes the project.
+# up, test and down share the ignored .env.test file unless WP_FIXTURE_ENV_FILE is set.
+# Passwords stay in that file. The published port is 127.0.0.1 only.
+set -Eeuo pipefail
+
+usage() { sed -n '2,12p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//' >&2; }
+die() { printf 'disposable-wordpress: %s\n' "$*" >&2; exit "${2:-1}"; }
+
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
+cd "$root"
+env_file="${WP_FIXTURE_ENV_FILE:-.env.test}"
+port_range_start="${WP_FIXTURE_PORT_RANGE_START:-18620}"
+port_range_end="${WP_FIXTURE_PORT_RANGE_END:-18719}"
+ready_timeout="${WP_FIXTURE_READY_TIMEOUT:-180}"
+secret_values=()
+
+policy() { python3 "$root/tools/fixture_policy.py" "$@"; }
+
+remember_secrets() {
+  secret_values=(
+    "${WP_FIXTURE_ADMIN_PASSWORD:-}"
+    "${WP_FIXTURE_EDITOR_PASSWORD:-}"
+    "${WP_FIXTURE_AUTHOR_PASSWORD:-}"
+    "${WP_FIXTURE_SUBSCRIBER_PASSWORD:-}"
+    "${WP_FIXTURE_REVIEWER_PASSWORD:-}"
+    "${WP_FIXTURE_DB_PASSWORD:-}"
+    "${WP_FIXTURE_DB_ROOT_PASSWORD:-}"
+    "${WP_FIXTURE_ADMIN_APP_PASSWORD:-}"
+    "${WP_FIXTURE_SUBSCRIBER_APP_PASSWORD:-}"
+  )
+}
+
+say() {
+  local line="$*"
+  local secret
+  for secret in "${secret_values[@]}"; do
+    if [[ -n "$secret" && "$line" == *"$secret"* ]]; then
+      die "refusing to print a fixture secret"
+    fi
+  done
+  printf '%s\n' "$line"
+}
+
+require_tools() {
+  command -v python3 >/dev/null 2>&1 || die "python3 is required" 2
+  command -v docker >/dev/null 2>&1 || die "docker is required" 2
+  command -v curl >/dev/null 2>&1 || die "curl is required" 2
+  if [[ -n "${WP_FIXTURE_PHP_IMAGE:-}" ]]; then
+    policy check-consumer-image "$WP_FIXTURE_PHP_IMAGE" >/dev/null
+    return 0
+  fi
+  command -v php >/dev/null 2>&1 || die "PHP 8.5+ is required, or set WP_FIXTURE_PHP_IMAGE" 2
+  command -v composer >/dev/null 2>&1 || die "Composer is required, or set WP_FIXTURE_PHP_IMAGE" 2
+  php -r 'exit(PHP_VERSION_ID >= 80500 ? 0 : 1);' || die "the package consumer needs PHP 8.5 or newer" 2
+}
+
+load_env() {
+  [[ -f "$env_file" ]] || die "no fixture env at ${env_file}; run up first" 2
+  set -a
+  # shellcheck disable=SC1090
+  source "$env_file"
+  set +a
+  remember_secrets
+  policy check-project "$WP_FIXTURE_PROJECT" >/dev/null
+  policy check-url "$WP_FIXTURE_SITE_URL" >/dev/null
+  policy check-version "$WP_FIXTURE_VERSION" >/dev/null
+  policy check-image "$WP_FIXTURE_WORDPRESS_IMAGE" >/dev/null
+}
+
+compose() {
+  [[ -n "${WP_FIXTURE_PROJECT:-}" && -f "$env_file" ]] || die "fixture project is not loaded" 2
+  policy check-project "$WP_FIXTURE_PROJECT" >/dev/null
+  docker compose --project-name "$WP_FIXTURE_PROJECT" \
+    --env-file "$env_file" \
+    --file "$root/compose.disposable.yaml" \
+    "$@"
+}
+
+dump_logs() {
+  local raw
+  raw="$(mktemp)"
+  compose logs --no-color --tail 80 db wordpress >"$raw" 2>&1 || true
+  policy redact <"$raw" >&2 || true
+  rm -f "$raw"
+}
+
+create_env() {
+  local version project port image
+  version="${WP_FIXTURE_VERSION:-$(policy latest-version)}"
+  policy check-version "$version" >/dev/null
+  project="${WP_FIXTURE_PROJECT:-joowp13-$(python3 -c 'import secrets; print(secrets.token_hex(4))')}"
+  policy check-project "$project" >/dev/null
+  if [[ "${WP_FIXTURE_PORT:-auto}" == "auto" ]]; then
+    port="$(policy pick-port "$port_range_start" "$port_range_end")"
+  else
+    port="$(policy check-port "$WP_FIXTURE_PORT")"
+  fi
+  image="$(policy image "$version")"
+  python3 - "$env_file" "$project" "$port" "$version" "$image" <<'PY'
+import sys
+from pathlib import Path
+
+root = Path.cwd()
+sys.path.insert(0, str(root / "tools"))
+import fixture_policy
+
+fixture_policy.write_env(*sys.argv[1:])
+PY
+  WP_FIXTURE_PROJECT="$project"
+}
+
+ensure_image() {
+  local published sha1
+  if [[ "$(policy needs-tarball "$WP_FIXTURE_VERSION")" != "yes" ]]; then
+    return 0
+  fi
+  sha1="$(policy checksum "$WP_FIXTURE_VERSION" sha1)"
+  published="$(curl --fail --silent --show-error "https://wordpress.org/wordpress-${WP_FIXTURE_VERSION}.tar.gz.sha1" | awk 'NR == 1 { print $1 }')"
+  [[ "$published" == "$sha1" ]] || die "pinned WordPress checksum does not match wordpress.org"
+  docker build \
+    --build-arg "WORDPRESS_VERSION=${WP_FIXTURE_VERSION}" \
+    --build-arg "WORDPRESS_SHA256=$(policy checksum "$WP_FIXTURE_VERSION" sha256)" \
+    --file "$root/docker/wordpress/Dockerfile" \
+    --tag "$WP_FIXTURE_WORDPRESS_IMAGE" \
+    "$root/docker/wordpress" >/dev/null
+}
+
+wait_ready() {
+  local deadline=$((SECONDS + ready_timeout))
+  while ((SECONDS < deadline)); do
+    if curl --silent --fail --location --max-time 5 --output /dev/null "$WP_FIXTURE_SITE_URL"; then
+      return 0
+    fi
+    sleep 2
+  done
+  dump_logs
+  die "WordPress did not answer on the loopback fixture within ${ready_timeout}s"
+}
+
+verify_version() {
+  local actual expect
+  actual="$(compose --profile tools run --rm --quiet-pull -T wpcli wp core version | tr -d '\r\n')"
+  expect="${WP_FIXTURE_EXPECT_VERSION:-$WP_FIXTURE_VERSION}"
+  [[ "$actual" == "$expect" ]] || die "WordPress version mismatch: expected ${expect}, got ${actual}"
+}
+
+create_app_password() {
+  local user="$1"
+  local key="$2"
+  compose --profile tools run --rm --quiet-pull -T wpcli \
+    wp user application-password create "$user" joowp13-smoke --porcelain \
+    | policy append-env "$env_file" "$key"
+}
+
+run_php() {
+  local consumer_dir="$1"
+  shift
+  if [[ -n "${WP_FIXTURE_PHP_IMAGE:-}" ]]; then
+    docker run --rm --network host \
+      --user "$(id -u):$(id -g)" \
+      --env HOME=/tmp \
+      --volume "$root:/src:ro" \
+      --volume "$consumer_dir:/consumer" \
+      --workdir /consumer \
+      "$WP_FIXTURE_PHP_IMAGE" "$@"
+    return
+  fi
+  env -i HOME="$HOME" PATH="$PATH" "$@"
+}
+
+run_consumer() {
+  local consumer_dir package_path status
+  consumer_dir="$(mktemp -d /tmp/joowp13-consumer.XXXXXX)"
+  if [[ -n "${WP_FIXTURE_PHP_IMAGE:-}" ]]; then
+    package_path="/src"
+  else
+    package_path="$root"
+  fi
+  python3 - "$package_path" "$consumer_dir/composer.json" <<'PY'
+import json
+import sys
+
+package_dir, output = sys.argv[1:]
+config = {
+    "name": "joowp/sdk-fixture-consumer",
+    "type": "project",
+    "require": {"jooservices/wordpress-sdk": "dev-main"},
+    "repositories": [{
+        "type": "path",
+        "url": package_dir,
+        "options": {"symlink": True, "versions": {"jooservices/wordpress-sdk": "dev-main"}},
+    }],
+    "minimum-stability": "dev",
+    "prefer-stable": True,
+}
+with open(output, "w", encoding="utf-8") as stream:
+    json.dump(config, stream)
+PY
+  set +e
+  (
+    set -e
+    if [[ -n "${WP_FIXTURE_PHP_IMAGE:-}" ]]; then
+      run_php "$consumer_dir" composer install --working-dir=/consumer --no-interaction --prefer-dist --no-progress --quiet
+      run_php "$consumer_dir" php /src/tools/consumer-fixture.php /consumer/vendor/autoload.php "$WP_FIXTURE_SITE_URL"
+    else
+      run_php "$consumer_dir" composer install --working-dir="$consumer_dir" --no-interaction --prefer-dist --no-progress --quiet
+      run_php "$consumer_dir" php "$root/tools/consumer-fixture.php" "$consumer_dir/vendor/autoload.php" "$WP_FIXTURE_SITE_URL"
+    fi
+  )
+  status=$?
+  set -e
+  rm -rf "$consumer_dir"
+  [[ "$status" -eq 0 ]] || die "package consumer smoke failed"
+}
+
+remove_site() {
+  [[ -f "$env_file" ]] || return 0
+  load_env
+  compose --profile tools down --volumes --remove-orphans --timeout 30 >/dev/null
+}
+
+assert_gone() {
+  local containers volumes networks
+  [[ -n "${WP_FIXTURE_PROJECT:-}" ]] || return 0
+  policy check-project "$WP_FIXTURE_PROJECT" >/dev/null
+  containers="$(docker ps -aq --filter "label=com.docker.compose.project=${WP_FIXTURE_PROJECT}")"
+  volumes="$(docker volume ls -q --filter "label=com.docker.compose.project=${WP_FIXTURE_PROJECT}")"
+  networks="$(docker network ls -q --filter "label=com.docker.compose.project=${WP_FIXTURE_PROJECT}")"
+  if [[ -n "${containers}${volumes}${networks}" ]]; then
+    printf 'disposable-wordpress: fixture resources remain for %s\n' "$WP_FIXTURE_PROJECT" >&2
+    return 1
+  fi
+  say "disposable-wordpress: cleanup=ok project=${WP_FIXTURE_PROJECT}"
+}
+
+cmd_up() {
+  [[ ! -f "$env_file" ]] || die "fixture env already exists at ${env_file}; run down first" 2
+  create_env
+  load_env
+  ensure_image
+  policy check-port "$WP_FIXTURE_PORT" >/dev/null
+  if ! compose up -d --quiet-pull db wordpress; then
+    dump_logs
+    die "fixture containers did not start"
+  fi
+  wait_ready
+  local report
+  report="$(mktemp)"
+  if ! compose --profile tools run --rm --quiet-pull -T wpcli sh /usr/local/bin/seed-site.sh >"$report"; then
+    dump_logs
+    rm -f "$report"
+    die "fixture seed failed"
+  fi
+  if ! policy check-seed <"$report"; then
+    rm -f "$report"
+    die "fixture seed report did not match the expected users and roles"
+  fi
+  rm -f "$report"
+  verify_version
+  create_app_password joowp13_admin WP_FIXTURE_ADMIN_APP_PASSWORD
+  create_app_password joowp13_subscriber WP_FIXTURE_SUBSCRIBER_APP_PASSWORD
+  load_env
+  say "disposable-wordpress: project=${WP_FIXTURE_PROJECT}"
+  say "disposable-wordpress: image=${WP_FIXTURE_WORDPRESS_IMAGE}"
+  say "disposable-wordpress: version=${WP_FIXTURE_VERSION}"
+  say "disposable-wordpress: site=${WP_FIXTURE_SITE_URL}"
+}
+
+cmd_test() {
+  load_env || return 1
+  python3 "$root/tools/fixture_http_smoke.py" || return 1
+  run_consumer || return 1
+  say "disposable-wordpress: package-consumer=ok"
+  say "disposable-wordpress: sdk-http=skipped reason=JOOWP-9"
+  say "disposable-wordpress: sdk-auth=skipped reason=JOOWP-10"
+}
+
+cmd_down() {
+  if [[ ! -f "$env_file" ]]; then
+    say "disposable-wordpress: no fixture env; nothing to remove"
+    return 0
+  fi
+  load_env
+  remove_site
+  assert_gone
+  rm -f "$env_file"
+}
+
+smoke_cleanup() {
+  local status=$?
+  trap - EXIT
+  set +e
+  remove_site || status=1
+  assert_gone || status=1
+  rm -rf "$smoke_tmp"
+  exit "$status"
+}
+
+cmd_smoke() {
+  smoke_tmp="$(mktemp -d /tmp/joowp13-fixture.XXXXXX)"
+  env_file="$smoke_tmp/env"
+  export WP_FIXTURE_ENV_FILE="$env_file"
+  WP_FIXTURE_PROJECT="${WP_FIXTURE_PROJECT:-joowp13-$(python3 -c 'import secrets; print(secrets.token_hex(4))')}"
+  export WP_FIXTURE_PROJECT
+  trap smoke_cleanup EXIT
+  cmd_up
+  cmd_test
+}
+
+[[ "${1:-}" == "-h" || "${1:-}" == "--help" ]] && { usage; exit 0; }
+require_tools
+case "${1:-}" in
+  up) cmd_up ;;
+  test) cmd_test ;;
+  down) cmd_down ;;
+  smoke) cmd_smoke ;;
+  *) usage; exit 2 ;;
+esac

@@ -1,4 +1,4 @@
-.PHONY: precheck verify validate test test-tools test-http-safety lint test-coverage coverage-check audit consumer-smoke inventory-check inventory-fixture
+.PHONY: precheck verify validate test test-tools test-http-safety lint test-coverage coverage-check audit consumer-smoke inventory-check inventory-fixture smoke fixture-up fixture-test fixture-down
 
 precheck: validate lint test test-tools inventory-check
 
@@ -42,3 +42,15 @@ inventory-fixture:
 	tools/export-core-source-map
 	python3 tools/check-operation-ledger --write
 	tools/test-wordpress down
+
+fixture-up:
+	tools/disposable-wordpress up
+
+fixture-test:
+	tools/disposable-wordpress test
+
+fixture-down:
+	tools/disposable-wordpress down
+
+smoke:
+	tools/disposable-wordpress smoke

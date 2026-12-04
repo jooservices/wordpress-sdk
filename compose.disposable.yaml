@@ -1,0 +1,78 @@
+# Disposable loopback WordPress for the SDK smoke baseline.
+# tools/disposable-wordpress sets the project name, port and passwords.
+# The database is reachable only on the Compose network.
+name: ${WP_FIXTURE_PROJECT:?}
+
+x-wp-config-extra: &wp-config-extra |
+  if (!isset($$_SERVER['HTTP_HOST'])) {
+      $$_SERVER['HTTP_HOST'] = '127.0.0.1';
+  }
+  define('WP_ENVIRONMENT_TYPE', 'local');
+  define('DISABLE_WP_CRON', true);
+  define('AUTOMATIC_UPDATER_DISABLED', true);
+  define('DISALLOW_FILE_EDIT', true);
+
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_DATABASE: joowp13
+      MARIADB_USER: joowp13
+      MARIADB_PASSWORD: ${WP_FIXTURE_DB_PASSWORD:?}
+      MARIADB_ROOT_PASSWORD: ${WP_FIXTURE_DB_ROOT_PASSWORD:?}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: ${WP_FIXTURE_WORDPRESS_IMAGE:?}
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: joowp13
+      WORDPRESS_DB_USER: joowp13
+      WORDPRESS_DB_PASSWORD: ${WP_FIXTURE_DB_PASSWORD:?}
+      WORDPRESS_DEBUG: "0"
+      WORDPRESS_CONFIG_EXTRA: *wp-config-extra
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${WP_FIXTURE_PORT:?}:80"
+    volumes:
+      - wordpress_data:/var/www/html
+      - ./docker/wordpress/server-name.conf:/etc/apache2/conf-enabled/server-name.conf:ro
+
+  wpcli:
+    image: wordpress:cli-php8.5
+    profiles: ["tools"]
+    user: "33:33"
+    working_dir: /var/www/html
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: joowp13
+      WORDPRESS_DB_USER: joowp13
+      WORDPRESS_DB_PASSWORD: ${WP_FIXTURE_DB_PASSWORD:?}
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+      WORDPRESS_CONFIG_EXTRA: *wp-config-extra
+      WP_FIXTURE_SITE_URL: ${WP_FIXTURE_SITE_URL:?}
+      WP_FIXTURE_ADMIN_PASSWORD: ${WP_FIXTURE_ADMIN_PASSWORD:?}
+      WP_FIXTURE_EDITOR_PASSWORD: ${WP_FIXTURE_EDITOR_PASSWORD:?}
+      WP_FIXTURE_AUTHOR_PASSWORD: ${WP_FIXTURE_AUTHOR_PASSWORD:?}
+      WP_FIXTURE_SUBSCRIBER_PASSWORD: ${WP_FIXTURE_SUBSCRIBER_PASSWORD:?}
+      WP_FIXTURE_REVIEWER_PASSWORD: ${WP_FIXTURE_REVIEWER_PASSWORD:?}
+    depends_on:
+      db:
+        condition: service_healthy
+      wordpress:
+        condition: service_started
+    volumes:
+      - wordpress_data:/var/www/html
+      - ./docker/wordpress/seed-site.sh:/usr/local/bin/seed-site.sh:ro
+
+volumes:
+  db_data:
+  wordpress_data:

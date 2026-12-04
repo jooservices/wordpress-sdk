@@ -106,6 +106,23 @@
         "GET /wp/v2/types",
         "GET /wp/v2/types/(?P<type>[\\w-]+)"
       ]
+    },
+    {
+      "ticket": "JOOWP-19",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/users.md",
+      "evidence": [
+        "tests/Unit/UserRecordTest.php",
+        "tests/Unit/UsersClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/users-read-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/users",
+        "GET /wp/v2/users/(?P<id>[\\d]+)",
+        "GET /wp/v2/users/me"
+      ]
     }
   ]
 }

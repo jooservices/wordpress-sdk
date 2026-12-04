@@ -69,6 +69,8 @@ On 2026-12-05, the updated JOOWP-12 consumer passed on a fresh WordPress 7.1.5 d
 
 ## REST contract inventory gate
 
+On 2026-12-05, JOOWP-19's read-only users consumer passed on disposable WordPress 7.1.5, 7.0.9 and 6.9.12. Each installed Composer consumer checked the live GET route/OPTIONS identities, all 15 collection arguments, representative filter behavior, typed and projected user records, pagination, administrator/subscriber/anonymous permissions, missing users and independent cURL REST readback. Every run removed its Compose containers, volumes and network. Local `make verify` passed 162 PHPUnit tests (including three integration tests skipped without a live fixture), 1024 assertions, 36 Python tooling tests and 100% per-file line coverage across 60 source files. The PR's exact-head CI and review gates remain pending.
+
 `make inventory-check` validates the reviewed REST/OPTIONS snapshots, 49-family map and JOOWP-41 core inventory offline. `make inventory-fixture VERSION=<version>` re-exports the live contract on a disposable stock site; CI runs it for all three supported WordPress versions and fails on any changed route, method, endpoint argument or response schema. See [REST contracts](rest-contracts.md).
 
 On 2026-12-05, JOOWP-15 typed posts/pages installed-package smoke passed on a fresh WordPress 7.1.5 fixture with independent REST and public HTML readback. Docker cleanup confirmed all project containers, volumes and network removed. CI still needs to verify this change on the other two supported WordPress versions.

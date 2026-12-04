@@ -65,3 +65,7 @@ Set `WP_FIXTURE_PHP_IMAGE` to run Composer and the consumer checker in a PHP 8.5
 On 2026-12-04, `make smoke` passed twice from clean state on WordPress 7.1.5: once with native PHP 8.5 and once with the PHP 8.5 consumer image. The same Docker consumer passed on WordPress 7.0.9 and 6.9.12. Every run verified SDK auth/read/write, 401/403 permission behavior, block-content formatting and cleanup with no Compose resources left behind. The CI matrix repeats this on fresh runners for each supported WordPress version.
 
 On 2026-12-05, the updated JOOWP-12 consumer passed on a fresh WordPress 7.1.5 disposable site, including two-page filtered pagination, formatted raw/rendered content and route/resource/validation errors. The project containers, volumes and network were removed. CI still needs to run the updated consumer against all three versions.
+
+## REST contract inventory gate
+
+`make inventory-check` validates the reviewed REST/OPTIONS snapshots, 49-family map and JOOWP-41 core inventory offline. `make inventory-fixture VERSION=<version>` re-exports the live contract on a disposable stock site; CI runs it for all three supported WordPress versions and fails on any changed route, method, endpoint argument or response schema. See [REST contracts](rest-contracts.md).

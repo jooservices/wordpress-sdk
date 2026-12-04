@@ -112,7 +112,7 @@ final readonly class DiscoveryClient
         foreach ($raw as $method) {
             if (
                 ! is_string($method)
-                || preg_match('/^[A-Z][A-Z0-9-]*$/D', $method) !== 1
+                || preg_match('/^[A-Za-z0-9!#$%&\x27*+.^_`|~-]+$/D', $method) !== 1
             ) {
                 throw self::invalid();
             }
@@ -136,14 +136,11 @@ final readonly class DiscoveryClient
         return $data;
     }
 
-    /** @return array<string, mixed> */
+    /** @return array<array-key, mixed> */
     private static function objectMap(stdClass $object): array
     {
         $result = [];
         foreach (get_object_vars($object) as $key => $value) {
-            if (! is_string($key)) {
-                throw self::invalid();
-            }
             $result[$key] = self::normalize($value);
         }
 

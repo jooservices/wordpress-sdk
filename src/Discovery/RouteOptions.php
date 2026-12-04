@@ -10,7 +10,7 @@ use JOOservices\Dto\Core\Dto;
 final class RouteOptions extends Dto
 {
     /** @param list<string> $methods
-     *  @param array<string, mixed> $schema
+     *  @param array<array-key, mixed> $schema
      */
     public function __construct(
         public readonly string $route,

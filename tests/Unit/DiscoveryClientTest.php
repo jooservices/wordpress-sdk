@@ -20,14 +20,14 @@ final class DiscoveryClientTest extends TestCase
                 'namespaces' => ['wp/v2', 'wp/v2'],
                 'routes' => [
                     '/wp/v2/posts' => ['methods' => ['GET', 'POST', 'GET']],
-                    '/other/v1/items' => ['methods' => ['GET', 'PURGE']],
+                    '/other/v1/items' => ['methods' => ['GET', 'PURGE', 'X_CUSTOM', 'X_CUSTOM']],
                 ],
             ], JSON_THROW_ON_ERROR)),
             new Response(200, [], json_encode([
-                'methods' => ['GET', 'POST'],
+                'methods' => ['GET', 'POST', 'X_CUSTOM'],
                 'schema' => ['title' => 'post', 'properties' => ['content' => [
                     'type' => 'string', 'enum' => ['plain', 'html'],
-                ]]],
+                ], '123' => ['type' => 'integer']]],
             ], JSON_THROW_ON_ERROR)),
         );
         $discovery = (new SiteClient('https://one.example.test', $http))->discovery();
@@ -37,9 +37,9 @@ final class DiscoveryClientTest extends TestCase
         self::assertTrue($index->hasRoute('wp/v2/posts'));
         self::assertFalse($index->hasRoute('missing/v1/items'));
         self::assertSame(['GET', 'POST'], $index->advertisedMethods('wp/v2/posts'));
-        self::assertSame(['GET', 'PURGE'], $index->advertisedMethods('other/v1/items'));
+        self::assertSame(['GET', 'PURGE', 'X_CUSTOM'], $index->advertisedMethods('other/v1/items'));
         $options = $discovery->options('wp/v2/posts');
-        self::assertSame(['GET', 'POST'], $options->methods);
+        self::assertSame(['GET', 'POST', 'X_CUSTOM'], $options->methods);
         self::assertSame('post', $options->schema['title']);
         $properties = $options->schema['properties'] ?? null;
         self::assertIsArray($properties);
@@ -47,6 +47,7 @@ final class DiscoveryClientTest extends TestCase
             ['type' => 'string', 'enum' => ['plain', 'html']],
             $properties['content'],
         );
+        self::assertSame(['type' => 'integer'], $properties[123]);
         self::assertSame('GET', $http->requests[0]->getMethod());
         self::assertSame('OPTIONS', $http->requests[1]->getMethod());
     }
@@ -119,7 +120,6 @@ final class DiscoveryClientTest extends TestCase
             ['index', '{"namespaces":[],"routes":{"/bad":{"methods":["GE T"]}}}'],
             ['index', '[]'],
             ['options', '{"methods":["GET"],"schema":[]}'],
-            ['options', '{"methods":["GET"],"schema":{"123":"bad"}}'],
             ['capabilities', '{"id":"bad","capabilities":{}}'],
             ['capabilities', '{"id":1,"capabilities":{"edit_posts":"yes"}}'],
         ];

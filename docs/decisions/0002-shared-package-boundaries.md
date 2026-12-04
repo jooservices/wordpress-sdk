@@ -1,0 +1,11 @@
+# ADR 0002: Shared package boundaries
+
+Status: accepted for JOOWP-8. The concrete WordPress request, response and error mappings remain in JOOWP-9 and JOOWP-12.
+
+The SDK depends on the released `jooservices/client` 4.6.0, `jooservices/dto` 4.0.0 and `jooservices/exceptions` 4.0.1 currently recorded in `composer.lock`. Composer constraints allow compatible releases; a clean `composer install` uses the checked-in lock. CI tests PHP 8.5 and 8.6 and runs the independent Composer consumer check. Dependency upgrades require rerunning these executable contracts.
+
+- **HTTP boundary:** the shared client implements PSR-18 and accepts any PSR-18 client through `ClientBuilder::withPsr18()`. The SDK may inject that interface inside its HTTP implementation; resource-facing methods must expose SDK values, not PSR request/response or client-specific options. The JOOWP-8 contract test sends one request through this boundary without a WordPress runtime. JOOWP-9 owns actual request construction and network behavior. A second wrapper around PSR-18 would add no behavior, so none is introduced here.
+- **DTO boundary:** SDK response DTOs will extend the shared immutable-style `Dto`; constructor-promoted readonly properties, `fromArray()` and `with()` are tested against the released package. Raw WordPress payload mapping and pagination belong to JOOWP-12. Callers should not need to know the DTO engine internals.
+- **Exception boundary:** `WordPressSdkException` extends the shared context-aware exception base. It uses validated `{package}.{domain}.{reason}` error codes and the shared recursive context redactor. Public/loggable context must use `getContext()` or `toLogArray()`; raw context and credentials must not cross that boundary. JOOWP-12 owns the concrete mapping from HTTP and WordPress errors to stable codes. A message or context key containing a secret outside the known redactor keys still needs explicit handling by the caller; the SDK must not copy raw response bodies or credential-bearing URLs into exception messages.
+
+These boundaries avoid a Laravel dependency and direct WordPress database access. The JOOWP-8 contract tests verify package behavior; they do not claim live WordPress integration or complete SDK feature coverage.

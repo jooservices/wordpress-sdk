@@ -23,6 +23,7 @@ use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\StreamInterface;
 use JOOservices\WordPressSdk\Resource\MediaClient;
 use JOOservices\WordPressSdk\Resource\CommentsClient;
+use JOOservices\WordPressSdk\Resource\CategoriesClient;
 
 final readonly class SiteClient
 {
@@ -78,6 +79,11 @@ final readonly class SiteClient
     public function comments(): CommentsClient
     {
         return new CommentsClient($this);
+    }
+
+    public function categories(): CategoriesClient
+    {
+        return new CategoriesClient($this);
     }
 
     public function media(): MediaClient

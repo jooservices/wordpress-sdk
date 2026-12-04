@@ -1,0 +1,10 @@
+/vendor/
+/build/
+**/__pycache__/
+/coverage/
+/.phpunit.cache/
+/.env
+/.env.*
+!/.env.example
+/.idea/
+/.vscode/

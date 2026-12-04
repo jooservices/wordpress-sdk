@@ -1,0 +1,38 @@
+{
+    "name": "jooservices/wordpress-sdk",
+    "description": "Standalone PHP SDK for WordPress APIs",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["wordpress", "sdk", "rest-api"],
+    "authors": [{"name": "Viet Vu", "email": "jooservices@gmail.com"}],
+    "require": {
+        "php": "^8.5",
+        "ext-json": "*",
+        "jooservices/client": "^4.6",
+        "jooservices/dto": "^4.0",
+        "jooservices/exceptions": "^4.0.1",
+        "nyholm/psr7": "^1.8",
+        "psr/http-client": "^1.0",
+        "psr/http-message": "^2.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^13.0",
+        "phpstan/phpstan": "^2.0",
+        "squizlabs/php_codesniffer": "^4.0"
+    },
+    "autoload": {"psr-4": {"JOOservices\\WordPressSdk\\": "src/"}},
+    "autoload-dev": {"psr-4": {"JOOservices\\WordPressSdk\\Tests\\": "tests/"}},
+    "scripts": {
+        "test": "phpunit --no-coverage",
+        "test:coverage": "php -d pcov.enabled=1 vendor/bin/phpunit --coverage-clover build/coverage.xml",
+        "coverage:check": "php tools/check-coverage.php build/coverage.xml 100",
+        "lint:syntax": "find src tests -name '*.php' -print0 | xargs -0 -n1 php -l",
+        "lint:phpstan": "phpstan analyse --configuration=phpstan.neon --memory-limit=512M",
+        "lint:phpcs": "phpcs --standard=phpcs.xml src tests",
+        "lint": ["@lint:syntax", "@lint:phpstan", "@lint:phpcs"],
+        "ci": ["@lint", "@test:coverage", "@coverage:check"]
+    },
+    "config": {"sort-packages": true},
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

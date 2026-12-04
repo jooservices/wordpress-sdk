@@ -15,7 +15,17 @@ final readonly class SiteConfig
         string $siteUrl,
         public bool $allowHttp = false,
         ?string $discoveredRestRoot = null,
+        public float $timeoutSeconds = 30.0,
+        public float $connectTimeout = 10.0,
+        public int $retryAttempts = 1,
     ) {
+        if (
+            ! is_finite($timeoutSeconds) || $timeoutSeconds <= 0.0
+            || ! is_finite($connectTimeout) || $connectTimeout <= 0.0
+            || $retryAttempts < 1
+        ) {
+            throw new InvalidArgumentException('Timeouts must be positive and retry attempts must be at least one.');
+        }
         $parts = parse_url($siteUrl);
         if ($parts === false || ! isset($parts['scheme'], $parts['host'])) {
             throw new InvalidArgumentException('The site URL must be an absolute HTTP(S) URL.');
@@ -31,7 +41,14 @@ final readonly class SiteConfig
 
     public function withDiscoveredRestRoot(string $restRoot): self
     {
-        return new self($this->siteUrl, $this->allowHttp, $restRoot);
+        return new self(
+            $this->siteUrl,
+            $this->allowHttp,
+            $restRoot,
+            $this->timeoutSeconds,
+            $this->connectTimeout,
+            $this->retryAttempts,
+        );
     }
 
     private static function sameOrigin(string $siteUrl, string $restRoot): bool

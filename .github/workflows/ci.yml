@@ -78,7 +78,7 @@ jobs:
           category: /language:actions
 
   compatibility:
-    name: PHP ${{ matrix.php }} / WordPress ${{ matrix.wordpress.version }}
+    name: PHP ${{ matrix.php }} / WordPress ${{ matrix.wordpress.version }} / ${{ matrix.wordpress.permalink }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
@@ -86,9 +86,10 @@ jobs:
       matrix:
         php: ['8.5', '8.6']
         wordpress:
-          - {version: '7.1.5', image: 'wordpress:7.1.5-php8.5-apache'}
-          - {version: '7.0.9', image: 'joowp-sdk-wordpress:7.0.9'}
-          - {version: '6.9.12', image: 'joowp-sdk-wordpress:6.9.12'}
+          - {version: '7.1.5', image: 'wordpress:7.1.5-php8.5-apache', permalink: pretty}
+          - {version: '7.1.5', image: 'wordpress:7.1.5-php8.5-apache', permalink: plain}
+          - {version: '7.0.9', image: 'joowp-sdk-wordpress:7.0.9', permalink: pretty}
+          - {version: '6.9.12', image: 'joowp-sdk-wordpress:6.9.12', permalink: pretty}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -108,6 +109,7 @@ jobs:
         env:
           WP_TEST_WORDPRESS_IMAGE: ${{ matrix.wordpress.image }}
           WP_TEST_EXPECT_VERSION: ${{ matrix.wordpress.version }}
+          WP_TEST_PERMALINK_STYLE: ${{ matrix.wordpress.permalink }}
         run: tools/test-wordpress up
 
       - name: Verify registered core callbacks against WordPress source

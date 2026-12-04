@@ -34,6 +34,7 @@ final class RequestExecutorTest extends TestCase
         );
         self::assertSame('{"title":"Xin chào"}', (string) $http->request?->getBody());
         self::assertSame('application/json', $http->request?->getHeaderLine('Content-Type'));
+        self::assertMatchesRegularExpression('/^[0-9a-f]{32}$/', $http->request->getHeaderLine('X-Correlation-ID'));
     }
 
     public function testRouteCannotEscapeConfiguredRestRoot(): void
@@ -52,6 +53,7 @@ final class RequestExecutorTest extends TestCase
         } catch (WordPressSdkException $error) {
             self::assertSame('wordpresssdk.auth.forbidden', $error->errorCode());
             self::assertSame('wp/v2/users', $error->getContext()['route']);
+            self::assertSame($http->request?->getHeaderLine('X-Correlation-ID'), $error->getContext()['request_id']);
             self::assertStringNotContainsString('secret body', $error->getMessage());
         }
     }

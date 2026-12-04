@@ -31,8 +31,7 @@ final readonly class RequestExecutor
     {
         self::assertRoute($route);
 
-        $request = $this->factory->createRequest(strtoupper($method), $this->uri($route, $query))
-            ->withHeader('Accept', 'application/json');
+        $request = $this->newRequest($method, $route, $query);
         if ($body !== null) {
             try {
                 $json = json_encode($body, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -62,9 +61,7 @@ final readonly class RequestExecutor
         array $query = [],
     ): RestResponse {
         self::assertRoute($route);
-        $request = $this->factory->createRequest(strtoupper($method), $this->uri($route, $query))
-            ->withHeader('Accept', 'application/json')
-            ->withBody($body);
+        $request = $this->newRequest($method, $route, $query)->withBody($body);
         foreach ($headers as $name => $value) {
             $request = $request->withHeader($name, $value);
         }
@@ -84,6 +81,14 @@ final readonly class RequestExecutor
         }
     }
 
+    /** @param array<string, mixed> $query */
+    private function newRequest(string $method, string $route, array $query): RequestInterface
+    {
+        return $this->factory->createRequest(strtoupper($method), $this->uri($route, $query))
+            ->withHeader('Accept', 'application/json')
+            ->withHeader('X-Correlation-ID', bin2hex(random_bytes(16)));
+    }
+
     private function send(RequestInterface $request, string $route): RestResponse
     {
         try {
@@ -93,10 +98,10 @@ final readonly class RequestExecutor
                 'WordPress request failed.',
                 sdkCode: 'wordpresssdk.transport.failed',
             ))
-                ->withContext(['route' => $route]);
+                ->withContext(['route' => $route, 'request_id' => $request->getHeaderLine('X-Correlation-ID')]);
         }
 
-        return $this->decode($response, $route);
+        return $this->decode($response, $route, $request->getHeaderLine('X-Correlation-ID'));
     }
 
     /** @param array<string, mixed> $query */
@@ -134,7 +139,7 @@ final readonly class RequestExecutor
         }
     }
 
-    private function decode(ResponseInterface $response, string $route): RestResponse
+    private function decode(ResponseInterface $response, string $route, string $requestId): RestResponse
     {
         $raw = (string) $response->getBody();
         if ($response->getStatusCode() >= 400) {
@@ -172,6 +177,7 @@ final readonly class RequestExecutor
                 'route' => $route,
                 'status' => $response->getStatusCode(),
                 'wp_code' => $wpCode,
+                'request_id' => $requestId,
             ]);
         }
 
@@ -183,7 +189,11 @@ final readonly class RequestExecutor
                 previous: $error,
                 sdkCode: 'wordpresssdk.response.invalid',
             ))
-                ->withContext(['route' => $route, 'status' => $response->getStatusCode()]);
+                ->withContext([
+                    'route' => $route,
+                    'status' => $response->getStatusCode(),
+                    'request_id' => $requestId,
+                ]);
         }
 
         $headers = [];

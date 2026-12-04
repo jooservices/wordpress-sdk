@@ -6,6 +6,7 @@ namespace JOOservices\WordPressSdk\Tests\Unit;
 
 use InvalidArgumentException;
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 
 final class SiteConfigTest extends TestCase
@@ -74,5 +75,42 @@ final class SiteConfigTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
         (new SiteConfig('https://example.test:8443'))->withDiscoveredRestRoot('https://example.test/wp-json/');
+    }
+
+    public function testNetworkSettingsRemainImmutableAcrossDiscovery(): void
+    {
+        $config = new SiteConfig(
+            'https://example.test/blog',
+            timeoutSeconds: 4.0,
+            connectTimeout: 2.0,
+            retryAttempts: 3,
+        );
+        $discovered = $config->withDiscoveredRestRoot('https://example.test/blog/?rest_route=/');
+
+        self::assertSame(4.0, $discovered->timeoutSeconds);
+        self::assertSame(2.0, $discovered->connectTimeout);
+        self::assertSame(3, $discovered->retryAttempts);
+        self::assertSame('https://example.test/blog/wp-json/', $config->restRoot);
+    }
+
+    /** @return iterable<string, array{float, float, int}> */
+    public static function invalidNetworkSettings(): iterable
+    {
+        yield 'zero timeout' => [0.0, 10.0, 1];
+        yield 'infinite timeout' => [INF, 10.0, 1];
+        yield 'negative connect timeout' => [30.0, -1.0, 1];
+        yield 'zero retry attempts' => [30.0, 10.0, 0];
+    }
+
+    #[DataProvider('invalidNetworkSettings')]
+    public function testInvalidNetworkSettingsAreRejected(float $timeout, float $connectTimeout, int $attempts): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        new SiteConfig(
+            'https://example.test',
+            timeoutSeconds: $timeout,
+            connectTimeout: $connectTimeout,
+            retryAttempts: $attempts,
+        );
     }
 }

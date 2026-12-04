@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 namespace JOOservices\WordPressSdk;
 
-use JOOservices\Client\Client\ClientBuilder;
+use JOOservices\Client\Contracts\TransportInterface;
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
 use JOOservices\WordPressSdk\Discovery\SiteDiscovery;
 use JOOservices\WordPressSdk\Dto\RestResponse;
+use JOOservices\WordPressSdk\Http\AuthenticatedClientFactory;
 use JOOservices\WordPressSdk\Http\RequestExecutor;
 use JOOservices\WordPressSdk\Http\RestRootLocator;
 use JOOservices\WordPressSdk\Pagination\Paginator;
@@ -30,11 +31,9 @@ final readonly class SiteClient
         SiteConfig $config,
         string $username,
         string $applicationPassword,
+        ?TransportInterface $transport = null,
     ): self {
-        $http = ClientBuilder::create()
-            ->withBasicAuth($username, $applicationPassword)
-            ->withRedirects(false)
-            ->build();
+        $http = (new AuthenticatedClientFactory())->create($config, $username, $applicationPassword, $transport);
 
         return self::withDiscovery($config, $http);
     }

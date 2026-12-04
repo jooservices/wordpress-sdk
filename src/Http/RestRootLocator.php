@@ -20,7 +20,9 @@ final readonly class RestRootLocator
     public function locate(string $siteUrl): string
     {
         try {
-            $response = $this->http->sendRequest($this->factory->createRequest('HEAD', $siteUrl));
+            $request = $this->factory->createRequest('HEAD', $siteUrl)
+                ->withHeader('X-Correlation-ID', bin2hex(random_bytes(16)));
+            $response = $this->http->sendRequest($request);
         } catch (ClientExceptionInterface) {
             throw new WordPressSdkException(
                 'WordPress REST root discovery failed.',

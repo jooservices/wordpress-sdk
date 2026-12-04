@@ -123,6 +123,29 @@
         "GET /wp/v2/users/(?P<id>[\\d]+)",
         "GET /wp/v2/users/me"
       ]
+    },
+    {
+      "ticket": "JOOWP-147",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/users.md",
+      "evidence": [
+        "tests/Unit/UserWriteTest.php",
+        "tests/Unit/UsersClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/users-write-fixture.php"
+      ],
+      "operations": [
+        "DELETE /wp/v2/users/(?P<id>[\\d]+)",
+        "DELETE /wp/v2/users/me",
+        "PATCH /wp/v2/users/(?P<id>[\\d]+)",
+        "PATCH /wp/v2/users/me",
+        "POST /wp/v2/users",
+        "POST /wp/v2/users/(?P<id>[\\d]+)",
+        "POST /wp/v2/users/me",
+        "PUT /wp/v2/users/(?P<id>[\\d]+)",
+        "PUT /wp/v2/users/me"
+      ]
     }
   ]
 }

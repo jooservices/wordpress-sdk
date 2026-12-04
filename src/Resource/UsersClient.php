@@ -7,16 +7,72 @@ namespace JOOservices\WordPressSdk\Resource;
 use JOOservices\WordPressSdk\Dto\ApiResponse;
 use JOOservices\WordPressSdk\Dto\Page;
 use JOOservices\WordPressSdk\Dto\UserRecord;
+use JOOservices\WordPressSdk\Dto\UserDeletion;
+use JOOservices\WordPressSdk\Dto\UserWrite;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\SiteClient;
 
-/** Read-only WordPress users collection, user item and current-user routes. */
+/** Typed WordPress users collection, item and current-user routes. */
 final readonly class UsersClient
 {
     private const ROUTE = 'wp/v2/users';
 
     public function __construct(private SiteClient $site)
     {
+    }
+
+    public function create(UserWrite $write): UserRecord
+    {
+        $body = $write->toBody();
+        foreach (['username', 'email', 'password'] as $required) {
+            if (! is_string($body[$required] ?? null) || $body[$required] === '') {
+                throw new WordPressSdkException(
+                    'A required user creation field is missing.',
+                    sdkCode: 'wordpresssdk.request.invalid',
+                );
+            }
+        }
+        return self::record(ApiResponse::fromHttpResult($this->site->request('POST', self::ROUTE, body: $body)));
+    }
+
+    public function update(int $id, UserWrite $write): UserRecord
+    {
+        return $this->write('POST', self::item($id), $write);
+    }
+
+    public function replace(int $id, UserWrite $write): UserRecord
+    {
+        return $this->write('PUT', self::item($id), $write);
+    }
+
+    public function patch(int $id, UserWrite $write): UserRecord
+    {
+        return $this->write('PATCH', self::item($id), $write);
+    }
+
+    public function updateMe(UserWrite $write): UserRecord
+    {
+        return $this->write('POST', self::ROUTE . '/me', $write);
+    }
+
+    public function replaceMe(UserWrite $write): UserRecord
+    {
+        return $this->write('PUT', self::ROUTE . '/me', $write);
+    }
+
+    public function patchMe(UserWrite $write): UserRecord
+    {
+        return $this->write('PATCH', self::ROUTE . '/me', $write);
+    }
+
+    public function delete(int $id, int $reassign): UserDeletion
+    {
+        return $this->deleteRoute(self::item($id), $reassign);
+    }
+
+    public function deleteMe(int $reassign): UserDeletion
+    {
+        return $this->deleteRoute(self::ROUTE . '/me', $reassign);
     }
 
     /** @param array<string, mixed> $filters
@@ -50,6 +106,36 @@ final readonly class UsersClient
     public function me(string $context = 'view', string | array | null $fields = null): UserRecord
     {
         return self::record($this->site->read(self::ROUTE . '/me', self::readQuery($context, $fields)));
+    }
+
+    private function write(string $method, string $route, UserWrite $write): UserRecord
+    {
+        return self::record(ApiResponse::fromHttpResult($this->site->request(
+            $method,
+            $route,
+            body: $write->toBody(),
+        )));
+    }
+
+    private function deleteRoute(string $route, int $reassign): UserDeletion
+    {
+        if ($reassign < 1) {
+            throw new WordPressSdkException(
+                'Reassignment user ID must be positive.',
+                sdkCode: 'wordpresssdk.request.invalid',
+            );
+        }
+        $response = ApiResponse::fromHttpResult($this->site->request('DELETE', $route, [
+            'force' => true,
+            'reassign' => $reassign,
+        ]));
+        if (! is_array($response->data)) {
+            throw new WordPressSdkException(
+                'WordPress returned invalid user deletion.',
+                sdkCode: 'wordpresssdk.response.invalid',
+            );
+        }
+        return UserDeletion::fromWordPress($response->data);
     }
 
     /** @param string|list<string>|null $fields

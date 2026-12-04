@@ -44,6 +44,44 @@ final class RestRootLocatorTest extends TestCase
         );
     }
 
+    public function testRelationListAndRelativeTargetResolveAgainstSiteUrl(): void
+    {
+        $http = new RecordingClient(new Response(200, [
+            'Link' => '</blog/wp-json/>; rel="alternate https://api.w.org/"',
+        ]));
+
+        self::assertSame(
+            'https://example.test/blog/wp-json/',
+            (new RestRootLocator($http))->locate('https://example.test/blog'),
+        );
+    }
+
+    public function testLinkWithoutRelationIsIgnored(): void
+    {
+        $http = new RecordingClient(new Response(200, [
+            'Link' => '<https://example.test/feed>; type="application/rss+xml", '
+                . '<https://example.test/wp-json/>; rel="https://api.w.org/"',
+        ]));
+
+        self::assertSame(
+            'https://example.test/wp-json/',
+            (new RestRootLocator($http))->locate('https://example.test'),
+        );
+    }
+
+    public function testCrossOriginAdvertisedTargetIsRejected(): void
+    {
+        $http = new RecordingClient(new Response(200, [
+            'Link' => '<https://other.test/wp-json/>; rel="https://api.w.org/"',
+        ]));
+        try {
+            (new RestRootLocator($http))->locate('https://example.test');
+            self::fail('Expected cross-origin discovery rejection.');
+        } catch (WordPressSdkException $error) {
+            self::assertSame('wordpresssdk.discovery.invalid', $error->errorCode());
+        }
+    }
+
     public function testMissingLinkRaisesDiscoveryError(): void
     {
         $http = new RecordingClient(new Response(200, ['Link' => '<https://example.test/feed>; rel="alternate"']));

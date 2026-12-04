@@ -36,7 +36,8 @@ final readonly class SiteConfig
         if ($discoveredRestRoot !== null && ! self::sameOrigin($this->siteUrl, $discoveredRestRoot)) {
             throw new InvalidArgumentException('The discovered REST root must use the site origin.');
         }
-        $this->restRoot = $discoveredRestRoot ?? $this->siteUrl . '/wp-json/';
+        $root = $discoveredRestRoot ?? $this->siteUrl . '/wp-json/';
+        $this->restRoot = str_contains($root, '?') ? $root : rtrim($root, '/') . '/';
     }
 
     public function withDiscoveredRestRoot(string $restRoot): self

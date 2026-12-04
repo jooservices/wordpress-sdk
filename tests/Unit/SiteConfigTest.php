@@ -57,6 +57,14 @@ final class SiteConfigTest extends TestCase
         self::assertSame('https://example.test/blog/wp-json/', $config->restRoot);
     }
 
+    public function testPathStyleRestRootWithoutTrailingSlashIsNormalized(): void
+    {
+        $config = (new SiteConfig('https://example.test'))
+            ->withDiscoveredRestRoot('https://example.test/wp-json');
+
+        self::assertSame('https://example.test/wp-json/', $config->restRoot);
+    }
+
     public function testCrossOriginRestRootIsRejectedBeforeCredentialsAreUsed(): void
     {
         $this->expectException(InvalidArgumentException::class);

@@ -16,7 +16,7 @@ For each release, `resources/wordpress/` contains:
 | `-abilities.json` | Authenticated Abilities REST listing | Core Ability names exposed to an administrator through REST. |
 | `-core-source.json` | Registered callbacks reflected inside the matching official WordPress archive | Core source file and line for REST callbacks, XML-RPC callbacks and Ability registration. |
 
-`tools/check-operation-ledger` proves that every advertised REST pair, XML-RPC method and Ability name has a source reference, and that `operation-ledger.csv` is the exact union across the three releases. `tools/check-core-source-map` reruns reflection in the live fixture and fails on source drift. The source location is the callback entry point, not proof that all behavior is implemented in the SDK.
+`tools/check-operation-ledger` proves that every advertised REST pair, XML-RPC method and Ability name has a source reference, and that `operation-ledger.csv` is the exact union across the three releases. Each row has a deterministic `owner_phase`: JOOWP-3 for WordPress REST and XML-RPC, JOOWP-4 for built-in Abilities names and their REST surface. A new or changed route inherits an owner only after its protocol/namespace is classified; the checker rejects ledger drift. Phase ownership is a delivery pointer, not evidence of implemented behavior. `tools/check-core-source-map` reruns reflection in the live fixture and fails on source drift. The source location is the callback entry point, not proof that all behavior is implemented in the SDK.
 
 | WordPress | REST route/method pairs | XML-RPC advertised | Core Abilities REST-exposed | Core source references |
 | --- | ---: | ---: | ---: | ---: |

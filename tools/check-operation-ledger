@@ -13,9 +13,18 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSIONS = ("7.1.5", "7.0.9", "6.9.12")
 LEDGER = ROOT / "resources/wordpress/operation-ledger.csv"
 FIELDS = (
-    "protocol", "operation", "registered_versions", "advertised_versions", "sdk_contract", "success_test",
+    "protocol", "operation", "registered_versions", "advertised_versions", "owner_phase", "sdk_contract", "success_test",
     "permission_test", "error_test", "live_site_test", "status",
 )
+
+
+def owner_phase(protocol: str, operation: str) -> str:
+    route = operation.split(" ", 1)[1] if protocol == "REST" else ""
+    if protocol == "Ability" or route == "/wp-abilities/v1" or route.startswith("/wp-abilities/v1/"):
+        return "JOOWP-4"
+    if protocol in ("REST", "XML-RPC"):
+        return "JOOWP-3"
+    raise ValueError(f"Unknown protocol for {operation}: {protocol}")
 
 
 def build() -> str:
@@ -93,6 +102,7 @@ def build() -> str:
             "operation": operation,
             "registered_versions": ";".join(v for v in VERSIONS if v in versions),
             "advertised_versions": ";".join(v for v in VERSIONS if v in advertised.get((protocol, operation), set())),
+            "owner_phase": owner_phase(protocol, operation),
             "sdk_contract": "",
             "success_test": "",
             "permission_test": "",
@@ -101,11 +111,11 @@ def build() -> str:
             "status": "unmapped",
         }
         prior = reviewed.get((protocol, operation), {})
-        for field in FIELDS[4:]:
+        for field in FIELDS[5:]:
             row[field] = prior.get(field, row[field])
         if row["status"] not in ("unmapped", "partial", "implemented", "unavailable"):
             raise ValueError(f"Invalid status for {protocol} {operation}")
-        if row["status"] in ("partial", "implemented") and not all(row[field] for field in FIELDS[4:9]):
+        if row["status"] in ("partial", "implemented") and not all(row[field] for field in FIELDS[5:10]):
             raise ValueError(f"Missing SDK contract or test evidence for {protocol} {operation}")
         writer.writerow(row)
     return output.getvalue()

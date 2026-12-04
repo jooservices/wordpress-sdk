@@ -8,6 +8,7 @@ use JOOservices\Client\Client\ClientBuilder;
 use JOOservices\Client\Resilience\RetryConfig;
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
 use JOOservices\WordPressSdk\Dto\HttpResult;
+use JOOservices\WordPressSdk\Discovery\DiscoveryClient;
 use JOOservices\WordPressSdk\Http\NoRedirectClientInterface;
 use JOOservices\WordPressSdk\Http\RequestExecutor;
 use JOOservices\WordPressSdk\Http\RestRootLocator;
@@ -52,6 +53,11 @@ final readonly class SiteClient
     public function request(string $method, string $route, array $query = [], ?array $body = null): HttpResult
     {
         return $this->executor->request($method, $route, $query, $body);
+    }
+
+    public function discovery(): DiscoveryClient
+    {
+        return new DiscoveryClient($this);
     }
 
     private static function defaultHttp(SiteConfig $config): ClientInterface

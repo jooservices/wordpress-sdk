@@ -297,6 +297,7 @@ cmd_test() {
   say "disposable-wordpress: package-consumer=ok"
   say "disposable-wordpress: sdk-http=ok"
   say "disposable-wordpress: sdk-auth=ok"
+  say "disposable-wordpress: sdk-discovery=ok"
 }
 
 cmd_down() {

@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
+use JOOservices\WordPressSdk\Discovery\AccessStatus;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\Security\ApplicationPassword;
 use JOOservices\WordPressSdk\SiteClient;
@@ -71,6 +72,22 @@ $admin = new SiteClient($config, credentials: new ApplicationPassword('joowp13_a
 $subscriber = new SiteClient($config, credentials: new ApplicationPassword('joowp13_subscriber', $credentials['subscriber']));
 $me = json_decode($admin->request('GET', 'wp/v2/users/me')->body, true, 512, JSON_THROW_ON_ERROR);
 requireConsumer(is_array($me) && ($me['slug'] ?? null) === 'joowp13_admin', 'authenticated read failed');
+$adminDiscovery = $admin->discovery();
+$subscriberDiscovery = $subscriber->discovery();
+$adminIndex = $adminDiscovery->index();
+$subscriberIndex = $subscriberDiscovery->index();
+requireConsumer($adminIndex->hasNamespace('wp/v2'), 'core namespace was not discovered');
+requireConsumer($adminIndex->hasRoute('wp/v2/posts'), 'posts route was not discovered');
+requireConsumer(!$adminIndex->hasRoute('joowp-missing/v1/items'), 'missing route was reported present');
+requireConsumer(in_array('POST', $adminIndex->advertisedMethods('wp/v2/posts'), true), 'advertised POST missing');
+requireConsumer($subscriberIndex->advertisedMethods('wp/v2/posts') === $adminIndex->advertisedMethods('wp/v2/posts'), 'WordPress index did not advertise the same methods');
+$options = $adminDiscovery->options('wp/v2/posts');
+requireConsumer(in_array('GET', $options->methods, true) && in_array('POST', $options->methods, true), 'OPTIONS methods missing');
+requireConsumer($options->schema !== [], 'OPTIONS schema missing');
+requireConsumer($adminDiscovery->capabilities()->allows('edit_posts') === true, 'administrator capability missing');
+requireConsumer($subscriberDiscovery->capabilities()->allows('edit_posts') === false, 'subscriber capability unexpectedly present');
+requireConsumer($adminDiscovery->probeRead('wp/v2/users/me') === AccessStatus::Allowed, 'administrator read probe failed');
+requireConsumer((new SiteClient($config))->discovery()->probeRead('wp/v2/users/me') === AccessStatus::Denied, 'anonymous read probe did not deny');
 $content = '<!-- wp:paragraph --><p>JOOWP-13 Tiếng Việt <strong>formatted</strong></p><!-- /wp:paragraph -->';
 $postId = null;
 try {
@@ -94,4 +111,4 @@ try {
         $admin->request('DELETE', 'wp/v2/posts/' . $postId, ['force' => true]);
     }
 }
-echo "consumer: SDK auth/read/write/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/read/write/format/cleanup passed via installed Composer package\n";

@@ -53,6 +53,23 @@ final class PageTest extends TestCase
         self::assertNull($empty->nextPage);
     }
 
+    public function testOffsetWindowIgnoresPageLinksButPreservesTotals(): void
+    {
+        $response = new ApiResponse(200, [['id' => 2]], [
+            'X-WP-Total' => ['2'],
+            'X-WP-TotalPages' => ['1'],
+            'Link' => ['<https://example.test/wp-json/wp/v2/tags?offset=0&page=1>; rel="prev"'],
+        ]);
+        $page = Page::fromOffsetResponse($response, ['offset' => 1]);
+        self::assertSame([['id' => 2]], $page->items);
+        self::assertSame(1, $page->number);
+        self::assertSame(2, $page->total);
+        self::assertSame(1, $page->totalPages);
+        self::assertNull($page->nextPage);
+        self::assertNull($page->previousPage);
+        self::assertSame(['offset' => 1], $page->filters);
+    }
+
     public function testMalformedCollectionAndMetadataAreRejected(): void
     {
         foreach (

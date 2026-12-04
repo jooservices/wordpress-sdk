@@ -18,7 +18,7 @@ $posts = $page->items;
 
 The package enforces PHP 8.5+ and provides a PHP 8.5/8.6 CI matrix for Composer validation, static analysis, code style, unit coverage, dependency audit and an independent Composer consumer smoke test.
 
-See [categories](docs/categories.md), [comments](docs/comments.md), [media attachments](docs/media.md), [typed posts and pages](docs/content-resources.md), [custom types and history](docs/custom-types-history.md), [REST operation contracts](docs/rest-contracts.md), [HTTP configuration and safety](docs/site-http.md), [authentication](docs/authentication.md), [discovery](docs/discovery.md), [response and pagination](docs/response-pagination.md) and [contributing guidance](docs/contributing.md) for development commands.
+See [categories](docs/categories.md), [tags](docs/tags.md), [comments](docs/comments.md), [media attachments](docs/media.md), [typed posts and pages](docs/content-resources.md), [custom types and history](docs/custom-types-history.md), [REST operation contracts](docs/rest-contracts.md), [HTTP configuration and safety](docs/site-http.md), [authentication](docs/authentication.md), [discovery](docs/discovery.md), [response and pagination](docs/response-pagination.md) and [contributing guidance](docs/contributing.md) for development commands.
 
 The [delivery plan](https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24805448/SDK+Delivery+Plan+and+Decisions) tracks the planned phases. The documentation here describes implemented behavior unless explicitly marked as planned.
 

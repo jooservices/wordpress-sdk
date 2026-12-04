@@ -39,6 +39,17 @@ final class Page extends Dto
         return new self($items, $number, $total, $totalPages, $next, $previous, $filters);
     }
 
+    /** Offset windows do not have page-number navigation, even when WordPress emits Link headers.
+     *  @param array<string, mixed> $filters
+     *  @return self<array<array-key, mixed>>
+     */
+    public static function fromOffsetResponse(ApiResponse $response, array $filters): self
+    {
+        $items = self::checkedItems($response);
+        [$total, $totalPages] = self::checkedTotals($response, 1, $items);
+        return new self($items, 1, $total, $totalPages, null, null, $filters);
+    }
+
     /** @return list<array<array-key, mixed>> */
     private static function checkedItems(ApiResponse $response): array
     {

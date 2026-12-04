@@ -45,10 +45,10 @@ Passwords and application passwords are generated into the env file with mode `0
 - A public read of that post returns 200.
 - The subscriber application password receives 403 for the same write.
 - Deleting the post makes the public read return 404.
-- A temporary Composer project installs `jooservices/wordpress-sdk` from this checkout and uses `SiteClient` with `ApplicationPassword` to authenticate, create a draft block post, read its raw content unchanged, verify subscriber 403 and missing/invalid credentials 401, then delete the draft.
+- A temporary Composer project installs `jooservices/wordpress-sdk` from this checkout and uses `SiteClient` with `ApplicationPassword` to authenticate, create two draft posts (one with formatted blocks), read stored and rendered formatting through `ApiResponse`/`RawRenderedField`, traverse exactly two filtered pages through `Paginator`, verify route/resource/validation errors and subscriber 403 plus missing/invalid credentials 401, then delete both drafts.
 - Cleanup leaves no container, volume or network for that Compose project.
 
-The fixture-level HTTP checks use direct requests to prove that WordPress and its seeded roles are ready. The independent Composer consumer then uses only the installed SDK package for authenticated read/write, permission failures and formatted-content round-trip. Credentials are copied into a private temporary file mounted for the consumer, not passed as command arguments or inherited environment variables. A green `make smoke` reports `sdk-http=ok` and `sdk-auth=ok` only after both layers pass.
+The fixture-level HTTP checks use direct requests to prove that WordPress and its seeded roles are ready. The independent Composer consumer then uses only the installed SDK package for authenticated read/write, permission failures and formatted-content round-trip. Credentials are copied into a private temporary file mounted for the consumer, not passed as command arguments or inherited environment variables. A green `make smoke` reports `sdk-http=ok`, `sdk-auth=ok` and `sdk-discovery=ok` only after both layers pass; the consumer output also confirms response, pagination and error behavior.
 
 ## Isolation
 
@@ -63,3 +63,5 @@ Set `WP_FIXTURE_PHP_IMAGE` to run Composer and the consumer checker in a PHP 8.5
 ## Verified local smoke runs
 
 On 2026-12-04, `make smoke` passed twice from clean state on WordPress 7.1.5: once with native PHP 8.5 and once with the PHP 8.5 consumer image. The same Docker consumer passed on WordPress 7.0.9 and 6.9.12. Every run verified SDK auth/read/write, 401/403 permission behavior, block-content formatting and cleanup with no Compose resources left behind. The CI matrix repeats this on fresh runners for each supported WordPress version.
+
+On 2026-12-05, the updated JOOWP-12 consumer passed on a fresh WordPress 7.1.5 disposable site, including two-page filtered pagination, formatted raw/rendered content and route/resource/validation errors. The project containers, volumes and network were removed. CI still needs to run the updated consumer against all three versions.

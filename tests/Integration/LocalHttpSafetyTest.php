@@ -24,7 +24,7 @@ final class LocalHttpSafetyTest extends TestCase
                 $site->request('POST', 'retry-post');
                 self::fail('POST must not retry.');
             } catch (WordPressSdkException $error) {
-                self::assertSame('wordpresssdk.http.failed', $error->errorCode());
+                self::assertSame('wordpresssdk.server.failed', $error->errorCode());
             }
             self::assertSame('1', file_get_contents($state . '/retry-post'));
             self::assertSame(302, $site->request('GET', 'redirect')->status);

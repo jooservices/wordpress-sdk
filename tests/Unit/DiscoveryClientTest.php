@@ -144,9 +144,9 @@ final class DiscoveryClientTest extends TestCase
 
     public function testAbsentAndForbiddenOptionsRemainExplicitHttpFailures(): void
     {
-        foreach ([404 => 'wordpresssdk.http.failed', 403 => 'wordpresssdk.auth.forbidden'] as $status => $code) {
+        foreach ([404 => 'wordpresssdk.route.unavailable', 403 => 'wordpresssdk.auth.forbidden'] as $status => $code) {
             $discovery = (new SiteClient('https://example.test', new DiscoverySequenceClient(
-                new Response($status, [], '{}'),
+                new Response($status, [], $status === 404 ? '{"code":"rest_no_route"}' : '{}'),
             )))->discovery();
             try {
                 $discovery->options('wp/v2/missing');
@@ -167,7 +167,7 @@ final class DiscoveryClientTest extends TestCase
             $discovery->capabilities();
             self::fail('Expected server failure.');
         } catch (WordPressSdkException $error) {
-            self::assertSame('wordpresssdk.http.failed', $error->errorCode());
+            self::assertSame('wordpresssdk.server.failed', $error->errorCode());
             self::assertSame(500, $error->getCode());
         }
     }

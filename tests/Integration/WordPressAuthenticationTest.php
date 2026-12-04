@@ -90,6 +90,12 @@ final class WordPressAuthenticationTest extends TestCase
             self::assertIsArray($profile->data);
             self::assertSame($userId, $profile->data['id']);
 
+            $adminPosts = $admin->discovery()->inspect('wp/v2/posts');
+            $subscriberPosts = $subscriber->discovery()->inspect('wp/v2/posts');
+            self::assertTrue($adminPosts->allows('POST'));
+            self::assertFalse($subscriberPosts->allows('POST'));
+            self::assertContains('POST', $subscriberPosts->registeredMethods);
+
             try {
                 $subscriber->request('POST', 'wp/v2/posts', body: ['title' => 'Must be forbidden']);
                 self::fail('Expected a capability failure.');

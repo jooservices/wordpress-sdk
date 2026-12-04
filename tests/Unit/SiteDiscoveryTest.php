@@ -9,12 +9,38 @@ use JOOservices\WordPressSdk\Discovery\SiteDiscovery;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\Http\RequestExecutor;
 use JOOservices\WordPressSdk\SiteClient;
+use JOOservices\WordPressSdk\Tests\Fixtures\QueueClient;
 use JOOservices\WordPressSdk\Tests\Fixtures\RecordingClient;
 use Nyholm\Psr7\Response;
 use PHPUnit\Framework\TestCase;
 
 final class SiteDiscoveryTest extends TestCase
 {
+    public function testDiscoveryReadsFreshRoutesAndPermissionsWithoutCrossSiteReuse(): void
+    {
+        $firstHttp = new QueueClient([
+            new Response(200, [], '{"namespaces":["one/v1"],"routes":{"/one/v1/items":{"methods":["GET"]}}}'),
+            new Response(200, [], '{"namespaces":["one/v1"],"routes":{"/one/v1/items":{"methods":["GET","POST"]}}}'),
+            new Response(200, ['Allow' => 'GET'], '{"endpoints":[{"methods":["GET","POST"]}]}'),
+            new Response(200, ['Allow' => 'GET, POST'], '{"endpoints":[{"methods":["GET","POST"]}]}'),
+        ]);
+        $secondHttp = new QueueClient([
+            new Response(200, [], '{"namespaces":["two/v1"],"routes":{"/two/v1/items":{"methods":["GET"]}}}'),
+        ]);
+        $first = (new SiteClient(new SiteConfig('https://first.test'), $firstHttp))->discovery();
+        $second = (new SiteClient(new SiteConfig('https://second.test'), $secondHttp))->discovery();
+
+        self::assertFalse($first->index()->hasRoute('two/v1/items'));
+        self::assertSame(['GET', 'POST'], $first->index()->methods('one/v1/items'));
+        self::assertTrue($second->index()->hasRoute('two/v1/items'));
+        self::assertFalse($first->inspect('one/v1/items')->allows('POST'));
+        self::assertTrue($first->inspect('one/v1/items')->allows('POST'));
+        self::assertCount(4, $firstHttp->requests);
+        self::assertCount(1, $secondHttp->requests);
+        self::assertSame('first.test', $firstHttp->requests[0]->getUri()->getHost());
+        self::assertSame('second.test', $secondHttp->requests[0]->getUri()->getHost());
+    }
+
     public function testIndexListsNamespacesRoutesAndMethods(): void
     {
         $http = new RecordingClient(new Response(200, [], json_encode([

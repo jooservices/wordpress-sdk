@@ -70,7 +70,7 @@ final class MediaClientTest extends TestCase
         self::assertSame('https://example.test/wp-json/wp/v2/media/5/edit', (string) $http->requests[7]->getUri());
         self::assertSame(5, $media->postProcess(5)->id);
         self::assertSame('{"action":"create-image-subsizes"}', (string) $http->requests[8]->getBody());
-        self::assertSame(5, $media->delete(5)->previous->id);
+        self::assertSame(5, $media->delete(5)->record->id);
         self::assertSame('force=1', $http->requests[9]->getUri()->getQuery());
     }
 
@@ -78,7 +78,7 @@ final class MediaClientTest extends TestCase
     {
         $http = new QueueClient([
             self::record(201, 8),
-            new Response(200, [], '{"deleted":true,"previous":{"id":8}}'),
+            new Response(200, [], '{"id":8,"type":"attachment","status":"trash"}'),
         ]);
         $media = (new SiteClient(new SiteConfig('https://example.test'), $http))->media();
         self::assertSame(8, $media->uploads()->uploadBytes("A\x00B", 'a.png', 'image/png', multipart: true)->id);
@@ -87,7 +87,9 @@ final class MediaClientTest extends TestCase
             'multipart/form-data; boundary=joowp-',
             $http->requests[0]->getHeaderLine('Content-Type'),
         );
-        self::assertSame(8, $media->delete(8, force: false)->previous->id);
+        $trashed = $media->delete(8, force: false);
+        self::assertFalse($trashed->permanent);
+        self::assertSame(8, $trashed->record->id);
         self::assertSame('', $http->requests[1]->getUri()->getQuery());
     }
 
@@ -148,6 +150,24 @@ final class MediaClientTest extends TestCase
             self::assertSame('wordpresssdk.auth.forbidden', $error->errorCode());
             self::assertSame(19, $error->getContext()['attachment_id'] ?? null);
         }
+    }
+
+    public function testBodyIdMustMatchItemRouteBeforeUpdateOrEdit(): void
+    {
+        $http = new QueueClient([self::record(200, 5), self::record(200, 5)]);
+        $media = (new SiteClient(new SiteConfig('https://example.test'), $http))->media();
+        $conflict = new MediaWrite(additional: ['id' => 6]);
+        foreach (['update', 'replace', 'patch'] as $method) {
+            $this->assertSdkError(static fn() => $media->{$method}(5, $conflict), 'wordpresssdk.request.invalid');
+        }
+        $this->assertSdkError(
+            static fn() => $media->edit(5, ['id' => 6, 'rotation' => 90]),
+            'wordpresssdk.request.invalid',
+        );
+        self::assertCount(0, $http->requests);
+        self::assertSame(5, $media->update(5, new MediaWrite(additional: ['id' => 5]))->id);
+        self::assertSame(5, $media->edit(5, ['id' => 5, 'rotation' => 90])->id);
+        self::assertCount(2, $http->requests);
     }
 
     public function testItemGetProjectionRetainsIdForStringAndArrayFields(): void

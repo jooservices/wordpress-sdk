@@ -88,8 +88,10 @@ final class MediaDtoTest extends TestCase
             'description' => 'Description', 'meta' => ['license' => 'MIT'],
         ], $write->toBody());
         self::assertSame([], (new MediaWrite())->toBody());
+        self::assertSame(['title' => ''], (new MediaWrite(title: ['raw' => '']))->toBody());
+        self::assertSame(['title' => '0'], (new MediaWrite(title: ['raw' => '0']))->toBody());
         self::assertSame([
-            'title' => ['raw' => 'Raw title'],
+            'title' => 'Raw title',
             'caption' => ['raw' => 'Raw caption'],
             'description' => ['raw' => 'Raw description'],
         ], (new MediaWrite(
@@ -109,8 +111,11 @@ final class MediaDtoTest extends TestCase
             'wordpresssdk.request.invalid',
         );
         $deletion = MediaDeletion::fromWordPress(['deleted' => true, 'previous' => ['id' => 5]]);
-        self::assertTrue($deletion->deleted);
-        self::assertSame(5, $deletion->previous->id);
+        self::assertTrue($deletion->permanent);
+        self::assertSame(5, $deletion->record->id);
+        $trashed = MediaDeletion::fromWordPress(['id' => 6, 'type' => 'attachment', 'status' => 'trash']);
+        self::assertFalse($trashed->permanent);
+        self::assertSame('trash', $trashed->record->status);
     }
 
     private function assertSdkError(callable $action, string $expected): void

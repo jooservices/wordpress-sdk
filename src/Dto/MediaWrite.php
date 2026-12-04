@@ -47,6 +47,9 @@ final class MediaWrite extends Dto
             if ($value !== null) {
                 if (is_array($value)) {
                     self::assertRawField($value);
+                    if ($name === 'title') {
+                        $value = $value['raw'];
+                    }
                 }
                 $data[$name] = $value;
             }

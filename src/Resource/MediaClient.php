@@ -92,6 +92,7 @@ final readonly class MediaClient
     /** @param array<string, mixed> $edits */
     public function edit(int $id, array $edits): MediaRecord
     {
+        self::validateBodyId($id, $edits);
         $result = $this->site->request('POST', self::item($id) . '/edit', body: $edits);
         return self::record(ApiResponse::fromHttpResult($result));
     }
@@ -107,8 +108,21 @@ final readonly class MediaClient
 
     private function write(string $method, int $id, MediaWrite $write): MediaRecord
     {
-        $result = $this->site->request($method, self::item($id), body: $write->toBody());
+        $body = $write->toBody();
+        self::validateBodyId($id, $body);
+        $result = $this->site->request($method, self::item($id), body: $body);
         return self::record(ApiResponse::fromHttpResult($result));
+    }
+
+    /** @param array<string, mixed> $body */
+    private static function validateBodyId(int $id, array $body): void
+    {
+        if (array_key_exists('id', $body) && $body['id'] !== $id) {
+            throw new WordPressSdkException(
+                'Media body ID conflicts with the route ID.',
+                sdkCode: 'wordpresssdk.request.invalid',
+            );
+        }
     }
 
     private static function item(int $id): string

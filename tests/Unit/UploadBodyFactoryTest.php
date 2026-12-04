@@ -8,6 +8,8 @@ use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\Http\UploadBodyFactory;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use PHPUnit\Framework\TestCase;
+use Psr\Http\Message\StreamFactoryInterface;
+use Psr\Http\Message\StreamInterface;
 
 final class UploadBodyFactoryTest extends TestCase
 {
@@ -34,6 +36,64 @@ final class UploadBodyFactoryTest extends TestCase
             (string) $body,
         );
         self::assertSame(0, $source->tell());
+    }
+
+    public function testPartialDestinationWritesAreCompletedForBodyAndMultipartFraming(): void
+    {
+        $written = '';
+        $body = $this->createMock(StreamInterface::class);
+        $body->method('write')->willReturnCallback(static function (string $data) use (&$written): int {
+            $count = min(2, strlen($data));
+            $written .= substr($data, 0, $count);
+            return $count;
+        });
+        $body->expects(self::once())->method('rewind');
+        $factory = $this->createMock(StreamFactoryInterface::class);
+        $factory->expects(self::once())->method('createStreamFromFile')
+            ->with('php://temp/maxmemory:2097152', 'w+')->willReturn($body);
+        [$result, $boundary] = (new UploadBodyFactory($factory))->build(
+            (new Psr17Factory())->createStream('ABC'),
+            'a.png',
+            'image/png',
+            true,
+        );
+        self::assertSame($body, $result);
+        self::assertSame(
+            '--' . $boundary . "\r\n"
+            . 'Content-Disposition: form-data; name="file"; filename="a.png"' . "\r\n"
+            . 'Content-Type: image/png' . "\r\n\r\nABC\r\n--" . $boundary . "--\r\n",
+            $written,
+        );
+    }
+
+    public function testZeroDestinationProgressClosesBodyAndRestoresSourceCursor(): void
+    {
+        $body = $this->createMock(StreamInterface::class);
+        $body->method('write')->willReturn(0);
+        $body->expects(self::once())->method('close');
+        $factory = $this->createMock(StreamFactoryInterface::class);
+        $factory->expects(self::once())->method('createStreamFromFile')
+            ->with('php://temp/maxmemory:2097152', 'w+')->willReturn($body);
+        $source = (new Psr17Factory())->createStream('prefix-DATA');
+        $source->seek(7);
+        $this->assertSdkError(
+            static fn() => (new UploadBodyFactory($factory))->build($source, 'a.png', 'image/png', false),
+            'wordpresssdk.upload.streamfailed',
+        );
+        self::assertSame(7, $source->tell());
+    }
+
+    public function testTemporaryBodySpillsBeyondMemoryThresholdWithoutTruncation(): void
+    {
+        $bytes = str_repeat('x', 2097153);
+        [$body] = (new UploadBodyFactory())->build(
+            (new Psr17Factory())->createStream($bytes),
+            'large.png',
+            'image/png',
+            false,
+        );
+        self::assertSame(strlen($bytes), $body->getSize());
+        self::assertSame($bytes, (string) $body);
     }
 
     public function testUnexpectedEmptyReadBeforeEofDoesNotUploadTruncatedFile(): void

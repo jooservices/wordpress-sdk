@@ -383,6 +383,13 @@ try {
             $readBack = independentContentRead($url, 'joowp13_admin', $credentials['admin'], 'media', $uploaded->id);
             requireConsumer(($readBack['alt_text'] ?? null) === $alt, 'media update not persisted');
         }
+        foreach (['0', ''] as $title) {
+            $media->update($uploaded->id, new MediaWrite(title: ['raw' => $title]));
+            $titleRead = independentContentRead(
+                $url, 'joowp13_admin', $credentials['admin'], 'media', $uploaded->id, ['context' => 'edit'],
+            );
+            requireConsumer(($titleRead['title']['raw'] ?? null) === $title, 'raw media title did not persist');
+        }
         if ($urlUploadAdvertised && ! $multipart) {
             $path = parse_url($uploaded->sourceUrl, PHP_URL_PATH);
             requireConsumer(is_string($path) && str_starts_with($path, '/wp-content/uploads/'), 'media source path invalid');
@@ -418,7 +425,7 @@ try {
         requireConsumer($edited->id !== $uploaded->id && is_string($edited->sourceUrl), 'media edit failed');
         requireConsumer(independentPublicHtml($url, $edited->sourceUrl) !== $image, 'media edit did not change public bytes');
         foreach ([$edited->id, $uploaded->id] as $id) {
-            requireConsumer($media->delete($id)->previous->id === $id, 'media delete failed');
+            requireConsumer($media->delete($id)->record->id === $id, 'media delete failed');
             independentContentRead($url, 'joowp13_admin', $credentials['admin'], 'media', $id, expectedStatus: 404);
             $mediaIds = array_values(array_diff($mediaIds, [$id]));
         }

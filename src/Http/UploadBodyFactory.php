@@ -6,13 +6,14 @@ namespace JOOservices\WordPressSdk\Http;
 
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use Nyholm\Psr7\Factory\Psr17Factory;
+use Psr\Http\Message\StreamFactoryInterface;
 use Psr\Http\Message\StreamInterface;
 use Throwable;
 
 /** Copies one caller stream into an owned, seekable request body. */
 final readonly class UploadBodyFactory
 {
-    public function __construct(private Psr17Factory $streams = new Psr17Factory())
+    public function __construct(private StreamFactoryInterface $streams = new Psr17Factory())
     {
     }
 
@@ -30,11 +31,11 @@ final readonly class UploadBodyFactory
 
         try {
             if ($multipart) {
-                $body->write(self::multipartStart($boundary, $filename, $mimeType));
+                self::writeAll($body, self::multipartStart($boundary, $filename, $mimeType));
             }
             self::copySource($source, $body, $maxBytes);
             if ($multipart) {
-                $body->write("\r\n--" . $boundary . "--\r\n");
+                self::writeAll($body, "\r\n--" . $boundary . "--\r\n");
             }
             $body->rewind();
 
@@ -42,6 +43,22 @@ final readonly class UploadBodyFactory
         } catch (Throwable $error) {
             $body->close();
             throw $error;
+        }
+    }
+
+    private static function writeAll(StreamInterface $body, string $data): void
+    {
+        $offset = 0;
+        $length = strlen($data);
+        while ($offset < $length) {
+            $written = $body->write(substr($data, $offset));
+            if ($written < 1 || $written > $length - $offset) {
+                throw new WordPressSdkException(
+                    'Upload body could not be written completely.',
+                    sdkCode: 'wordpresssdk.upload.streamfailed',
+                );
+            }
+            $offset += $written;
         }
     }
 
@@ -75,7 +92,7 @@ final readonly class UploadBodyFactory
                         sdkCode: 'wordpresssdk.upload.toolarge',
                     );
                 }
-                $body->write($chunk);
+                self::writeAll($body, $chunk);
             } while (! $source->eof());
         } finally {
             if ($position !== null) {

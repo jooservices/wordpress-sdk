@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, master]
+  push:
+    branches: [develop]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sdk-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: PHP ${{ matrix.php }} package foundation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.5', '8.6']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build PHP test image
+        run: docker build --build-arg PHP_VERSION=${{ matrix.php }} --file docker/php/Dockerfile --tag joowp-sdk-php .
+
+      - name: Install Composer dependencies
+        run: docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/app" --workdir /app joowp-sdk-php composer install --no-interaction --prefer-dist --no-progress
+
+      - name: Validate, lint, test and install as raw-PHP consumer
+        env:
+          SDK_PHP_VERSION: ${{ matrix.php }}
+        run: |
+          if [ "$SDK_PHP_VERSION" = '8.5' ]; then
+            targets=(verify)
+          else
+            targets=(precheck consumer-smoke audit)
+          fi
+          docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/app" --workdir /app joowp-sdk-php make "${targets[@]}"

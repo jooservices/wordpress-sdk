@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+package_dir="$PWD"
+consumer_dir="$(mktemp -d /tmp/joowp-sdk-consumer.XXXXXX)"
+trap 'rm -rf "$consumer_dir"' EXIT
+
+python3 - "$package_dir" "$consumer_dir/composer.json" <<'PY'
+import json
+import sys
+
+package_dir, output = sys.argv[1:]
+config = {
+    "name": "joowp/sdk-consumer-smoke",
+    "type": "project",
+    "require": {"jooservices/wordpress-sdk": "dev-main"},
+    "repositories": [{"type": "path", "url": package_dir, "options": {"versions": {"jooservices/wordpress-sdk": "dev-main"}}}],
+    "minimum-stability": "dev",
+    "prefer-stable": True,
+}
+with open(output, "w", encoding="utf-8") as stream:
+    json.dump(config, stream)
+PY
+
+COMPOSER_CACHE_DIR="${COMPOSER_CACHE_DIR:-/tmp/joowp-composer-cache}" composer install \
+  --working-dir="$consumer_dir" --no-interaction --prefer-dist --no-progress --quiet
+php -r 'require $argv[1]; $client = new JOOservices\WordPressSdk\SiteClient("https://example.test"); if ($client->siteUrl !== "https://example.test") { exit(1); }' \
+  "$consumer_dir/vendor/autoload.php"
+echo 'Independent raw-PHP Composer consumer autoload: OK'

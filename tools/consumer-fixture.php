@@ -37,6 +37,8 @@ require __DIR__ . '/media-create-fixture.php';
 require __DIR__ . '/media-update-fixture.php';
 require __DIR__ . '/media-list-fixture.php';
 require __DIR__ . '/media-edit-fixture.php';
+require __DIR__ . '/comments-fixture.php';
+require __DIR__ . '/comments-arguments-fixture.php';
 $installedPath = dirname($autoload) . '/composer/installed.json';
 $payload = json_decode((string) file_get_contents($installedPath), true, 512, JSON_THROW_ON_ERROR);
 $packages = is_array($payload) && array_is_list($payload) ? $payload : (is_array($payload) ? ($payload['packages'] ?? []) : []);
@@ -84,7 +86,7 @@ function independentContentRead(
     array $query = [],
     int $expectedStatus = 200,
 ): array {
-    if (in_array($resource, ['posts', 'pages', 'media'], true)) {
+    if (in_array($resource, ['posts', 'pages', 'media', 'comments'], true)) {
         $route = 'wp/v2/' . $resource;
     } elseif (preg_match('~^sdk/v1/library-items(?:/[1-9][0-9]*/(?:revisions|autosaves))?$~D', $resource) === 1) {
         $route = $resource;
@@ -434,6 +436,7 @@ try {
     verifyMediaUpdateArguments($admin, $url, $credentials['admin'], $image, $postId, $mediaIds);
     verifyMediaCollectionFilters($admin, $url, $credentials['admin'], $image, $postId, $mediaIds);
     verifyMediaEditArguments($admin, $url, $credentials['admin'], $image, $postId, $mediaIds);
+    verifyCommentResources($admin, $subscriber, $url, $credentials['admin'], $stockId);
     try {
         $media->uploads()->uploadBytes('large', 'joowp17-large.txt', 'text/plain', maxBytes: 2);
         throw new RuntimeException('consumer: oversized upload succeeded');
@@ -498,4 +501,4 @@ try {
         $admin->request('DELETE', 'wp/v2/posts/' . $postId, ['force' => true]);
     }
 }
-echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages and custom type/history/media CRUD/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/format/cleanup passed via installed Composer package\n";

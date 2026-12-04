@@ -24,6 +24,28 @@
         "POST /wp/v2/media/(?P<id>[\\d]+)/post-process",
         "PUT /wp/v2/media/(?P<id>[\\d]+)"
       ]
+    },
+    {
+      "ticket": "JOOWP-18",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/comments.md",
+      "evidence": [
+        "tests/Unit/CommentDtoTest.php",
+        "tests/Unit/CommentsClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/comments-fixture.php",
+        "tools/comments-arguments-fixture.php"
+      ],
+      "operations": [
+        "DELETE /wp/v2/comments/(?P<id>[\\d]+)",
+        "GET /wp/v2/comments",
+        "GET /wp/v2/comments/(?P<id>[\\d]+)",
+        "PATCH /wp/v2/comments/(?P<id>[\\d]+)",
+        "POST /wp/v2/comments",
+        "POST /wp/v2/comments/(?P<id>[\\d]+)",
+        "PUT /wp/v2/comments/(?P<id>[\\d]+)"
+      ]
     }
   ]
 }

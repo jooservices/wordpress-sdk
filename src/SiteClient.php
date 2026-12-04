@@ -22,6 +22,7 @@ use InvalidArgumentException;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\StreamInterface;
 use JOOservices\WordPressSdk\Resource\MediaClient;
+use JOOservices\WordPressSdk\Resource\CommentsClient;
 
 final readonly class SiteClient
 {
@@ -72,6 +73,11 @@ final readonly class SiteClient
     public function paginate(string $route, array $filters = []): Paginator
     {
         return new Paginator($this, $route, $filters);
+    }
+
+    public function comments(): CommentsClient
+    {
+        return new CommentsClient($this);
     }
 
     public function media(): MediaClient

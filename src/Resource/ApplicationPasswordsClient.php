@@ -1,0 +1,74 @@
+<?php
+
+declare(strict_types=1);
+
+namespace JOOservices\WordPressSdk\Resource;
+
+use JOOservices\WordPressSdk\Dto\ApiResponse;
+use JOOservices\WordPressSdk\Dto\ApplicationPasswordCollection;
+use JOOservices\WordPressSdk\Dto\ApplicationPasswordRecord;
+use JOOservices\WordPressSdk\Exception\WordPressSdkException;
+use JOOservices\WordPressSdk\SiteClient;
+
+/** Read-only metadata API for one WordPress user's Application Passwords. */
+final readonly class ApplicationPasswordsClient
+{
+    private string $route;
+
+    public function __construct(private SiteClient $site, int|string $user = 'me')
+    {
+        if ($user !== 'me' && (! is_int($user) || $user < 1)) {
+            throw new WordPressSdkException(
+                'Application Password user must be me or a positive ID.',
+                sdkCode: 'wordpresssdk.request.invalid',
+            );
+        }
+        $this->route = 'wp/v2/users/' . $user . '/application-passwords';
+    }
+
+    public function list(string $context = 'view'): ApplicationPasswordCollection
+    {
+        $data = $this->site->read($this->route, ['context' => $context])->data;
+        if (! is_array($data)) {
+            throw self::invalid();
+        }
+        return ApplicationPasswordCollection::fromWordPress($data);
+    }
+
+    public function get(string $uuid, string $context = 'view'): ApplicationPasswordRecord
+    {
+        return self::record($this->site->read($this->route . '/' . self::uuid($uuid), ['context' => $context]));
+    }
+
+    public function introspect(string $context = 'view'): ApplicationPasswordRecord
+    {
+        return self::record($this->site->read($this->route . '/introspect', ['context' => $context]));
+    }
+
+    private static function uuid(string $uuid): string
+    {
+        if (preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iD', $uuid) !== 1) {
+            throw new WordPressSdkException(
+                'Application Password UUID is invalid.',
+                sdkCode: 'wordpresssdk.request.invalid',
+            );
+        }
+        return $uuid;
+    }
+
+    private static function record(ApiResponse $response): ApplicationPasswordRecord
+    {
+        if (! is_array($response->data) || ($response->data !== [] && array_is_list($response->data))) {
+            throw self::invalid();
+        }
+        return ApplicationPasswordRecord::fromWordPress($response->data);
+    }
+
+    private static function invalid(): WordPressSdkException
+    {
+        return new WordPressSdkException(
+            'WordPress returned invalid Application Password metadata.',
+            sdkCode: 'wordpresssdk.response.invalid',
+        );
+    }
+}

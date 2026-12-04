@@ -146,6 +146,23 @@
         "PUT /wp/v2/users/(?P<id>[\\d]+)",
         "PUT /wp/v2/users/me"
       ]
+    },
+    {
+      "ticket": "JOOWP-148",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/application-passwords.md",
+      "evidence": [
+        "tests/Unit/ApplicationPasswordRecordTest.php",
+        "tests/Unit/ApplicationPasswordsClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/application-passwords-read-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords",
+        "GET /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/(?P<uuid>[\\w\\-]+)",
+        "GET /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/introspect"
+      ]
     }
   ]
 }

@@ -30,6 +30,7 @@ use JOOservices\WordPressSdk\Resource\PostTypesClient;
 use JOOservices\WordPressSdk\Resource\StatusesClient;
 use JOOservices\WordPressSdk\Resource\TaxonomyTermsClient;
 use JOOservices\WordPressSdk\Resource\UsersClient;
+use JOOservices\WordPressSdk\Resource\ApplicationPasswordsClient;
 
 final readonly class SiteClient
 {
@@ -94,6 +95,11 @@ final readonly class SiteClient
     public function users(): UsersClient
     {
         return new UsersClient($this);
+    }
+
+    public function applicationPasswords(int|string $user = 'me'): ApplicationPasswordsClient
+    {
+        return new ApplicationPasswordsClient($this, $user);
     }
 
     public function categories(): CategoriesClient

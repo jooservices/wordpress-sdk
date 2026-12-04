@@ -1,4 +1,4 @@
-.PHONY: precheck verify validate test test-tools lint test-coverage coverage-check audit consumer-smoke
+.PHONY: precheck verify validate test test-tools test-http-safety lint test-coverage coverage-check audit consumer-smoke
 
 precheck: validate lint test test-tools
 
@@ -15,6 +15,9 @@ test:
 
 test-tools:
 	PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests/Tools -p 'test_*.py'
+
+test-http-safety:
+	vendor/bin/phpunit --testsuite Integration --filter LocalHttpSafetyTest --no-coverage
 
 test-coverage:
 	composer test:coverage

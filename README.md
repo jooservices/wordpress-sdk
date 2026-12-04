@@ -2,7 +2,7 @@
 
 Standalone PHP 8.5+ Composer package for applications that will talk to WordPress through its APIs. It has no runtime dependency on WordPress or its database. The project is developed under [JOOWP-1](https://jooservices.atlassian.net/browse/JOOWP-1) and is licensed under MIT.
 
-This first package ticket, [JOOWP-7](https://jooservices.atlassian.net/browse/JOOWP-7), establishes Composer metadata, PSR-4 loading, the minimal `SiteClient` entry point and CI quality gates. HTTP requests, authentication, DTOs and resource APIs belong to later tickets; this package cannot call WordPress yet.
+The package foundation is tracked in [JOOWP-7](https://jooservices.atlassian.net/browse/JOOWP-7). JOOWP-9 adds public, unauthenticated REST request execution through `SiteClient`; authentication, typed resource APIs and detailed response/error mapping belong to later tickets.
 
 ```bash
 composer require jooservices/wordpress-sdk
@@ -12,11 +12,13 @@ composer require jooservices/wordpress-sdk
 use JOOservices\WordPressSdk\SiteClient;
 
 $client = new SiteClient('https://example.com');
+$result = $client->request('GET', 'wp/v2/posts', ['per_page' => 1]);
+$posts = json_decode($result->body, true, 512, JSON_THROW_ON_ERROR);
 ```
 
 The package enforces PHP 8.5+ and provides a PHP 8.5/8.6 CI matrix for Composer validation, static analysis, code style, unit coverage, dependency audit and an independent Composer consumer smoke test.
 
-See [contributing guidance](docs/contributing.md) for development commands.
+See [HTTP configuration and safety](docs/site-http.md) and [contributing guidance](docs/contributing.md) for development commands.
 
 The [delivery plan](https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24805448/SDK+Delivery+Plan+and+Decisions) tracks the planned phases. The documentation here describes implemented behavior unless explicitly marked as planned.
 

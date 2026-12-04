@@ -56,6 +56,31 @@ final class RequestExecutorTest extends TestCase
         }
     }
 
+    public function testUploadFailuresHaveStableCategoriesWithoutLeakingWordPressMessages(): void
+    {
+        foreach (
+            [
+                [413, null, 'wordpresssdk.upload.toolarge'],
+                [400, 'rest_upload_file_too_big', 'wordpresssdk.upload.toolarge'],
+                [400, 'rest_upload_image_type_not_supported', 'wordpresssdk.upload.unsupported'],
+                [500, 'rest_upload_sideload_error', 'wordpresssdk.upload.rejected'],
+                [400, 'rest_upload_limited_space', 'wordpresssdk.upload.quota'],
+                [400, 'rest_upload_user_quota_exceeded', 'wordpresssdk.upload.quota'],
+            ] as [$status, $wpCode, $expected]
+        ) {
+            $body = json_encode(['code' => $wpCode, 'message' => 'private upload detail'], JSON_THROW_ON_ERROR);
+            $http = new RecordingClient(new Response($status, [], $body));
+            try {
+                (new RequestExecutor('https://example.test/wp-json/', $http))->request('POST', 'wp/v2/media');
+                self::fail('Expected an upload exception.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame($expected, $error->errorCode());
+                self::assertSame($wpCode, $error->getContext()['wp_code'] ?? null);
+                self::assertStringNotContainsString('private upload detail', $error->getMessage());
+            }
+        }
+    }
+
     public function testInvalidResponseJsonFailsClearly(): void
     {
         $http = new RecordingClient(new Response(200, [], '<html>error</html>'));

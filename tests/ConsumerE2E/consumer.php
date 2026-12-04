@@ -7,6 +7,7 @@ require __DIR__ . '/IndependentVerifier.php';
 
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
 use JOOservices\WordPressSdk\Dto\ContentWrite;
+use JOOservices\WordPressSdk\Dto\MediaWrite;
 use JOOservices\WordPressSdk\Dto\RawRenderedField;
 use JOOservices\WordPressSdk\SiteClient;
 use JOOservices\WordPressSdk\Tests\ConsumerE2E\IndependentVerifier;
@@ -36,6 +37,7 @@ $postId = null;
 $typedIds = [];
 $bookId = null;
 $customPluginActive = false;
+$mediaIds = [];
 
 try {
     $created = $sdk->request('POST', 'wp/v2/posts', body: [
@@ -249,8 +251,73 @@ try {
         throw new RuntimeException('Consumer could not verify custom type revision deletion.');
     }
 
-    echo "Consumer package install, typed CRUD, history, custom type, independent REST and public view: OK\n";
+    $image = base64_decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAoAAAAUCAIAAAA7jDsBAAAACXBIWXMAAA7EAAAOxAGVKw4b'
+        . 'AAAAGElEQVQokWPUSDnBgBsw4ZEblR6VJkkaAGcxAXyKGCIiAAAAAElFTkSuQmCC',
+        true,
+    );
+    foreach ([false, true] as $multipart) {
+        $attachment = $sdk->media()->uploads()->uploadBytes(
+            $image,
+            $marker . ($multipart ? '-multipart' : '-binary') . '.png',
+            'image/png',
+            new MediaWrite(altText: 'Consumer image', post: $postId),
+            multipart: $multipart,
+        );
+        $mediaIds[] = $attachment->id;
+        if ($attachment->mimeType !== 'image/png' || ! is_string($attachment->sourceUrl)) {
+            throw new RuntimeException('Installed SDK did not return typed media metadata.');
+        }
+        $independentMedia = IndependentVerifier::readResource(
+            $siteUrl,
+            $user,
+            $password,
+            'media',
+            $attachment->id,
+        );
+        if (
+            ($independentMedia['alt_text'] ?? null) !== 'Consumer image'
+            || ($independentMedia['post'] ?? null) !== $postId
+            || IndependentVerifier::readPublicHtml($siteUrl, $attachment->sourceUrl) !== $image
+        ) {
+            throw new RuntimeException('Independent media metadata or asset differs from SDK upload.');
+        }
+        $sdk->media()->update($attachment->id, new MediaWrite(altText: 'Updated consumer image'));
+        $updatedMedia = IndependentVerifier::readResource(
+            $siteUrl,
+            $user,
+            $password,
+            'media',
+            $attachment->id,
+        );
+        if (($updatedMedia['alt_text'] ?? null) !== 'Updated consumer image') {
+            throw new RuntimeException('Independent media read lost the updated alt text.');
+        }
+        if ($sdk->media()->postProcess($attachment->id)->id !== $attachment->id) {
+            throw new RuntimeException('Installed SDK did not post-process the image.');
+        }
+        $edited = $sdk->media()->edit($attachment->id, ['src' => $attachment->sourceUrl, 'rotation' => 90]);
+        $mediaIds[] = $edited->id;
+        if (! is_string($edited->sourceUrl) || $edited->id === $attachment->id) {
+            throw new RuntimeException('Installed SDK did not edit the image.');
+        }
+        if (IndependentVerifier::readPublicHtml($siteUrl, $edited->sourceUrl) === $image) {
+            throw new RuntimeException('Independent asset read did not find the edited image.');
+        }
+        foreach ([$edited->id, $attachment->id] as $id) {
+            $sdk->media()->delete($id);
+            if (IndependentVerifier::resourceStatus($siteUrl, $user, $password, 'media', $id) !== 404) {
+                throw new RuntimeException('Independent REST still finds deleted media.');
+            }
+            $mediaIds = array_values(array_diff($mediaIds, [$id]));
+        }
+    }
+
+    echo "Consumer package install, typed CRUD, history, media, independent REST and public view: OK\n";
 } finally {
+    foreach (array_reverse($mediaIds) as $id) {
+        $sdk->media()->delete($id);
+    }
     if (is_int($bookId)) {
         $sdk->postType('sdk_book')->delete($bookId, force: true);
     }

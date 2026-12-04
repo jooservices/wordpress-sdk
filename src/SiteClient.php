@@ -11,6 +11,7 @@ use JOOservices\WordPressSdk\Dto\RestResponse;
 use JOOservices\WordPressSdk\Http\RequestExecutor;
 use JOOservices\WordPressSdk\Http\RestRootLocator;
 use JOOservices\WordPressSdk\Pagination\Paginator;
+use JOOservices\WordPressSdk\Resource\MediaClient;
 use JOOservices\WordPressSdk\Resource\PagesClient;
 use JOOservices\WordPressSdk\Resource\PostsClient;
 use JOOservices\WordPressSdk\Resource\PostTypeClient;
@@ -78,5 +79,10 @@ final readonly class SiteClient
     public function postType(string $slug): PostTypeClient
     {
         return new PostTypeClient($this->executor, $this->discovery()->postType($slug));
+    }
+
+    public function media(): MediaClient
+    {
+        return new MediaClient($this->executor);
     }
 }

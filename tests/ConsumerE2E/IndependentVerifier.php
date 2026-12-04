@@ -196,7 +196,7 @@ final class IndependentVerifier
 
     private static function assertContentResource(string $resource): void
     {
-        if (! in_array($resource, ['posts', 'pages'], true)) {
+        if (! in_array($resource, ['posts', 'pages', 'media'], true)) {
             throw new RuntimeException('Unsupported independent verifier resource.');
         }
     }

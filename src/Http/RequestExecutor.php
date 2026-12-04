@@ -10,7 +10,9 @@ use JsonException;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Psr\Http\Client\ClientExceptionInterface;
 use Psr\Http\Client\ClientInterface;
+use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
+use Psr\Http\Message\StreamInterface;
 
 final readonly class RequestExecutor
 {
@@ -27,14 +29,7 @@ final readonly class RequestExecutor
      */
     public function request(string $method, string $route, array $query = [], ?array $body = null): RestResponse
     {
-        if (
-            $route !== '' && (
-                ! preg_match('~^[a-zA-Z0-9_./-]+$~', $route)
-                || str_contains($route, '..') || str_starts_with($route, '/')
-            )
-        ) {
-            throw new WordPressSdkException('Invalid REST route.', sdkCode: 'wordpresssdk.route.invalid');
-        }
+        self::assertRoute($route);
 
         $request = $this->factory->createRequest(strtoupper($method), $this->uri($route, $query))
             ->withHeader('Accept', 'application/json');
@@ -53,6 +48,44 @@ final readonly class RequestExecutor
                 ->withBody($this->factory->createStream($json));
         }
 
+        return $this->send($request, $route);
+    }
+
+    /** @param array<string, mixed> $query
+     *  @param array<string, string> $headers
+     */
+    public function requestStream(
+        string $method,
+        string $route,
+        StreamInterface $body,
+        array $headers,
+        array $query = [],
+    ): RestResponse {
+        self::assertRoute($route);
+        $request = $this->factory->createRequest(strtoupper($method), $this->uri($route, $query))
+            ->withHeader('Accept', 'application/json')
+            ->withBody($body);
+        foreach ($headers as $name => $value) {
+            $request = $request->withHeader($name, $value);
+        }
+
+        return $this->send($request, $route);
+    }
+
+    private static function assertRoute(string $route): void
+    {
+        if (
+            $route !== '' && (
+                ! preg_match('~^[a-zA-Z0-9_./-]+$~', $route)
+                || str_contains($route, '..') || str_starts_with($route, '/')
+            )
+        ) {
+            throw new WordPressSdkException('Invalid REST route.', sdkCode: 'wordpresssdk.route.invalid');
+        }
+    }
+
+    private function send(RequestInterface $request, string $route): RestResponse
+    {
         try {
             $response = $this->http->sendRequest($request);
         } catch (ClientExceptionInterface $error) {
@@ -115,6 +148,12 @@ final readonly class RequestExecutor
             $wpCode = is_array($errorBody) && is_string($errorBody['code'] ?? null)
                 ? $errorBody['code'] : null;
             $category = match (true) {
+                $response->getStatusCode() === 413
+                    || $wpCode === 'rest_upload_file_too_big' => 'wordpresssdk.upload.toolarge',
+                $wpCode === 'rest_upload_image_type_not_supported' => 'wordpresssdk.upload.unsupported',
+                $wpCode === 'rest_upload_sideload_error' => 'wordpresssdk.upload.rejected',
+                in_array($wpCode, ['rest_upload_limited_space', 'rest_upload_user_quota_exceeded'], true)
+                    => 'wordpresssdk.upload.quota',
                 in_array($response->getStatusCode(), [400, 422], true) => 'wordpresssdk.validation.failed',
                 $response->getStatusCode() === 401 => 'wordpresssdk.auth.unauthorized',
                 $response->getStatusCode() === 403 => 'wordpresssdk.auth.forbidden',

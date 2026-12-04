@@ -76,4 +76,26 @@ $autosave = $books->autosaves($book->id)->create(new ContentWrite(content: 'Work
 
 `revisions(parentId)` and `autosaves(parentId)` also work on `posts()` and `pages()`. Both expose typed `list(filters)` and `get(id, context)` returning `RevisionRecord` values. `autosaves()->create(ContentWrite)` creates an autosave without publishing it. `revisions()->delete(id)` requests permanent revision deletion and returns a `RevisionDeletion` when WordPress permits it. Stock WordPress denies revision deletion for this fixture identity even when `OPTIONS` advertises DELETE; the SDK preserves the 403 and WordPress error code. The test-only custom-type plugin grants a scoped capability to verify the success path; consumers must not assume their site permits deletion. Each call checks its concrete route and method. A type without history controllers yields `wordpresssdk.route.unavailable`.
 
-The current typed model covers common fields and preserves other fields in `additional`. Per-argument and permission behavior across every WordPress version still need operation-level validation. Media upload and other resource clients remain planned.
+## Media
+
+`media()` exposes typed attachment reads, writes and image actions. Upload a PSR-7 stream with `uploadStream()` or in-memory bytes with `uploadBytes()`. The default sends a binary body with `Content-Type` and `Content-Disposition`; pass `multipart: true` for a multipart file upload. The SDK copies the current stream position into an owned, seekable request body and restores the source cursor when the source supports seeking. A nonseekable source is consumed once. `maxBytes` optionally rejects oversized content locally before any HTTP request; the site may enforce a stricter limit. Use `MediaWrite` for alt text, parent post, title, caption, description and site-specific registered fields in `additional`.
+
+```php
+use JOOservices\WordPressSdk\Dto\MediaWrite;
+
+$image = $client->media()->uploads()->uploadBytes(
+    file_get_contents('/path/to/image.png'),
+    'image.png',
+    'image/png',
+    new MediaWrite(altText: 'Descriptive alternative text', post: $post->id),
+);
+$client->media()->update($image->id, new MediaWrite(altText: 'Updated description'));
+$client->media()->postProcess($image->id);
+$client->media()->delete($image->id);
+```
+
+`list()` and `page()` return `Page<MediaRecord>`; `get(id, context)` returns one record. `update()`, `replace()` and `patch()` use WordPress's POST, PUT and PATCH item methods. `edit(id, edits)` sends the image-edit arguments and may return a new attachment ID. `postProcess(id)` requests `create-image-subsizes`. `delete()` defaults to `force: true` because attachments normally do not support Trash. A successful deletion returns `MediaDeletion` with the previous record. An invalid filename, MIME type, empty body, or locally oversized body fails before network. Server upload failures carry a stable `wordpresssdk.upload.*` category and the WordPress error code when available.
+
+WordPress 7.1+ advertises URL-based sideloading through `createFromUrl(url, metadata)`. The site must be able to fetch the supplied HTTP(S) URL; this variant is not yet proven by consumer E2E. For binary uploads, metadata is sent in URL query parameters because the body is the asset bytes; avoid putting private text in those fields if site or proxy URL logs are retained. Uploaded assets, metadata, editing and deletion are verified independently against a disposable WordPress site in integration and consumer E2E tests. Complete argument combinations and all supported-version behavior remain open in the operation ledger.
+
+The current typed model covers common fields and preserves other fields in `additional`. Per-argument and permission behavior across every WordPress version still need operation-level validation. Other resource clients remain planned.

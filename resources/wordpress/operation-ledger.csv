@@ -9,7 +9,7 @@ REST,DELETE /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.1
 REST,DELETE /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,DELETE /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,DELETE /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
-REST,DELETE /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,DELETE /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,SiteClient::media()->delete(id),WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset,WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors,MediaClientTest::testInvalidIdsPagesAndResponsesAreRejected;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors;WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail,WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset;tests/ConsumerE2E/consumer.php,partial
 REST,DELETE /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,DELETE /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,DELETE /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
@@ -87,8 +87,8 @@ REST,GET /wp/v2/icons,7.1.5;7.0.9,7.1.5;7.0.9,,,,,,unmapped
 REST,GET /wp/v2/icons/(?P<collection>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?),7.1.5,7.1.5,,,,,,unmapped
 REST,GET /wp/v2/icons/(?P<name>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?/[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?),7.1.5,7.1.5,,,,,,unmapped
 REST,GET /wp/v2/icons/(?P<name>[a-z][a-z0-9-]*/[a-z][a-z0-9-]*),7.0.9,7.0.9,,,,,,unmapped
-REST,GET /wp/v2/media,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
-REST,GET /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,GET /wp/v2/media,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,SiteClient::media()->list()/page(),WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset,WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors,MediaClientTest::testInvalidIdsPagesAndResponsesAreRejected;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors;WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail,WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset;tests/ConsumerE2E/consumer.php,partial
+REST,GET /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,SiteClient::media()->get(id),WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset,WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors,MediaClientTest::testInvalidIdsPagesAndResponsesAreRejected;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors;WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail,WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset;tests/ConsumerE2E/consumer.php,partial
 REST,GET /wp/v2/menu-items,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,GET /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,GET /wp/v2/menu-items/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
@@ -165,7 +165,7 @@ REST,PATCH /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12
 REST,PATCH /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,PATCH /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,PATCH /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
-REST,PATCH /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PATCH /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,"SiteClient::media()->patch(id,MediaWrite)",WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset,WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors,MediaClientTest::testInvalidIdsPagesAndResponsesAreRejected;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors;WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail,WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset;tests/ConsumerE2E/consumer.php,partial
 REST,PATCH /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,PATCH /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,PATCH /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
@@ -196,10 +196,10 @@ REST,POST /wp/v2/font-families,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapp
 REST,POST /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,POST /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,POST /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
-REST,POST /wp/v2/media,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
-REST,POST /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
-REST,POST /wp/v2/media/(?P<id>[\d]+)/edit,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
-REST,POST /wp/v2/media/(?P<id>[\d]+)/post-process,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,POST /wp/v2/media,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,SiteClient::media()->uploads()->uploadStream()/uploadBytes()/createFromUrl(),WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset,WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors,MediaClientTest::testInvalidIdsPagesAndResponsesAreRejected;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors;WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail,WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset;tests/ConsumerE2E/consumer.php,partial
+REST,POST /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,"SiteClient::media()->update(id,MediaWrite)",WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset,WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors,MediaClientTest::testInvalidIdsPagesAndResponsesAreRejected;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors;WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail,WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset;tests/ConsumerE2E/consumer.php,partial
+REST,POST /wp/v2/media/(?P<id>[\d]+)/edit,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,"SiteClient::media()->edit(id,edits)",WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset,WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors,MediaClientTest::testInvalidIdsPagesAndResponsesAreRejected;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors;WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail,WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset;tests/ConsumerE2E/consumer.php,partial
+REST,POST /wp/v2/media/(?P<id>[\d]+)/post-process,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,SiteClient::media()->postProcess(id),WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset,WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors,MediaClientTest::testInvalidIdsPagesAndResponsesAreRejected;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors;WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail,WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset;tests/ConsumerE2E/consumer.php,partial
 REST,POST /wp/v2/menu-items,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,POST /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,POST /wp/v2/menu-items/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
@@ -243,7 +243,7 @@ REST,PUT /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,
 REST,PUT /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,PUT /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,PUT /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
-REST,PUT /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
+REST,PUT /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,"SiteClient::media()->replace(id,MediaWrite)",WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset,WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors,MediaClientTest::testInvalidIdsPagesAndResponsesAreRejected;WordPressMediaTest::testUploadTypeSizeValidationAndPermissionErrors;WordPressMediaTest::testAttachmentActionsRequirePermissionAndMissingItemsFail,WordPressMediaTest::testBinaryAndMultipartUploadsMetadataActionsAndIndependentAsset;tests/ConsumerE2E/consumer.php,partial
 REST,PUT /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,PUT /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped
 REST,PUT /wp/v2/navigation/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,,,,,,unmapped

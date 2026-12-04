@@ -128,6 +128,12 @@ jobs:
           fi
           docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --network host --volume "$PWD:/app" --workdir /app joowp-sdk-php make validate "$lint_target" audit "${suite[@]}" test-tools inventory-check operation-ledger-check e2e
 
+      - name: Audit WordPress multisite API inventory
+        if: matrix.php == '8.5' && matrix.wordpress.permalink == 'pretty'
+        env:
+          SDK_AUDIT_PHP_IMAGE: joowp-sdk-php
+        run: tools/audit-multisite "${{ matrix.wordpress.version }}"
+
       - name: Diagnose disposable WordPress startup
         if: failure()
         run: |

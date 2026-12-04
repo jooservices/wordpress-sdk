@@ -1,0 +1,104 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+cd "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
+version="${1:-}"
+case "$version" in
+  7.1.5) image=wordpress:7.1.5-php8.5-apache ;;
+  7.0.9|6.9.12) image="joowp-sdk-wordpress:$version" ;;
+  *) echo 'Use a reviewed WordPress version: 7.1.5, 7.0.9 or 6.9.12.' >&2; exit 2 ;;
+esac
+
+fixture_dir="$(mktemp -d /tmp/joowp-sdk-multisite.XXXXXX)"
+export WP_TEST_ENV_FILE="$fixture_dir/.env.test"
+WP_TEST_PROJECT="joowp-sdk-multisite-$(python3 -c 'import secrets; print(secrets.token_hex(4))')"
+export WP_TEST_PROJECT
+WP_TEST_PORT="$(python3 - <<'PY'
+import socket
+with socket.socket() as listener:
+    listener.bind(('127.0.0.1', 0))
+    print(listener.getsockname()[1])
+PY
+)"
+export WP_TEST_PORT
+export WP_TEST_WORDPRESS_IMAGE="$image"
+export WP_TEST_EXPECT_VERSION="$version"
+
+cleanup() {
+  local result=$?
+  trap - EXIT
+  if [[ -f "$WP_TEST_ENV_FILE" ]]; then
+    tools/test-wordpress down || result=1
+  fi
+  rm -rf -- "$fixture_dir"
+  exit "$result"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+printf 'Auditing WordPress %s multisite on 127.0.0.1:%s\n' "$version" "$WP_TEST_PORT"
+tools/test-wordpress up
+compose=(docker compose --project-name "$WP_TEST_PROJECT" --env-file "$WP_TEST_ENV_FILE" -f compose.test.yaml)
+
+# Docker's generated wp-config.php is root-owned, so only conversion runs as root.
+"${compose[@]}" run --rm --user 0 wpcli wp core multisite-convert --allow-root --title='SDK Audit Network'
+"${compose[@]}" run --rm wpcli wp site create --slug=secondary --title='Secondary Audit Site' --email='sdk-test@example.invalid'
+"${compose[@]}" run --rm wpcli wp core is-installed --network --quiet
+
+# A fresh network credential gives the same identity to the authenticated exporter.
+app_password="$("${compose[@]}" run --rm wpcli wp user application-password create joowp_sdk_admin 'Multisite SDK audit' --porcelain)"
+sed -i '/^WP_TEST_APP_PASSWORD=/d' "$WP_TEST_ENV_FILE"
+printf 'WP_TEST_APP_PASSWORD="%s"\n' "$app_password" >> "$WP_TEST_ENV_FILE"
+set -a
+# shellcheck disable=SC1090
+source "$WP_TEST_ENV_FILE"
+set +a
+
+run_exporter() {
+  if [[ -z "${SDK_AUDIT_PHP_IMAGE:-}" ]]; then
+    php "$@"
+  else
+    docker run --rm --user "$(id -u):$(id -g)" --network host \
+      --env WP_TEST_ADMIN_USER --env WP_TEST_APP_PASSWORD \
+      --volume "$PWD:/app" --volume "$fixture_dir:$fixture_dir" --workdir /app \
+      "$SDK_AUDIT_PHP_IMAGE" php "$@"
+  fi
+}
+run_exporter tools/export-rest-inventory.php "http://127.0.0.1:${WP_TEST_PORT}" "$version" "$fixture_dir/rest.json"
+run_exporter tools/export-xmlrpc-inventory.php "http://127.0.0.1:${WP_TEST_PORT}" "$version" "$fixture_dir/xmlrpc.json"
+run_exporter tools/export-abilities-inventory.php "http://127.0.0.1:${WP_TEST_PORT}" "$version" "$fixture_dir/abilities.json"
+curl --fail --silent --show-error --max-time 15 --output "$fixture_dir/secondary-pretty.json" \
+  "http://127.0.0.1:${WP_TEST_PORT}/secondary/wp-json/"
+curl --fail --silent --show-error --max-time 15 --output "$fixture_dir/secondary-plain.json" \
+  "http://127.0.0.1:${WP_TEST_PORT}/secondary/?rest_route=/"
+
+python3 - "$version" "$fixture_dir" <<'PY'
+import json
+from pathlib import Path
+import sys
+
+version, directory = sys.argv[1:]
+root = Path('resources/wordpress')
+observed = Path(directory)
+def load(path):
+    return json.loads(path.read_text())
+
+stock_rest = load(root / f'{version}-rest.json')
+primary_rest = load(observed / 'rest.json')
+if primary_rest['namespaces'] != stock_rest['namespaces'] or primary_rest['routes'] != stock_rest['routes']:
+    raise SystemExit('Primary multisite REST route/method inventory differs from stock snapshot.')
+for style in ('pretty', 'plain'):
+    index = load(observed / f'secondary-{style}.json')
+    routes = {
+        route: sorted({method for endpoint in entry['endpoints'] for method in endpoint['methods']})
+        for route, entry in index['routes'].items()
+    }
+    if sorted(index['namespaces']) != stock_rest['namespaces'] or routes != stock_rest['routes']:
+        raise SystemExit(f'Secondary {style} REST route/method inventory differs from stock snapshot.')
+for kind, key in (('xmlrpc', 'methods'), ('abilities', 'abilities')):
+    if load(observed / f'{kind}.json')[key] != load(root / f'{version}-{kind}.json')[key]:
+        raise SystemExit(f'Primary multisite {kind} inventory differs from stock snapshot.')
+print(f'Multisite {version}: primary and secondary REST, XML-RPC and Abilities inventories match reviewed stock snapshots.')
+PY

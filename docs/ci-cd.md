@@ -32,4 +32,4 @@ tools/test-wordpress down
 
 `develop` requires a PR, successful `SDK quality gate` and `Template, ticket and identity` checks, and resolution of review conversations. Admins are subject to the same rule. The repository Dependency Graph and vulnerability alerts are enabled for Dependency Review. PR review feedback must be resolved or answered in its thread; CI success alone does not settle a review.
 
-There is no tag-driven release workflow yet. JOOWP-40 owns final release evidence; publishing, tagging and merging need a separate owner decision after the SDK's API and behavioral coverage are complete. The current public package exposes a generic REST foundation and does not yet implement every WordPress-supplied operation.
+There is no tag-driven release workflow yet. JOOWP-40 owns final release evidence; publishing, tagging and merging need a separate owner decision after the SDK's API and behavioral coverage are complete. The current public package includes typed content, history and media scenarios on top of the REST foundation, but does not yet implement every WordPress-supplied operation.

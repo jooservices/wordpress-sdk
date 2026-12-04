@@ -7,6 +7,7 @@ namespace JOOservices\WordPressSdk\Http;
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
 use JOOservices\WordPressSdk\Dto\HttpResult;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
+use JOOservices\WordPressSdk\Security\CredentialProvider;
 use JsonException;
 use Nyholm\Psr7\Factory\Psr17Factory;
 use Psr\Http\Client\ClientExceptionInterface;
@@ -18,6 +19,7 @@ final readonly class RequestExecutor
         private SiteConfig $config,
         private ClientInterface $http,
         private Psr17Factory $factory = new Psr17Factory(),
+        private ?CredentialProvider $credentials = null,
     ) {
     }
 
@@ -49,6 +51,13 @@ final readonly class RequestExecutor
         $request = $this->factory->createRequest($method, $uri)
             ->withHeader('Accept', 'application/json')
             ->withHeader('X-Correlation-ID', $requestId);
+        if ($this->credentials !== null) {
+            $authorization = $this->credentials->authorizationHeader();
+            if ($authorization === '' || preg_match('/[\x00-\x1F\x7F]/', $authorization) === 1) {
+                throw new WordPressSdkException('Invalid authorization value.', sdkCode: 'wordpresssdk.auth.invalid');
+            }
+            $request = $request->withHeader('Authorization', $authorization);
+        }
         if ($body !== null) {
             try {
                 $json = json_encode($body, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
@@ -69,11 +78,17 @@ final readonly class RequestExecutor
                 ->withContext(['route' => $route, 'request_id' => $requestId]);
         }
         if ($response->getStatusCode() >= 400) {
+            $status = $response->getStatusCode();
+            $sdkCode = match ($status) {
+                401 => 'wordpresssdk.auth.unauthorized',
+                403 => 'wordpresssdk.auth.forbidden',
+                default => 'wordpresssdk.http.failed',
+            };
             throw (new WordPressSdkException(
                 'WordPress rejected the request.',
-                $response->getStatusCode(),
-                sdkCode: 'wordpresssdk.http.failed',
-            ))->withContext(['route' => $route, 'status' => $response->getStatusCode(), 'request_id' => $requestId]);
+                $status,
+                sdkCode: $sdkCode,
+            ))->withContext(['route' => $route, 'status' => $status, 'request_id' => $requestId]);
         }
         $headers = [];
         foreach ($response->getHeaders() as $name => $values) {

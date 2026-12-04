@@ -8,8 +8,11 @@ use JOOservices\Client\Client\ClientBuilder;
 use JOOservices\Client\Resilience\RetryConfig;
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
 use JOOservices\WordPressSdk\Dto\HttpResult;
+use JOOservices\WordPressSdk\Http\NoRedirectClientInterface;
 use JOOservices\WordPressSdk\Http\RequestExecutor;
 use JOOservices\WordPressSdk\Http\RestRootLocator;
+use JOOservices\WordPressSdk\Security\CredentialProvider;
+use InvalidArgumentException;
 use Psr\Http\Client\ClientInterface;
 
 final readonly class SiteClient
@@ -18,18 +21,29 @@ final readonly class SiteClient
 
     private RequestExecutor $executor;
 
-    public function __construct(string|SiteConfig $site, ?ClientInterface $http = null)
-    {
+    public function __construct(
+        string|SiteConfig $site,
+        ?ClientInterface $http = null,
+        ?CredentialProvider $credentials = null,
+    ) {
+        if ($credentials !== null && $http !== null && ! $http instanceof NoRedirectClientInterface) {
+            throw new InvalidArgumentException(
+                'Authenticated requests require a PSR-18 client with redirects disabled.',
+            );
+        }
         $config = is_string($site) ? new SiteConfig($site) : $site;
         $this->siteUrl = $config->siteUrl;
-        $this->executor = new RequestExecutor($config, $http ?? self::defaultHttp($config));
+        $this->executor = new RequestExecutor($config, $http ?? self::defaultHttp($config), credentials: $credentials);
     }
 
-    public static function withDiscovery(SiteConfig $config, ClientInterface $http): self
-    {
+    public static function withDiscovery(
+        SiteConfig $config,
+        ClientInterface $http,
+        ?CredentialProvider $credentials = null,
+    ): self {
         $root = (new RestRootLocator($http))->locate($config->siteUrl);
 
-        return new self($config->withDiscoveredRestRoot($root), $http);
+        return new self($config->withDiscoveredRestRoot($root), $http, $credentials);
     }
 
     /** @param array<string, scalar|null> $query

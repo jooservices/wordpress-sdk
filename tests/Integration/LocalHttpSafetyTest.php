@@ -6,6 +6,7 @@ namespace JOOservices\WordPressSdk\Tests\Integration;
 
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
+use JOOservices\WordPressSdk\Security\ApplicationPassword;
 use JOOservices\WordPressSdk\SiteClient;
 use PHPUnit\Framework\TestCase;
 use RuntimeException;
@@ -28,6 +29,33 @@ final class LocalHttpSafetyTest extends TestCase
             self::assertSame('1', file_get_contents($state . '/retry-post'));
             self::assertSame(302, $site->request('GET', 'redirect')->status);
             self::assertFileDoesNotExist($state . '/target');
+        });
+    }
+
+    public function testAuthenticatedDefaultTransportUsesCredentialsAndNeverFollowsRedirects(): void
+    {
+        $this->withServer(function (string $url, string $state): void {
+            $config = new SiteConfig($url, allowHttp: true);
+            $good = new SiteClient($config, credentials: new ApplicationPassword('test-user', 'test-password'));
+            self::assertSame('{"id":1}', $good->request('GET', 'auth')->body);
+            self::assertSame(302, $good->request('GET', 'cross-redirect')->status);
+            self::assertFileDoesNotExist($state . '/target');
+
+            $bad = new SiteClient($config, credentials: new ApplicationPassword('test-user', 'sdk-canary-secret'));
+            try {
+                $bad->request('GET', 'auth');
+                self::fail('Invalid credentials must fail.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame('wordpresssdk.auth.unauthorized', $error->errorCode());
+                self::assertStringNotContainsString('sdk-canary-secret', (string) $error);
+            }
+
+            try {
+                $good->request('POST', 'forbidden');
+                self::fail('Insufficient capability must fail.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame('wordpresssdk.auth.forbidden', $error->errorCode());
+            }
         });
     }
 

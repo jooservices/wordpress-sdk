@@ -10,6 +10,26 @@ if ($state === false) {
 $requestUri = $_SERVER['REQUEST_URI'] ?? '/';
 $path = parse_url(is_string($requestUri) ? $requestUri : '/', PHP_URL_PATH);
 $path = is_string($path) ? preg_replace('~^/wp-json~', '', $path) : null;
+if ($path === '/auth') {
+    $authorization = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
+    if ($authorization !== 'Basic ' . base64_encode('test-user:test-password')) {
+        http_response_code(401);
+        echo '{"code":"rest_not_logged_in"}';
+        return;
+    }
+    header('Content-Type: application/json');
+    echo '{"id":1}';
+    return;
+}
+if ($path === '/forbidden') {
+    http_response_code(403);
+    echo '{"code":"rest_forbidden"}';
+    return;
+}
+if ($path === '/cross-redirect') {
+    header('Location: https://other.invalid/capture', true, 302);
+    return;
+}
 if ($path === '/slow') {
     usleep(2_000_000);
     header('Content-Type: application/json');

@@ -103,7 +103,7 @@ final class RequestExecutorTest extends TestCase
             (new RequestExecutor(new SiteConfig('https://example.test'), $http))->request('GET', 'wp/v2/posts');
             self::fail('Expected HTTP failure.');
         } catch (WordPressSdkException $error) {
-            self::assertSame('wordpresssdk.http.failed', $error->errorCode());
+            self::assertSame('wordpresssdk.auth.forbidden', $error->errorCode());
             self::assertSame(403, $error->getCode());
             self::assertSame('wp/v2/posts', $error->getContext()['route']);
             self::assertStringNotContainsString('sdk-canary-secret', (string) $error);

@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace JOOservices\WordPressSdk\Tests\Fixtures;
 
-use Psr\Http\Client\ClientInterface;
+use JOOservices\WordPressSdk\Http\NoRedirectClientInterface;
 use Psr\Http\Message\RequestInterface;
 use Psr\Http\Message\ResponseInterface;
 
-final class RecordingClient implements ClientInterface
+final class RecordingClient implements NoRedirectClientInterface
 {
     public ?RequestInterface $request = null;
 

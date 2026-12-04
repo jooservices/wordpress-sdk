@@ -106,7 +106,10 @@ function verifyCategoryResources(
             $description = 'JOOWP-122 ' . $method . ' <em>formatted</em>';
             requireConsumer($categories->{$method}($child->id, new TermWrite(description: $description))->id === $child->id, 'category ' . $method . ' failed');
             $readback = independentContentRead($siteUrl, 'joowp13_admin', $adminPassword, 'categories', $child->id, ['context' => 'edit']);
-            requireConsumer(str_contains($readback['description'] ?? '', '<em>formatted</em>'), 'category ' . $method . ' formatting lost');
+            requireConsumer(
+                ($readback['description'] ?? null) === $description,
+                'category ' . $method . ' description mismatch',
+            );
         }
         try {
             $subscriber->categories()->create(new TermWrite(name: 'Not allowed'));

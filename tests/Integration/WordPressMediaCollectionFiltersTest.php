@@ -50,7 +50,14 @@ final class WordPressMediaCollectionFiltersTest extends TestCase
             self::assertMatchesContract($fixture->version, array_keys($cases));
 
             foreach ($cases as $argument => $filter) {
-                $query = array_merge(['search' => $marker, 'context' => 'edit', 'per_page' => 100], $filter);
+                // The two requests must not rely on the order of media created in the same second.
+                $query = array_merge([
+                    'search' => $marker,
+                    'context' => 'edit',
+                    'per_page' => 100,
+                    'orderby' => 'id',
+                    'order' => 'desc',
+                ], $filter);
                 try {
                     $typed = $media->list($query);
                 } catch (Throwable $error) {

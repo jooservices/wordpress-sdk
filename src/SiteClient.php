@@ -15,6 +15,8 @@ use JOOservices\WordPressSdk\Http\RequestExecutor;
 use JOOservices\WordPressSdk\Http\RestRootLocator;
 use JOOservices\WordPressSdk\Security\CredentialProvider;
 use JOOservices\WordPressSdk\Pagination\Paginator;
+use JOOservices\WordPressSdk\Resource\PagesClient;
+use JOOservices\WordPressSdk\Resource\PostsClient;
 use InvalidArgumentException;
 use Psr\Http\Client\ClientInterface;
 
@@ -67,6 +69,16 @@ final readonly class SiteClient
     public function paginate(string $route, array $filters = []): Paginator
     {
         return new Paginator($this, $route, $filters);
+    }
+
+    public function posts(): PostsClient
+    {
+        return new PostsClient($this);
+    }
+
+    public function pages(): PagesClient
+    {
+        return new PagesClient($this);
     }
 
     public function discovery(): DiscoveryClient

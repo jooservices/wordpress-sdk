@@ -45,7 +45,7 @@ Passwords and application passwords are generated into the env file with mode `0
 - A public read of that post returns 200.
 - The subscriber application password receives 403 for the same write.
 - Deleting the post makes the public read return 404.
-- A temporary Composer project installs `jooservices/wordpress-sdk` from this checkout and uses `SiteClient` with `ApplicationPassword` to authenticate, create two draft posts (one with formatted blocks), read stored and rendered formatting through `ApiResponse`/`RawRenderedField`, traverse exactly two filtered pages through `Paginator`, verify route/resource/validation errors and subscriber 403 plus missing/invalid credentials 401, then delete both drafts.
+- A temporary Composer project installs `jooservices/wordpress-sdk` from this checkout and uses `SiteClient` with `ApplicationPassword` to authenticate, create two draft posts (one with formatted blocks), read stored and rendered formatting through `ApiResponse`/`RawRenderedField`, traverse exactly two filtered pages through `Paginator`, verify route/resource/validation errors and subscriber 403 plus missing/invalid credentials 401, then delete both drafts. It also exercises typed posts/pages create, edit-context raw read, filtered page/list, publish, POST/PUT/PATCH, Trash and force delete, typed permission/validation failures, direct independent REST reads and published public HTML formatting.
 - Cleanup leaves no container, volume or network for that Compose project.
 
 The fixture-level HTTP checks use direct requests to prove that WordPress and its seeded roles are ready. The independent Composer consumer then uses only the installed SDK package for authenticated read/write, permission failures and formatted-content round-trip. Credentials are copied into a private temporary file mounted for the consumer, not passed as command arguments or inherited environment variables. A green `make smoke` reports `sdk-http=ok`, `sdk-auth=ok` and `sdk-discovery=ok` only after both layers pass; the consumer output also confirms response, pagination and error behavior.
@@ -69,3 +69,5 @@ On 2026-12-05, the updated JOOWP-12 consumer passed on a fresh WordPress 7.1.5 d
 ## REST contract inventory gate
 
 `make inventory-check` validates the reviewed REST/OPTIONS snapshots, 49-family map and JOOWP-41 core inventory offline. `make inventory-fixture VERSION=<version>` re-exports the live contract on a disposable stock site; CI runs it for all three supported WordPress versions and fails on any changed route, method, endpoint argument or response schema. See [REST contracts](rest-contracts.md).
+
+On 2026-12-05, JOOWP-15 typed posts/pages installed-package smoke passed on a fresh WordPress 7.1.5 fixture with independent REST and public HTML readback. Docker cleanup confirmed all project containers, volumes and network removed. CI still needs to verify this change on the other two supported WordPress versions.

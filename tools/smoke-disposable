@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+project_root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
+cd "$project_root"
+
+smoke_dir="$(mktemp -d /tmp/joowp-sdk-smoke.XXXXXX)"
+export WP_TEST_ENV_FILE="$smoke_dir/.env.test"
+WP_TEST_PROJECT="joowp-sdk-smoke-$(python3 -c 'import secrets; print(secrets.token_hex(4))')"
+export WP_TEST_PROJECT
+WP_TEST_PORT="$(python3 - <<'PY'
+import socket
+with socket.socket() as listener:
+    listener.bind(('127.0.0.1', 0))
+    print(listener.getsockname()[1])
+PY
+)"
+export WP_TEST_PORT
+export WP_TEST_WORDPRESS_IMAGE="${WP_SMOKE_IMAGE:-wordpress:7.1.5-php8.5-apache}"
+export WP_TEST_EXPECT_VERSION="${WP_SMOKE_VERSION:-7.1.5}"
+
+cleanup() {
+  local result=$?
+  trap - EXIT
+  if [[ -f "$WP_TEST_ENV_FILE" ]]; then
+    tools/test-wordpress down || result=1
+  fi
+  rm -rf -- "$smoke_dir"
+  exit "$result"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+printf 'Disposable SDK smoke: project=%s site=http://127.0.0.1:%s image=%s\n' \
+  "$WP_TEST_PROJECT" "$WP_TEST_PORT" "$WP_TEST_WORDPRESS_IMAGE"
+tools/test-wordpress up
+make smoke
+vendor/bin/phpunit tests/Integration/WordPressAuthenticationTest.php --no-coverage
+make e2e
+echo 'Disposable SDK smoke: OK (fixture teardown follows).'

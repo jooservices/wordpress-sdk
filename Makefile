@@ -1,4 +1,4 @@
-.PHONY: precheck verify validate test test-integration test-tools smoke e2e lint lint-compat test-coverage coverage-check audit inventory-check source-map-check operation-ledger-check scan-secrets scan-sast scan-workflows
+.PHONY: precheck verify validate test test-integration test-tools smoke smoke-disposable e2e lint lint-compat test-coverage coverage-check audit inventory-check source-map-check operation-ledger-check scan-secrets scan-sast scan-workflows
 
 precheck: validate lint test scan-secrets
 
@@ -24,6 +24,9 @@ test-tools:
 
 smoke:
 	vendor/bin/phpunit --testsuite Smoke --no-coverage
+
+smoke-disposable:
+	tools/smoke-disposable
 
 e2e:
 	tools/consumer-e2e

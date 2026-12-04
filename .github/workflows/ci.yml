@@ -40,7 +40,7 @@ jobs:
           if [ "$SDK_PHP_VERSION" = '8.5' ]; then
             targets=(verify)
           else
-            targets=(precheck consumer-smoke audit)
+            targets=(precheck test-http-safety consumer-smoke audit)
           fi
           docker run --rm --user "$(id -u):$(id -g)" --env HOME=/tmp --volume "$PWD:/app" --workdir /app joowp-sdk-php make "${targets[@]}"
 

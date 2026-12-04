@@ -154,6 +154,7 @@ final readonly class RequestExecutor
                 $wpCode === 'rest_upload_sideload_error' => 'wordpresssdk.upload.rejected',
                 in_array($wpCode, ['rest_upload_limited_space', 'rest_upload_user_quota_exceeded'], true)
                     => 'wordpresssdk.upload.quota',
+                $wpCode === 'rest_trash_not_supported' => 'wordpresssdk.resource.trashunsupported',
                 in_array($response->getStatusCode(), [400, 422], true) => 'wordpresssdk.validation.failed',
                 $response->getStatusCode() === 401 => 'wordpresssdk.auth.unauthorized',
                 $response->getStatusCode() === 403 => 'wordpresssdk.auth.forbidden',

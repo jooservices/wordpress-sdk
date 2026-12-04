@@ -88,6 +88,21 @@ final class MediaDtoTest extends TestCase
             'description' => 'Description', 'meta' => ['license' => 'MIT'],
         ], $write->toBody());
         self::assertSame([], (new MediaWrite())->toBody());
+        self::assertSame([
+            'title' => ['raw' => 'Raw title'],
+            'caption' => ['raw' => 'Raw caption'],
+            'description' => ['raw' => 'Raw description'],
+        ], (new MediaWrite(
+            title: ['raw' => 'Raw title'],
+            caption: ['raw' => 'Raw caption'],
+            description: ['raw' => 'Raw description'],
+        ))->toBody());
+        foreach ([[], ['raw' => 2], ['rendered' => 'Unsupported'], ['raw' => 'A', 'rendered' => 'B']] as $invalid) {
+            $this->assertSdkError(
+                static fn() => (new MediaWrite(title: $invalid))->toBody(),
+                'wordpresssdk.request.invalid',
+            );
+        }
         $this->assertSdkError(static fn() => new MediaWrite(post: -1), 'wordpresssdk.request.invalid');
         $this->assertSdkError(
             static fn() => (new MediaWrite(altText: 'A', additional: ['alt_text' => 'B']))->toBody(),

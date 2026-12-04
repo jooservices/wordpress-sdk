@@ -10,13 +10,18 @@ use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 /** Attachment fields accepted by the WordPress media REST endpoint. */
 final class MediaWrite extends Dto
 {
-    /** @param array<string, mixed> $additional */
+    /**
+     * @param array<array-key, mixed>|string|null $title
+     * @param array<array-key, mixed>|string|null $caption
+     * @param array<array-key, mixed>|string|null $description
+     * @param array<string, mixed> $additional
+     */
     public function __construct(
         public readonly ?string $altText = null,
         public readonly ?int $post = null,
-        public readonly ?string $title = null,
-        public readonly ?string $caption = null,
-        public readonly ?string $description = null,
+        public readonly string | array | null $title = null,
+        public readonly string | array | null $caption = null,
+        public readonly string | array | null $description = null,
         public readonly array $additional = [],
     ) {
         if ($post !== null && $post < 0) {
@@ -40,6 +45,9 @@ final class MediaWrite extends Dto
         ];
         foreach ($known as $name => $value) {
             if ($value !== null) {
+                if (is_array($value)) {
+                    self::assertRawField($value);
+                }
                 $data[$name] = $value;
             }
         }
@@ -48,5 +56,16 @@ final class MediaWrite extends Dto
         }
 
         return array_replace($data, $this->additional);
+    }
+
+    /** @param array<array-key, mixed> $value */
+    private static function assertRawField(array $value): void
+    {
+        if (array_keys($value) !== ['raw'] || ! is_string($value['raw'])) {
+            throw new WordPressSdkException(
+                'A media text object must contain one raw string.',
+                sdkCode: 'wordpresssdk.request.invalid',
+            );
+        }
     }
 }

@@ -55,9 +55,14 @@ final readonly class MediaClient
         return self::typedPage(Page::fromResponse($response, $number, $filters), $filters);
     }
 
-    public function get(int $id, string $context = 'view'): MediaRecord
+    /** @param string|list<string>|null $fields */
+    public function get(int $id, string $context = 'view', string | array | null $fields = null): MediaRecord
     {
-        return self::record($this->executor->request('GET', self::item($id), ['context' => $context]));
+        $query = ['context' => $context];
+        if ($fields !== null) {
+            $query['_fields'] = $fields;
+        }
+        return self::record($this->executor->request('GET', self::item($id), self::withId($query)));
     }
 
     public function update(int $id, MediaWrite $write): MediaRecord

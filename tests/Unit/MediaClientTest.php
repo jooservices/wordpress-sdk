@@ -119,6 +119,16 @@ final class MediaClientTest extends TestCase
         );
     }
 
+    public function testItemGetProjectionRetainsIdForStringAndArrayFields(): void
+    {
+        $http = new QueueClient([self::record(200, 7), self::record(200, 7)]);
+        $media = (new SiteClient(new SiteConfig('https://example.test'), $http))->media();
+        self::assertSame(7, $media->get(7, fields: 'title')->id);
+        self::assertSame('context=view&_fields=title%2Cid', $http->requests[0]->getUri()->getQuery());
+        self::assertSame(7, $media->get(7, fields: ['title'])->id);
+        self::assertStringContainsString('_fields%5B1%5D=id', $http->requests[1]->getUri()->getQuery());
+    }
+
     public function testInvalidIdsPagesAndResponsesAreRejected(): void
     {
         $http = new RecordingClient(self::record(200, 5));

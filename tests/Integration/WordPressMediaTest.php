@@ -34,7 +34,13 @@ final class WordPressMediaTest extends TestCase
                     $bytes,
                     'sdk-media-' . bin2hex(random_bytes(5)) . '.png',
                     'image/png',
-                    new MediaWrite(altText: 'Original alt', post: $post->id),
+                    new MediaWrite(
+                        altText: 'Original alt',
+                        post: $post->id,
+                        title: ['raw' => 'SDK uploaded title'],
+                        caption: ['raw' => 'SDK uploaded caption'],
+                        description: ['raw' => 'SDK uploaded description'],
+                    ),
                     multipart: $multipart,
                 );
                 $ids[] = $created->id;
@@ -54,7 +60,22 @@ final class WordPressMediaTest extends TestCase
                 );
                 self::assertSame('Original alt', $raw['alt_text'] ?? null);
                 self::assertSame($post->id, $raw['post'] ?? null);
+                foreach (['title', 'caption', 'description'] as $field) {
+                    $text = $raw[$field] ?? null;
+                    self::assertIsArray($text);
+                    self::assertSame('SDK uploaded ' . $field, $text['raw'] ?? null);
+                }
                 self::assertSame($created->id, $media->get($created->id, 'edit')->id);
+                self::assertSame($created->id, $media->get($created->id, 'edit', 'title')->id);
+                $projected = IndependentVerifier::readResource(
+                    $fixture->url,
+                    $fixture->user,
+                    $fixture->password,
+                    'media',
+                    $created->id,
+                    ['context' => 'edit', '_fields' => 'title,id'],
+                );
+                self::assertSame($created->id, $projected['id'] ?? null);
                 self::assertSame($created->id, $media->list(['include' => [$created->id]])->items[0]->id);
                 self::assertSame($created->id, $media->page(['include' => [$created->id]])->items[0]->id);
 
@@ -73,6 +94,25 @@ final class WordPressMediaTest extends TestCase
                     );
                     self::assertSame($value, $stored['alt_text'] ?? null);
                     self::assertSame($post->id, $stored['post'] ?? null);
+                }
+                foreach (['update' => 'title', 'replace' => 'caption', 'patch' => 'description'] as $method => $field) {
+                    $value = 'Raw ' . $field . ' from ' . $method;
+                    $write = match ($field) {
+                        'title' => new MediaWrite(title: ['raw' => $value]),
+                        'caption' => new MediaWrite(caption: ['raw' => $value]),
+                        'description' => new MediaWrite(description: ['raw' => $value]),
+                    };
+                    self::assertSame($created->id, $media->{$method}($created->id, $write)->id);
+                    $stored = IndependentVerifier::readResource(
+                        $fixture->url,
+                        $fixture->user,
+                        $fixture->password,
+                        'media',
+                        $created->id,
+                    );
+                    $text = $stored[$field] ?? null;
+                    self::assertIsArray($text);
+                    self::assertSame($value, $text['raw'] ?? null);
                 }
                 self::assertSame($created->id, $media->postProcess($created->id)->id);
 
@@ -176,6 +216,11 @@ final class WordPressMediaTest extends TestCase
             $this->assertSdkError(
                 static fn() => $anonymous->media()->delete($created->id),
                 'wordpresssdk.auth.unauthorized',
+            );
+            $this->assertSdkError(
+                static fn() => $admin->media()->delete($created->id, force: false),
+                'wordpresssdk.resource.trashunsupported',
+                'rest_trash_not_supported',
             );
             self::assertSame($created->id, $admin->media()->get($created->id)->id);
             $this->assertSdkError(

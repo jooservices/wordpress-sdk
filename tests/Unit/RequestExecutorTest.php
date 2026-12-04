@@ -56,7 +56,7 @@ final class RequestExecutorTest extends TestCase
         }
     }
 
-    public function testUploadFailuresHaveStableCategoriesWithoutLeakingWordPressMessages(): void
+    public function testWordPressSpecificFailuresHaveStableCategoriesWithoutLeakingMessages(): void
     {
         foreach (
             [
@@ -66,13 +66,14 @@ final class RequestExecutorTest extends TestCase
                 [500, 'rest_upload_sideload_error', 'wordpresssdk.upload.rejected'],
                 [400, 'rest_upload_limited_space', 'wordpresssdk.upload.quota'],
                 [400, 'rest_upload_user_quota_exceeded', 'wordpresssdk.upload.quota'],
+                [501, 'rest_trash_not_supported', 'wordpresssdk.resource.trashunsupported'],
             ] as [$status, $wpCode, $expected]
         ) {
             $body = json_encode(['code' => $wpCode, 'message' => 'private upload detail'], JSON_THROW_ON_ERROR);
             $http = new RecordingClient(new Response($status, [], $body));
             try {
                 (new RequestExecutor('https://example.test/wp-json/', $http))->request('POST', 'wp/v2/media');
-                self::fail('Expected an upload exception.');
+                self::fail('Expected a WordPress exception.');
             } catch (WordPressSdkException $error) {
                 self::assertSame($expected, $error->errorCode());
                 self::assertSame($wpCode, $error->getContext()['wp_code'] ?? null);

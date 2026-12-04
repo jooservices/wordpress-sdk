@@ -223,10 +223,15 @@ try {
         requireConsumer(str_contains($public, '<strong>formatted</strong>'), 'public view lost formatting');
         $replaced = $client->replace($created->id, new ContentWrite(title: 'JOOWP-15 replaced'));
         requireConsumer($replaced->title?->raw === 'JOOWP-15 replaced', 'typed PUT failed');
-        $patched = $client->patch($created->id, new ContentWrite(content: ['raw' => $content]));
-        requireConsumer($patched->content?->raw === $content, 'typed PATCH lost raw markup');
+        $patchContent = '<!-- wp:paragraph --><p>JOOWP-15 changed <em>Gutenberg</em></p><!-- /wp:paragraph -->';
+        $patched = $client->patch($created->id, new ContentWrite(content: ['raw' => $patchContent]));
+        requireConsumer($patched->content?->raw === $patchContent, 'typed PATCH lost changed raw markup');
         $patchedRaw = independentContentRead($url, 'joowp13_admin', $credentials['admin'], $resource, $created->id, ['context' => 'edit']);
-        requireConsumer(($patchedRaw['content']['raw'] ?? null) === $content, 'independent REST lost PATCH content');
+        $patchedField = $patchedRaw['content'] ?? null;
+        requireConsumer(
+            is_array($patchedField) && ($patchedField['raw'] ?? null) === $patchContent,
+            'independent REST lost changed PATCH content',
+        );
         $trashed = $client->delete($created->id);
         requireConsumer(! $trashed->permanent && $trashed->record->status === 'trash', 'typed Trash failed');
         $trashRaw = independentContentRead($url, 'joowp13_admin', $credentials['admin'], $resource, $created->id, ['context' => 'edit']);

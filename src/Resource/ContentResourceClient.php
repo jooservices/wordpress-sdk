@@ -78,7 +78,7 @@ abstract readonly class ContentResourceClient
     private static function requestedPageNumber(array $filters): int
     {
         $number = $filters['page'] ?? 1;
-        if (is_string($number) && ctype_digit($number)) {
+        if (is_string($number) && preg_match('/^[0-9]+$/D', $number) === 1) {
             $number = (int) $number;
         }
         if (! is_int($number) || $number < 1) {

@@ -21,3 +21,4 @@ See [contributing guidance](docs/contributing.md) for development commands.
 The [delivery plan](https://jooservices.atlassian.net/wiki/spaces/JOOWP/pages/24805448/SDK+Delivery+Plan+and+Decisions) tracks the planned phases. The documentation here describes implemented behavior unless explicitly marked as planned.
 
 The approved release scope and compatibility policy are recorded in [ADR 0001](docs/decisions/0001-compatibility.md). Live WordPress verification in Docker is a planned delivery gate.
+The shared Client, DTO and Exceptions package boundaries are recorded in [ADR 0002](docs/decisions/0002-shared-package-boundaries.md).

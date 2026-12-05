@@ -22,6 +22,30 @@ final readonly class DiscoveryClient
     public function index(): RouteIndex
     {
         $data = self::decode($this->site->request('GET', '')->body);
+        return self::rootRoutes($data);
+    }
+
+    public function siteIndex(): IndexDocument
+    {
+        $data = self::decode($this->site->request('GET', '')->body);
+        return IndexDocument::fromWordPress(self::objectMap($data), self::rootRoutes($data), null);
+    }
+
+    public function namespaceIndex(string $namespace): IndexDocument
+    {
+        if (preg_match('~^[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*$~D', $namespace) !== 1) {
+            throw new WordPressSdkException('Invalid REST namespace.', sdkCode: 'wordpresssdk.request.invalid');
+        }
+        $data = self::decode($this->site->request('GET', $namespace)->body);
+        if (($data->namespace ?? null) !== $namespace || ! ($data->routes ?? null) instanceof stdClass) {
+            throw self::invalid();
+        }
+        $routes = new RouteIndex([$namespace], self::routeMethods($data->routes));
+        return IndexDocument::fromWordPress(self::objectMap($data), $routes, $namespace);
+    }
+
+    private static function rootRoutes(stdClass $data): RouteIndex
+    {
         $namespaces = $data->namespaces ?? null;
         $routes = $data->routes ?? null;
         if (! is_array($namespaces) || ! $routes instanceof stdClass) {
@@ -34,6 +58,12 @@ final readonly class DiscoveryClient
             }
             $parsedNamespaces[] = $namespace;
         }
+        return new RouteIndex(array_values(array_unique($parsedNamespaces)), self::routeMethods($routes));
+    }
+
+    /** @return array<string, list<string>> */
+    private static function routeMethods(stdClass $routes): array
+    {
         $parsedRoutes = [];
         foreach (get_object_vars($routes) as $route => $meta) {
             if (! is_string($route) || ! str_starts_with($route, '/') || ! $meta instanceof stdClass) {
@@ -43,7 +73,7 @@ final readonly class DiscoveryClient
             $parsedRoutes[$route] = $methods;
         }
 
-        return new RouteIndex(array_values(array_unique($parsedNamespaces)), $parsedRoutes);
+        return $parsedRoutes;
     }
 
     public function options(string $route): RouteOptions

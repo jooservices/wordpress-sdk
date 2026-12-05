@@ -1,6 +1,25 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-169",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/discovery.md",
+      "evidence": [
+        "tests/Unit/DiscoveryClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/rest-indexes-fixture.php"
+      ],
+      "operations": [
+        "GET /",
+        "GET /oembed/1.0",
+        "GET /wp-abilities/v1",
+        "GET /wp-block-editor/v1",
+        "GET /wp-site-health/v1",
+        "GET /wp/v2"
+      ]
+    },
+    {
       "ticket": "JOOWP-168",
       "surface": "REST",
       "status": "implemented",

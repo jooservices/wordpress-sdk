@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace JOOservices\WordPressSdk\Tests\Unit;
 
 use JOOservices\WordPressSdk\Discovery\AccessStatus;
+use JOOservices\WordPressSdk\Discovery\IndexDocument;
+use JOOservices\WordPressSdk\Discovery\RouteIndex;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\SiteClient;
 use JOOservices\WordPressSdk\Tests\Fixtures\DiscoverySequenceClient;
@@ -13,6 +15,98 @@ use PHPUnit\Framework\TestCase;
 
 final class DiscoveryClientTest extends TestCase
 {
+    public function testSiteAndNamespaceDocumentsPreserveCompleteMetadata(): void
+    {
+        $root = [
+            'name' => 'JOOservices', 'description' => 'A site', 'url' => 'https://example.test',
+            'home' => 'https://example.test/', 'namespaces' => ['wp/v2'],
+            'routes' => ['/wp/v2/posts' => ['namespace' => 'wp/v2', 'methods' => ['GET', 'POST'],
+                'endpoints' => [['methods' => ['GET'], 'args' => ['context' => ['default' => 'view']]]]]],
+            'site_icon' => 42,
+        ];
+        $namespace = [
+            'namespace' => 'wp/v2',
+            'routes' => ['/wp/v2/posts' => ['namespace' => 'wp/v2', 'methods' => ['GET', 'POST'],
+                'endpoints' => [['methods' => ['GET'], 'args' => ['context' => ['default' => 'view']]]]]],
+            '_links' => ['up' => [['href' => 'https://example.test/wp-json/']]],
+        ];
+        $http = new DiscoverySequenceClient(
+            new Response(200, [], json_encode($root, JSON_THROW_ON_ERROR)),
+            new Response(200, [], json_encode($namespace, JSON_THROW_ON_ERROR)),
+        );
+        $discovery = (new SiteClient('https://example.test', $http))->discovery();
+        $site = $discovery->siteIndex();
+        self::assertInstanceOf(IndexDocument::class, $site);
+        self::assertNull($site->namespace);
+        self::assertSame('JOOservices', $site->name);
+        self::assertSame('A site', $site->description);
+        self::assertSame('https://example.test', $site->url);
+        self::assertSame('https://example.test/', $site->home);
+        self::assertSame($root, $site->data);
+        self::assertTrue($site->routes->hasNamespace('wp/v2'));
+        self::assertSame(['GET', 'POST'], $site->routes->advertisedMethods('wp/v2/posts'));
+        $section = $discovery->namespaceIndex('wp/v2');
+        self::assertSame('wp/v2', $section->namespace);
+        self::assertSame($namespace, $section->data);
+        self::assertSame(['GET', 'POST'], $section->routes->advertisedMethods('wp/v2/posts'));
+        self::assertSame(
+            'view',
+            $section->data['routes']['/wp/v2/posts']['endpoints'][0]['args']['context']['default'],
+        );
+        self::assertSame('/wp-json/', $http->requests[0]->getUri()->getPath());
+        self::assertSame('/wp-json/wp/v2', $http->requests[1]->getUri()->getPath());
+    }
+
+    public function testIndexDocumentsRejectInvalidInputAndMetadata(): void
+    {
+        $http = new DiscoverySequenceClient(new Response(200, [], '{}'));
+        $discovery = (new SiteClient('https://example.test', $http))->discovery();
+        foreach (['', '../wp/v2', 'wp/v2/other', 'WP/v2', '/wp/v2'] as $namespace) {
+            try {
+                $discovery->namespaceIndex($namespace);
+                self::fail('Expected invalid namespace.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame('wordpresssdk.request.invalid', $error->errorCode());
+            }
+        }
+        self::assertCount(0, $http->requests);
+        foreach (['{"namespace":"other/v1","routes":{}}', '{"namespace":"wp/v2","routes":[]}'] as $body) {
+            $client = (new SiteClient('https://example.test', new DiscoverySequenceClient(
+                new Response(200, [], $body),
+            )))->discovery();
+            try {
+                $client->namespaceIndex('wp/v2');
+                self::fail('Expected invalid namespace document.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame('wordpresssdk.discovery.invalid', $error->errorCode());
+            }
+        }
+        foreach (
+            ['{"namespaces":[],"routes":{},"name":false}',
+                '{"namespaces":[],"routes":{},"description":false}',
+                '{"namespaces":[],"routes":{},"url":false}',
+                '{"namespaces":[],"routes":{},"home":false}'] as $body
+        ) {
+            $client = (new SiteClient('https://example.test', new DiscoverySequenceClient(
+                new Response(200, [], $body),
+            )))->discovery();
+            try {
+                $client->siteIndex();
+                self::fail('Expected invalid site metadata.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame('wordpresssdk.discovery.invalid', $error->errorCode());
+            }
+        }
+        foreach ([[0 => 'bad'], ['namespace' => 'wrong']] as $data) {
+            try {
+                IndexDocument::fromWordPress($data, new RouteIndex([], []), null);
+                self::fail('Expected invalid index metadata.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame('wordpresssdk.discovery.invalid', $error->errorCode());
+            }
+        }
+    }
+
     public function testIndexAndOptionsParseAdvertisedMethodsAndSchema(): void
     {
         $http = new DiscoverySequenceClient(

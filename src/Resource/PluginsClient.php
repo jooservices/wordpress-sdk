@@ -6,6 +6,7 @@ namespace JOOservices\WordPressSdk\Resource;
 
 use JOOservices\WordPressSdk\Dto\ApiResponse;
 use JOOservices\WordPressSdk\Dto\PluginRecord;
+use JOOservices\WordPressSdk\Dto\PluginDeletion;
 use JOOservices\WordPressSdk\Dto\PluginInstall;
 use JOOservices\WordPressSdk\Dto\PluginStatusWrite;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
@@ -56,6 +57,24 @@ final readonly class PluginsClient
             throw self::invalid();
         }
         return PluginRecord::fromWordPress($data);
+    }
+
+    public function delete(string $plugin, string $context = 'view'): PluginDeletion
+    {
+        $response = ApiResponse::fromHttpResult($this->site->request(
+            'DELETE',
+            self::item($plugin),
+            ['context' => $context],
+        ));
+        $data = $response->data;
+        if (! is_array($data) || $data === [] || array_is_list($data)) {
+            throw self::invalid();
+        }
+        $deletion = PluginDeletion::fromWordPress($data);
+        if ($deletion->previous->plugin !== $plugin) {
+            throw self::invalid();
+        }
+        return $deletion;
     }
 
     public function update(string $plugin, PluginStatusWrite $write, string $context = 'view'): PluginRecord

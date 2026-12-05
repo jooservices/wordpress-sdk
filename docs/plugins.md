@@ -35,4 +35,12 @@ $activeAgain = $site->plugins()->patch('classic-editor/classic-editor', new Plug
 
 `update`, `replace` and `patch` use POST, PUT and PATCH respectively. They accept only `active` or `inactive` and return the final `PluginRecord`. The optional context argument controls the response projection. WordPress enforces activation permissions and rejects missing plugins; the SDK maps failures into its stable error categories. Package version upgrades are not supported by these routes.
 
-Deletion of an existing plugin belongs to JOOWP-158. The installed Composer consumer compares reads, installation and status changes with independent REST responses on disposable WordPress 7.1.5, 7.0.9 and 6.9.12.
+JOOWP-158 deletes an **inactive** plugin through the Core REST item DELETE route:
+
+```php
+$deleted = $site->plugins()->delete('classic-editor/classic-editor', 'edit');
+```
+
+The result is a `PluginDeletion` DTO with `deleted === true` and a typed `previous` plugin record. WordPress refuses deletion while the plugin is active and enforces `activate_plugins` and `delete_plugins` permissions. The SDK validates the plugin identifier and confirms the deleted record matches it; malformed results use `wordpresssdk.response.invalid`. The optional context selects the previous-record projection. The installed Composer consumer deletes only the checksum-pinned plugin it just installed, checks independent REST 404 after deletion and confirms preexisting plugins remain unchanged. Its `finally` cleanup still handles a failed test run.
+
+The installed Composer consumer compares reads, installation, status changes and deletion with independent REST responses on disposable WordPress 7.1.5, 7.0.9 and 6.9.12.

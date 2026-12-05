@@ -66,6 +66,7 @@ function verifyPluginInstall(
             ($raw['version'] ?? null) === '1.6.7' && ($raw['status'] ?? null) === 'active',
             'independent plugin install state mismatch',
         );
+        verifyPluginDelete($admin, $subscriber, $anonymous, $siteUrl, $adminPassword, $pluginId);
     } finally {
         try {
             $current = $admin->plugins()->get($pluginId);

@@ -42,6 +42,7 @@ function verifySyncedBlocks(
     $markup = '<!-- wp:paragraph --><p>JOOWP-161 Tiếng Việt <strong>đậm</strong></p><!-- /wp:paragraph -->';
     $blockId = null;
     $postId = null;
+    $failure = null;
     try {
         $block = $admin->syncedBlocks()->create(new ContentWrite(
             title: 'JOOWP-161 reusable', content: $markup, status: 'publish',
@@ -109,12 +110,32 @@ function verifySyncedBlocks(
             requireConsumer($error->errorCode() === 'wordpresssdk.resource.missing', 'deleted synced block read category');
         }
         $blockId = null;
-    } finally {
-        if (is_int($postId)) {
+    } catch (Throwable $error) {
+        $failure = $error;
+    }
+    if (is_int($postId)) {
+        try {
             $admin->posts()->delete($postId, force: true);
+        } catch (Throwable $error) {
+            if ($failure === null) {
+                $failure = $error;
+            } else {
+                fwrite(STDERR, "consumer: synced-block post cleanup also failed\n");
+            }
         }
-        if (is_int($blockId)) {
+    }
+    if (is_int($blockId)) {
+        try {
             $admin->syncedBlocks()->delete($blockId, force: true);
+        } catch (Throwable $error) {
+            if ($failure === null) {
+                $failure = $error;
+            } else {
+                fwrite(STDERR, "consumer: synced-block resource cleanup also failed\n");
+            }
         }
+    }
+    if ($failure !== null) {
+        throw $failure;
     }
 }

@@ -6,6 +6,7 @@ namespace JOOservices\WordPressSdk\Resource;
 
 use JOOservices\WordPressSdk\Dto\HttpResult;
 use JOOservices\WordPressSdk\Dto\OEmbedResult;
+use JOOservices\WordPressSdk\Dto\OEmbedProxyResult;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\SiteClient;
 
@@ -27,6 +28,41 @@ final readonly class OEmbedClient
         }
 
         return OEmbedResult::fromWordPress($data);
+    }
+
+    /** Fetch an oEmbed provider through WordPress using the current user's edit_posts permission. */
+    public function proxy(
+        string $url,
+        ?int $maxWidth = null,
+        ?int $maxHeight = null,
+        ?bool $discover = null,
+        string $format = 'json',
+    ): OEmbedProxyResult {
+        if (! in_array($format, ['json', 'xml'], true)) {
+            throw new WordPressSdkException('Unsupported oEmbed format.', sdkCode: 'wordpresssdk.request.invalid');
+        }
+        $query = self::params($url, $maxWidth, $format);
+        if ($maxHeight !== null) {
+            if ($maxHeight < 1) {
+                throw new WordPressSdkException(
+                    'oEmbed height must be positive.',
+                    sdkCode: 'wordpresssdk.request.invalid',
+                );
+            }
+            $query['maxheight'] = $maxHeight;
+        }
+        if ($discover !== null) {
+            $query['discover'] = $discover;
+        }
+        $data = $this->site->read('oembed/1.0/proxy', $query)->data;
+        if (! is_array($data)) {
+            throw new WordPressSdkException(
+                'WordPress returned invalid oEmbed proxy data.',
+                sdkCode: 'wordpresssdk.response.invalid',
+            );
+        }
+
+        return OEmbedProxyResult::fromWordPress($data);
     }
 
     /** Return WordPress's XML representation without modifying its markup. */

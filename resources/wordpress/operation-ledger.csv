@@ -131,7 +131,7 @@ REST,DELETE /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.
 REST,GET /,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1360,JOOWP-169,implemented
 REST,GET /oembed/1.0,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,JOOWP-169,implemented
 REST,GET /oembed/1.0/embed,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-oembed-controller.php:119,JOOWP-168,implemented
-REST,GET /oembed/1.0/proxy,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-oembed-controller.php:169,JOOWP-3,unmapped
+REST,GET /oembed/1.0/proxy,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-oembed-controller.php:169,JOOWP-170,implemented
 REST,GET /wp-abilities/v1,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,JOOWP-169,implemented
 REST,GET /wp-abilities/v1/abilities,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-list-controller.php:88,JOOWP-3,unmapped
 REST,GET /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-list-controller.php:158,JOOWP-3,unmapped

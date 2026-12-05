@@ -57,6 +57,7 @@ require __DIR__ . '/block-types-fixture.php';
 require __DIR__ . '/block-discovery-fixture.php';
 require __DIR__ . '/block-renderer-fixture.php';
 require __DIR__ . '/oembed-fixture.php';
+require __DIR__ . '/oembed-proxy-fixture.php';
 require __DIR__ . '/rest-indexes-fixture.php';
 require __DIR__ . '/synced-blocks-fixture.php';
 require __DIR__ . '/synced-block-history-fixture.php';
@@ -202,6 +203,7 @@ try {
     verifyBlockTypesRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyBlockDiscoveryRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyOEmbed($admin, new SiteClient($config), $url);
+    verifyOEmbedProxy($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     $created = $admin->request('POST', 'wp/v2/posts', [], [
         'status' => 'draft', 'title' => 'JOOWP-13 SDK consumer smoke', 'content' => $content,
     ]);

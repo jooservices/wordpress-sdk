@@ -57,6 +57,7 @@ require __DIR__ . '/block-types-fixture.php';
 require __DIR__ . '/block-discovery-fixture.php';
 require __DIR__ . '/block-renderer-fixture.php';
 require __DIR__ . '/oembed-fixture.php';
+require __DIR__ . '/rest-indexes-fixture.php';
 require __DIR__ . '/synced-blocks-fixture.php';
 require __DIR__ . '/synced-block-history-fixture.php';
 require __DIR__ . '/custom-taxonomies-fixture.php';
@@ -194,6 +195,7 @@ $stockId = null;
 $customPluginActive = false;
 $mediaIds = [];
 try {
+    verifyRestIndexes(new SiteClient($config), $url);
     verifySettingsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyPluginsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyThemesRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);

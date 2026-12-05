@@ -9,6 +9,8 @@ use JOOservices\WordPressSdk\SiteClient;
 $site = new SiteClient('https://example.com', credentials: new ApplicationPassword($user, $password));
 $discovery = $site->discovery();
 $index = $discovery->index();
+$siteIndex = $discovery->siteIndex();
+$namespaceIndex = $discovery->namespaceIndex('wp/v2');
 if ($index->hasNamespace('wp/v2') && $index->hasRoute('wp/v2/posts')) {
     $advertised = $index->advertisedMethods('wp/v2/posts');
 }
@@ -19,6 +21,8 @@ $readStatus = $discovery->probeRead('wp/v2/users/me');
 ```
 
 `index()` reads the site's REST root. It returns namespace names and exact registry route patterns with advertised HTTP methods. `options($concreteRoute)` reads an OPTIONS document with advertised methods and recursively normalized schema arrays. Custom HTTP method tokens are retained, including methods such as `X_CUSTOM`; methods are case-sensitive. Numeric JSON schema property names can be accessed with their equivalent integer PHP array keys, such as `$schema['properties'][123]`. An absent or disabled route returns the SDK's HTTP exception, usually status 404. A malformed discovery document raises `wordpresssdk.discovery.invalid` without copying the response body into the error.
+
+`siteIndex()` reads `GET /` and returns an `IndexDocument` with typed site identity (`name`, `description`, `url`, `home`), a `RouteIndex`, and `data` containing every field returned by WordPress, including authentication and route metadata. `namespaceIndex($namespace)` reads `GET /{namespace}` and returns the same document shape with the requested namespace and its complete route metadata. Both methods use the configured REST root and current identity. `data` is a recursively normalized PHP array; it is not a permission-filtered view. Pass a registered namespace such as `wp/v2` or `oembed/1.0`. Invalid namespace syntax or a mismatched/malformed index raises a typed SDK error.
 
 **Advertised is not authorized.** WordPress's [discovery guide](https://developer.wordpress.org/rest-api/using-the-rest-api/discovery/) describes the index, and its [schema guide](https://developer.wordpress.org/rest-api/extending-the-rest-api/schema/) describes OPTIONS. In a local WordPress 7.1.5 test, anonymous, administrator and subscriber received the same POST method in the index and OPTIONS for `wp/v2/posts`, although anonymous POST returned 401 and subscriber POST returned 403. Neither document is a permission-filtered method list. The SDK therefore names these values `advertisedMethods` and never presents them as allowed methods.
 

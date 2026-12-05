@@ -1,6 +1,24 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-181",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/sidebars.md",
+      "evidence": [
+        "tests/Unit/SidebarsClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/sidebars-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/sidebars",
+        "GET /wp/v2/sidebars/(?P<id>[\\w-]+)",
+        "POST /wp/v2/sidebars/(?P<id>[\\w-]+)",
+        "PUT /wp/v2/sidebars/(?P<id>[\\w-]+)",
+        "PATCH /wp/v2/sidebars/(?P<id>[\\w-]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-180",
       "surface": "REST",
       "status": "implemented",

@@ -218,8 +218,8 @@ REST,GET /wp/v2/posts/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9
 REST,GET /wp/v2/posts/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,JOOWP-175,implemented
 REST,GET /wp/v2/search,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-search-controller.php:127,JOOWP-20,implemented
 REST,GET /wp/v2/settings,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:79,JOOWP-152,implemented
-REST,GET /wp/v2/sidebars,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:121,JOOWP-3,unmapped
-REST,GET /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:190,JOOWP-3,unmapped
+REST,GET /wp/v2/sidebars,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:121,JOOWP-181,implemented
+REST,GET /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:190,JOOWP-181,implemented
 REST,GET /wp/v2/statuses,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-post-statuses-controller.php:111,JOOWP-123,implemented
 REST,GET /wp/v2/statuses/(?P<status>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-post-statuses-controller.php:196,JOOWP-123,implemented
 REST,GET /wp/v2/tags,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235,JOOWP-120,implemented
@@ -271,7 +271,7 @@ REST,PATCH /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core
 REST,PATCH /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:461,JOOWP-156,implemented
 REST,PATCH /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-174,implemented
 REST,PATCH /wp/v2/settings,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:145,JOOWP-153,implemented
-REST,PATCH /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221,JOOWP-3,unmapped
+REST,PATCH /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221,JOOWP-181,implemented
 REST,PATCH /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-120,implemented
 REST,"PATCH /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,JOOWP-3,unmapped
 REST,"PATCH /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,JOOWP-3,unmapped
@@ -315,7 +315,7 @@ REST,POST /wp/v2/posts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/r
 REST,POST /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-174,implemented
 REST,POST /wp/v2/posts/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:211,JOOWP-175,implemented
 REST,POST /wp/v2/settings,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:145,JOOWP-153,implemented
-REST,POST /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221,JOOWP-3,unmapped
+REST,POST /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221,JOOWP-181,implemented
 REST,POST /wp/v2/tags,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:527,JOOWP-120,implemented
 REST,POST /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-120,implemented
 REST,POST /wp/v2/template-parts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:448,JOOWP-3,unmapped
@@ -349,7 +349,7 @@ REST,PUT /wp/v2/pages/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,
 REST,PUT /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:461,JOOWP-156,implemented
 REST,PUT /wp/v2/posts/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-174,implemented
 REST,PUT /wp/v2/settings,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-settings-controller.php:145,JOOWP-153,implemented
-REST,PUT /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221,JOOWP-3,unmapped
+REST,PUT /wp/v2/sidebars/(?P<id>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-sidebars-controller.php:221,JOOWP-181,implemented
 REST,PUT /wp/v2/tags/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-120,implemented
 REST,"PUT /wp/v2/template-parts/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,JOOWP-3,unmapped
 REST,"PUT /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/\w%-]+)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-templates-controller.php:367,JOOWP-3,unmapped

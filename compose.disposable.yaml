@@ -51,6 +51,7 @@ services:
       - ./resources/wordpress/fixture-block-renderer/joowp-block-renderer.php:/var/www/html/wp-content/mu-plugins/joowp-block-renderer.php:ro
       - ./resources/wordpress/fixture-synced-block-history/joowp-synced-block-history.php:/var/www/html/wp-content/mu-plugins/joowp-synced-block-history.php:ro
       - ./resources/wordpress/fixture-menu-location/joowp-menu-location.php:/var/www/html/wp-content/mu-plugins/joowp-menu-location.php:ro
+      - ./resources/wordpress/fixture-sidebar/joowp-sidebar.php:/var/www/html/wp-content/mu-plugins/joowp-sidebar.php:ro
       - ./resources/wordpress/fixture-abilities/joowp-abilities.php:/var/www/html/wp-content/mu-plugins/joowp-abilities.php:ro
       - ./resources/wordpress/fixture-font-collections/joowp-font-collections.php:/var/www/html/wp-content/mu-plugins/joowp-font-collections.php:ro
 

@@ -22,7 +22,10 @@ BOT_BLOCK = re.compile(
     re.DOTALL,
 )  # the review bot appends its summary to the description; the guard reads only what a person wrote
 PLACEHOLDER_KEY = re.compile(r"\b[A-Z][A-Z0-9]*-0+\b")
-PLACEHOLDER_CONTENT = re.compile(r"(?im)^\s*(?:[-*]\s*)?(?:TODO|TBD)\b")  # a section that only promises content
+PLACEHOLDER_CONTENT = re.compile(r"(?im)^\s*(?:[-*]\s*)?(?:TODO|TBD|TBC|WIP)\b")
+UNFINISHED_EVIDENCE = re.compile(
+    r"(?im)^[ \t]*(?:[-*][ \t]*)?(?:run[ \t]+|will[ \t]+run[ \t]+|to[ \t]+run[ \t]+|pending\b|not[ \t]+run\b|tests?[ \t]+pending\b|ci[ \t]+pending\b)"
+)
 TEMPLATE_SHA256 = "b4c7219e7dd0775374ceef27dab585560e51914e485b65ecb335cffc96fccfcf"  # sha256 of the reviewed project template
 JIRA_BASE = re.compile(r"^Ticket:\s*\[[^\]]+\]\((https?://\S*?)[A-Z][A-Z0-9]*-0+\)\s*$", re.MULTILINE)
 TICKET_LINE = re.compile(r"^Ticket:\s*\[([^\]]+)\]\((https?://[^)\s]+)\)\s*$", re.MULTILINE)
@@ -57,6 +60,8 @@ def structure_problems(template: str, body: str) -> list[str]:
             problems.append(f"the section '{heading[3:]}' is empty")
         elif PLACEHOLDER_CONTENT.search(content):
             problems.append(f"the section '{heading[3:]}' contains a placeholder")
+        elif heading in ("## Tests", "## Verification") and UNFINISHED_EVIDENCE.search(content):
+            problems.append(f"the section '{heading[3:]}' needs completed local evidence")
     return problems
 
 
@@ -70,20 +75,25 @@ def template_problems(template: str) -> list[str]:
 
 
 def ticket_problems(profile: dict[str, Any], body: str, title: str, branch: str, jira_base: str = "") -> list[str]:
-    match = TICKET_LINE.search(sections(body).get("## Jira", ""))
+    jira = sections(body).get("## Jira", "")
+    lines = TICKET_LINE.findall(jira)
+    match = TICKET_LINE.search(jira)
     if match is None:
         return ["the Jira section needs a line `Ticket: [KEY](https://...)`"]
+    if len(lines) != 1 or len(jira.splitlines()) != 1:
+        return ["the Jira section must contain exactly one ticket link"]
     key = match.group(1)
     pattern = profile["ticketKeyRegex"]
     if not re.fullmatch(pattern, key) or PLACEHOLDER_KEY.fullmatch(key):
         return [f"'{key}' is not a real ticket key"]
     if jira_base and match.group(2) != f"{jira_base}{key}":
         return [f"the ticket link must point to {key} in Jira ({jira_base}{key})"]
-    return [
-        f"the ticket {key} is not in the {where}"
-        for where, text in (("PR title", title), ("branch name", branch))
-        if key not in re.findall(pattern, text)
-    ]
+    problems = []
+    for where, text in (("PR title", title), ("branch name", branch)):
+        keys = re.findall(pattern, text)
+        if keys != [key]:
+            problems.append(f"the {where} must contain only the ticket {key}")
+    return problems
 
 
 def trace_problems(profile: dict[str, Any], texts: dict[str, str]) -> list[str]:

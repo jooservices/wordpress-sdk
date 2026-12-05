@@ -82,9 +82,10 @@ supplies and what a site adds is recorded per surface in `resources/wordpress/co
 A green inventory comparison is not operation coverage. The separate `operation-coverage.json`
 links implementation tickets to individual operations, contracts and runnable evidence. Rows stay
 `unmapped` until their owning ticket supplies a PHP contract, permission/error scenarios and
-independent live evidence. JOOWP-17 classifies nine media REST identities, JOOWP-18
-classifies seven comments REST identities, JOOWP-122 classifies seven category REST
-identities, JOOWP-120 classifies seven tag REST identities, and JOOWP-123 classifies six definition GET identities as `implemented`; all other rows remain `unmapped`.
+independent live evidence. The current ledger classifies 126 of 439 identities as
+`implemented` and 313 as `unmapped`; JOOWP-28 supplies the nine Abilities REST
+identities. The ledger itself is the authoritative per-operation status and
+owner record.
 
 ## Reproducible commands
 

@@ -69,6 +69,23 @@ On 2026-12-05, the updated JOOWP-12 consumer passed on a fresh WordPress 7.1.5 d
 
 ## REST contract inventory gate
 
+The installed Composer consumer also exercises the Abilities REST API through
+`tools/abilities-fixture.php`. Its disposable MU plugin is mounted from
+`resources/wordpress/fixture-abilities/` and verifies list/detail/category
+contracts, metadata-driven execution, persisted state, roles, hidden abilities,
+and WordPress method restrictions on every tested WordPress version.
+
+On 2026-12-05, JOOWP-28's installed Composer consumer passed against disposable
+WordPress 7.1.5, 7.0.9 and 6.9.12. It checked all nine Abilities REST route/method
+identities through discovery or execution, category and ability lists/details,
+pagination, independent REST readback of a formatted persisted value,
+metadata-selected GET/POST/DELETE and WordPress's 405 restrictions for wrong
+verbs including PUT/PATCH. It also checked hidden Abilities, permissions for
+subscriber and anonymous users, and deletion. The disposable projects were removed. Local
+`make verify` passed 255 PHPUnit tests with three fixture-dependent skips,
+2354 assertions, 36 tooling tests and 100% per-file line coverage across
+112 source files. CI must repeat the final commit before merge.
+
 On 2026-12-05, JOOWP-19's read-only users consumer passed on disposable WordPress 7.1.5, 7.0.9 and 6.9.12. Each installed Composer consumer checked the live GET route/OPTIONS identities, all 15 collection arguments, representative filter behavior, typed and projected user records, pagination, administrator/subscriber/anonymous permissions, missing users and independent cURL REST readback. Every run removed its Compose containers, volumes and network. Local `make verify` passed 162 PHPUnit tests (including three integration tests skipped without a live fixture), 1024 assertions, 36 Python tooling tests and 100% per-file line coverage across 60 source files. The PR's exact-head CI and review gates remain pending.
 
 On 2026-12-05, JOOWP-147's installed Composer consumer passed on disposable WordPress 7.1.5, 7.0.9 and 6.9.12. It checked the nine user write method identities, typed create/update/delete, all three update aliases on item and current-user routes, role denials, duplicate username handling, independent REST readback and temporary-user cleanup. WordPress returns HTTP 500 with `existing_user_login` for a duplicate username; the SDK maps that specific Core error to validation while keeping the response body private. CodeRabbit found that a failed user write could expose the password in captured PHP exception arguments; the SDK now marks password-bearing parameters sensitive and a unit test verifies all seven write methods with `zend.exception_ignore_args=0`. Local `make verify` passed 169 PHPUnit tests (three live integration tests skipped without a fixture), 1099 assertions, 36 Python tooling tests and 100% per-file line coverage across 62 source files. CI must repeat the final review-fix commit and all three versions.

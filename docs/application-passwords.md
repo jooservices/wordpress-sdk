@@ -12,3 +12,15 @@ $all = $passwords->list();
 The record exposes `uuid`, `name`, `appId`, `created`, `lastUsed`, `lastIp` and `additional`. The generated credential secret is never part of a read record. If WordPress unexpectedly returns a secret in a read response, parsing fails with `wordpresssdk.response.invalid`. WordPress permissions still control which user's metadata can be read. An unauthenticated read produces `wordpresssdk.auth.unauthorized`; a forbidden cross-user read produces `wordpresssdk.auth.forbidden`.
 
 JOOWP-148 owns only the three Core GET method identities: collection, item and introspection. Credential creation is JOOWP-149, updates are JOOWP-150, and revocation is JOOWP-151. No database connection is used; requests go through the WordPress REST API. The [WordPress Application Password REST reference](https://developer.wordpress.org/rest-api/reference/application-passwords/) describes the source API. The repository's versioned REST snapshots and operation ledger are the exact route and method contract tested by this SDK.
+
+## One-time creation (JOOWP-149)
+
+Use `create($name, $appId)` on the same resource. `name` must contain non-whitespace text; `appId` is optional and, when supplied, must be a UUID or an empty string as WordPress permits. The result is `ApplicationPasswordCreated`: `metadata` is the normal read-only record, and `revealPassword()` explicitly returns the generated secret or `null` if the server omitted it.
+
+```php
+$created = $site->applicationPasswords()->create('My integration');
+$secret = $created->revealPassword(); // Save it securely now; WordPress will not return it again.
+$uuid = $created->metadata->uuid;
+```
+
+The one-time result omits the secret from `toArray()`, JSON output, debug dumps, `var_export()` and DTO comparisons; it rejects copying and PHP serialization. Never log or persist the full HTTP response from a raw `SiteClient::request()` call. A later `list()` or `get()` returns only metadata. Creation maps exactly the collection POST operation in the Core ledger. Update and revoke remain JOOWP-150/151.

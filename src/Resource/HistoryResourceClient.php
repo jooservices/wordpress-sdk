@@ -64,7 +64,14 @@ abstract readonly class HistoryResourceClient
 
     public function get(int $id, string $context = 'view'): RevisionRecord
     {
-        return $this->record($this->send('GET', $id, ['context' => $context]));
+        $record = $this->record($this->send('GET', $id, ['context' => $context]));
+        if ($record->id !== $id) {
+            throw new WordPressSdkException(
+                'WordPress returned a different history item.',
+                sdkCode: 'wordpresssdk.resource.missing',
+            );
+        }
+        return $record;
     }
 
     /** @param array<string, mixed> $query

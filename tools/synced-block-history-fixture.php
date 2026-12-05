@@ -116,6 +116,20 @@ function verifySyncedBlockHistory(
             && ($autosaveRaw['content']['raw'] ?? null) === $working,
             'synced block autosave raw markup mismatch',
         );
+        $wrongAutosaveId = $autosave->id + 1000000;
+        $wrongRaw = independentContentRead(
+            $siteUrl, 'joowp13_admin', $adminPassword,
+            'blocks/' . $blockId . '/autosaves', $wrongAutosaveId, ['context' => 'edit'],
+        );
+        requireConsumer(($wrongRaw['id'] ?? null) === $autosave->id,
+            'WordPress synced block autosave ID behavior changed');
+        try {
+            $autosaves->get($wrongAutosaveId, 'edit');
+            throw new RuntimeException('consumer: mismatched synced block autosave ID was returned');
+        } catch (WordPressSdkException $error) {
+            requireConsumer($error->errorCode() === 'wordpresssdk.resource.missing',
+                'synced block autosave ID mismatch category');
+        }
         $parentRaw = independentContentRead($siteUrl, 'joowp13_admin', $adminPassword, 'blocks', $blockId, ['context' => 'edit']);
         requireConsumer(($parentRaw['content']['raw'] ?? null) === $saved, 'autosave changed published synced block');
 

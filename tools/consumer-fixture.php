@@ -47,6 +47,7 @@ require __DIR__ . '/settings-read-fixture.php';
 require __DIR__ . '/settings-write-fixture.php';
 require __DIR__ . '/plugins-read-fixture.php';
 require __DIR__ . '/plugins-install-fixture.php';
+require __DIR__ . '/plugins-status-fixture.php';
 require __DIR__ . '/custom-taxonomies-fixture.php';
 require __DIR__ . '/users-read-fixture.php';
 require __DIR__ . '/users-write-fixture.php';
@@ -531,5 +532,6 @@ try {
         $admin->request('DELETE', 'wp/v2/posts/' . $postId, ['force' => true]);
     }
 }
+verifyPluginStatus($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
 verifyPluginInstall($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
-echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/definitions/custom-taxonomies/plugins-read/plugin-install/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";

@@ -1,6 +1,22 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-156",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/plugins.md",
+      "evidence": [
+        "tests/Unit/PluginStatusTest.php",
+        "tools/consumer-fixture.php",
+        "tools/plugins-status-fixture.php"
+      ],
+      "operations": [
+        "PATCH /wp/v2/plugins/(?P<plugin>[^.\\/]+(?:\\/[^.\\/]+)?)",
+        "POST /wp/v2/plugins/(?P<plugin>[^.\\/]+(?:\\/[^.\\/]+)?)",
+        "PUT /wp/v2/plugins/(?P<plugin>[^.\\/]+(?:\\/[^.\\/]+)?)"
+      ]
+    },
+    {
       "ticket": "JOOWP-155",
       "surface": "REST",
       "status": "implemented",

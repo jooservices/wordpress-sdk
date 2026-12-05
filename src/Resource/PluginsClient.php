@@ -7,6 +7,7 @@ namespace JOOservices\WordPressSdk\Resource;
 use JOOservices\WordPressSdk\Dto\ApiResponse;
 use JOOservices\WordPressSdk\Dto\PluginRecord;
 use JOOservices\WordPressSdk\Dto\PluginInstall;
+use JOOservices\WordPressSdk\Dto\PluginStatusWrite;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\SiteClient;
 
@@ -51,6 +52,36 @@ final readonly class PluginsClient
     public function get(string $plugin, string $context = 'view'): PluginRecord
     {
         $data = $this->site->read(self::item($plugin), ['context' => $context])->data;
+        if (! is_array($data) || $data === [] || array_is_list($data)) {
+            throw self::invalid();
+        }
+        return PluginRecord::fromWordPress($data);
+    }
+
+    public function update(string $plugin, PluginStatusWrite $write, string $context = 'view'): PluginRecord
+    {
+        return $this->write('POST', $plugin, $write, $context);
+    }
+
+    public function replace(string $plugin, PluginStatusWrite $write, string $context = 'view'): PluginRecord
+    {
+        return $this->write('PUT', $plugin, $write, $context);
+    }
+
+    public function patch(string $plugin, PluginStatusWrite $write, string $context = 'view'): PluginRecord
+    {
+        return $this->write('PATCH', $plugin, $write, $context);
+    }
+
+    private function write(string $method, string $plugin, PluginStatusWrite $write, string $context): PluginRecord
+    {
+        $response = ApiResponse::fromHttpResult($this->site->request(
+            $method,
+            self::item($plugin),
+            ['context' => $context],
+            $write->toBody(),
+        ));
+        $data = $response->data;
         if (! is_array($data) || $data === [] || array_is_list($data)) {
             throw self::invalid();
         }

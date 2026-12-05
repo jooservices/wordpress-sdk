@@ -23,4 +23,16 @@ The REST route accepts only `slug` and optional `status` (`inactive` by default,
 
 The disposable E2E fixture pins the Classic Editor package to the WordPress.org 1.6.7 archive and verifies its SHA-256 (`4b2b45b19c61f627ff8730222692a691023dea3435b35b8db95a2418b45ece65`) before installation. This pin belongs to the test site, since the production REST API has no version argument. The installed Composer consumer independently reads the installed version and activation status from WordPress, then deactivates and deletes the fixture plugin in `finally` so repeated fixture runs remain independent. No production site is contacted.
 
-Activation/status changes and deletion of an existing plugin belong to JOOWP-156 and JOOWP-158. The installed Composer consumer compares reads and installation with independent REST responses on disposable WordPress 7.1.5, 7.0.9 and 6.9.12.
+JOOWP-156 changes the state of an already installed plugin through all three Core REST aliases:
+
+```php
+use JOOservices\WordPressSdk\Dto\PluginStatusWrite;
+
+$active = $site->plugins()->update('classic-editor/classic-editor', new PluginStatusWrite('active'));
+$inactive = $site->plugins()->replace('classic-editor/classic-editor', new PluginStatusWrite('inactive'));
+$activeAgain = $site->plugins()->patch('classic-editor/classic-editor', new PluginStatusWrite('active'));
+```
+
+`update`, `replace` and `patch` use POST, PUT and PATCH respectively. They accept only `active` or `inactive` and return the final `PluginRecord`. The optional context argument controls the response projection. WordPress enforces activation permissions and rejects missing plugins; the SDK maps failures into its stable error categories. Package version upgrades are not supported by these routes.
+
+Deletion of an existing plugin belongs to JOOWP-158. The installed Composer consumer compares reads, installation and status changes with independent REST responses on disposable WordPress 7.1.5, 7.0.9 and 6.9.12.

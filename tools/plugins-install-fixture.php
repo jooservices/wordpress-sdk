@@ -47,11 +47,39 @@ function verifyPluginInstall(
         requireConsumer($error->errorCode() === 'wordpresssdk.resource.missing', 'missing plugin package category');
     }
 
-    $installed = $admin->plugins()->install(new PluginInstall('classic-editor', 'active'));
-    requireConsumer($installed->plugin === 'classic-editor/classic-editor', 'installed plugin identifier mismatch');
-    requireConsumer($installed->version === '1.6.7', 'installed plugin version is not pinned');
-    requireConsumer($installed->status === 'active', 'requested plugin activation did not persist');
-    $raw = independentPluginRead($siteUrl, $adminPassword, '/classic-editor/classic-editor', ['context' => 'edit']);
-    requireConsumer(($raw['plugin'] ?? null) === $installed->plugin, 'independent plugin install readback missing');
-    requireConsumer(($raw['version'] ?? null) === '1.6.7' && ($raw['status'] ?? null) === 'active', 'independent plugin install state mismatch');
+    $pluginId = 'classic-editor/classic-editor';
+    try {
+        $admin->plugins()->get($pluginId);
+        throw new RuntimeException('consumer: pinned fixture plugin already installed');
+    } catch (WordPressSdkException $error) {
+        requireConsumer($error->errorCode() === 'wordpresssdk.resource.missing', 'pre-install plugin state mismatch');
+    }
+
+    try {
+        $installed = $admin->plugins()->install(new PluginInstall('classic-editor', 'active'));
+        requireConsumer($installed->plugin === $pluginId, 'installed plugin identifier mismatch');
+        requireConsumer($installed->version === '1.6.7', 'installed plugin version is not pinned');
+        requireConsumer($installed->status === 'active', 'requested plugin activation did not persist');
+        $raw = independentPluginRead($siteUrl, $adminPassword, '/' . $pluginId, ['context' => 'edit']);
+        requireConsumer(($raw['plugin'] ?? null) === $installed->plugin, 'independent plugin install readback missing');
+        requireConsumer(
+            ($raw['version'] ?? null) === '1.6.7' && ($raw['status'] ?? null) === 'active',
+            'independent plugin install state mismatch',
+        );
+    } finally {
+        try {
+            $current = $admin->plugins()->get($pluginId);
+        } catch (WordPressSdkException $error) {
+            if ($error->errorCode() !== 'wordpresssdk.resource.missing') {
+                throw $error;
+            }
+            $current = null;
+        }
+        if ($current !== null) {
+            if ($current->status !== 'inactive') {
+                $admin->request('POST', 'wp/v2/plugins/' . $pluginId, body: ['status' => 'inactive']);
+            }
+            $admin->request('DELETE', 'wp/v2/plugins/' . $pluginId);
+        }
+    }
 }

@@ -39,12 +39,14 @@ function verifyMenuLocationResources(SiteClient $admin, SiteClient $subscriber, 
         );
         $typed = $locations->list('edit');
         $raw = independentContentRead($url, 'joowp13_admin', $password, 'menu-locations', query: ['context' => 'edit']);
+        requireConsumer(array_keys($typed) === array_keys($raw), 'menu location collection keys mismatch');
+        requireConsumer(isset($typed[$slug]), 'primary menu location missing');
+        requireConsumer(isset($typed['footer.links']), 'dotted menu location missing');
         requireConsumer(
-            array_keys($typed) === array_keys($raw)
-            && isset($typed[$slug])
-            && $typed[$slug]->name === $slug
+            $typed[$slug]->name === $slug
             && $typed[$slug]->menu === $menuId
             && $typed[$slug]->description === 'JOO WordPress SDK fixture primary menu'
+            && $typed['footer.links']->name === 'footer.links'
             && ($raw[$slug]['menu'] ?? null) === $menuId,
             'menu location collection mismatch',
         );

@@ -22,7 +22,11 @@ final class MenuLocationRecord extends Dto
     /** @param array<array-key, mixed> $data */
     public static function fromWordPress(array $data, string $location): self
     {
-        if ($location === '' || ! array_key_exists('name', $data) || $data['name'] !== $location) {
+        if (
+            $location === '' || ! array_key_exists('name', $data)
+            || ! (is_string($data['name']) || is_int($data['name']))
+            || (string) $data['name'] !== $location
+        ) {
             throw self::invalid();
         }
         $description = $data['description'] ?? null;

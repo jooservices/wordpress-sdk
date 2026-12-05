@@ -31,7 +31,7 @@ final readonly class MenuLocationsClient
         $locations = [];
         foreach ($data as $name => $record) {
             $location = (string) $name;
-            if (! self::validLocation($location) || ! is_array($record)) {
+            if (! is_array($record)) {
                 throw self::invalid();
             }
             $locations[$location] = MenuLocationRecord::fromWordPress($record, $location);

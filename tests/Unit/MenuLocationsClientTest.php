@@ -64,10 +64,20 @@ final class MenuLocationsClientTest extends TestCase
     public function testNumericOnlyLocationSlugRetainsItsRecord(): void
     {
         $http = new QueueClient([
-            new Response(200, [], '{"123":{"name":"123","description":"Numeric","menu":0}}'),
+            new Response(200, [], '{"123":{"name":123,"description":"Numeric","menu":0}}'),
         ]);
         $locations = (new SiteClient(new SiteConfig('https://example.test'), $http))->menuLocations();
         self::assertSame('123', $locations->list()[123]->name);
+    }
+
+    public function testCollectionAllowsRegisteredNameOutsideItemRoutePattern(): void
+    {
+        $http = new QueueClient([
+            new Response(200, [], '{"footer.links":{"name":"footer.links","description":"Footer","menu":0}}'),
+        ]);
+        $locations = (new SiteClient(new SiteConfig('https://example.test'), $http))->menuLocations();
+        self::assertSame('footer.links', $locations->list()['footer.links']->name);
+        $this->assertError(static fn() => $locations->get('footer.links'), 'wordpresssdk.request.invalid');
     }
 
     public function testInvalidSlugsAndResponsesAreRejected(): void
@@ -93,7 +103,7 @@ final class MenuLocationsClientTest extends TestCase
         );
         foreach (
             ['null', '[{"name":"header"}]', '{"header":"bad"}',
-            '{"bad/slug":{"name":"bad/slug"}}', '{"header":{"name":"other"}}'] as $json
+            '{"":{"name":""}}', '{"header":{"name":"other"}}'] as $json
         ) {
             $bad = (new SiteClient(new SiteConfig('https://example.test'), new QueueClient([
                 new Response(200, [], $json),

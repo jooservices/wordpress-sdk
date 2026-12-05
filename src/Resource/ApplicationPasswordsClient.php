@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace JOOservices\WordPressSdk\Resource;
 
 use JOOservices\WordPressSdk\Dto\ApiResponse;
+use JOOservices\WordPressSdk\Dto\ApplicationPasswordBulkDeletion;
 use JOOservices\WordPressSdk\Dto\ApplicationPasswordCollection;
 use JOOservices\WordPressSdk\Dto\ApplicationPasswordCreated;
+use JOOservices\WordPressSdk\Dto\ApplicationPasswordDeletion;
 use JOOservices\WordPressSdk\Dto\ApplicationPasswordRecord;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\SiteClient;
@@ -56,6 +58,26 @@ final readonly class ApplicationPasswordsClient
     public function patch(string $uuid, string $name): ApplicationPasswordRecord
     {
         return $this->write('PATCH', $uuid, $name);
+    }
+
+    public function delete(string $uuid): ApplicationPasswordDeletion
+    {
+        $data = ApiResponse::fromHttpResult(
+            $this->site->request('DELETE', $this->route . '/' . self::uuid($uuid))
+        )->data;
+        if (! is_array($data) || ($data !== [] && array_is_list($data))) {
+            throw self::invalid();
+        }
+        return ApplicationPasswordDeletion::fromWordPress($data);
+    }
+
+    public function deleteAll(): ApplicationPasswordBulkDeletion
+    {
+        $data = ApiResponse::fromHttpResult($this->site->request('DELETE', $this->route))->data;
+        if (! is_array($data) || ($data !== [] && array_is_list($data))) {
+            throw self::invalid();
+        }
+        return ApplicationPasswordBulkDeletion::fromWordPress($data);
     }
 
     public function get(string $uuid, string $context = 'view'): ApplicationPasswordRecord

@@ -23,7 +23,7 @@ $secret = $created->revealPassword(); // Save it securely now; WordPress will no
 $uuid = $created->metadata->uuid;
 ```
 
-The one-time result omits the secret from `toArray()`, JSON output, debug dumps, `var_export()` and DTO comparisons; it rejects copying and PHP serialization. Never log or persist the full HTTP response from a raw `SiteClient::request()` call. A later `list()` or `get()` returns only metadata. Creation maps exactly the collection POST operation in the Core ledger. Update methods are below; revocation remains JOOWP-151.
+The one-time result omits the secret from `toArray()`, JSON output, debug dumps, `var_export()` and DTO comparisons; it rejects copying and PHP serialization. Never log or persist the full HTTP response from a raw `SiteClient::request()` call. A later `list()` or `get()` returns only metadata. Creation maps exactly the collection POST operation in the Core ledger. Update and revocation methods are below.
 
 ## Metadata updates (JOOWP-150)
 
@@ -35,4 +35,15 @@ $record = $site->applicationPasswords($userId)->replace($uuid, name: 'New name')
 $record = $site->applicationPasswords()->patch($uuid, name: 'Final name');
 ```
 
-JOOWP-150 maps only the three item update method identities. Current-user and authorized numeric-user paths share the same methods; WordPress enforces permission. Revocation remains JOOWP-151.
+JOOWP-150 maps only the three item update method identities. Current-user and authorized numeric-user paths share the same methods; WordPress enforces permission.
+
+## Revocation (JOOWP-151)
+
+Use `delete($uuid)` to revoke one credential. It returns `ApplicationPasswordDeletion` with `deleted === true` and a typed `previous` metadata record. Use `deleteAll()` to revoke every credential for the addressed user. It returns `ApplicationPasswordBulkDeletion` with `deleted === true` and the number revoked in `count`. These calls are permanent. They accept `me` by default or an authorized numeric user ID; WordPress enforces permissions.
+
+```php
+$one = $site->applicationPasswords()->delete($uuid);
+$all = $site->applicationPasswords($temporaryUserId)->deleteAll();
+```
+
+The generated secret is never present in the deletion DTOs. A server response that unexpectedly contains one is rejected. Revoked credentials stop authenticating immediately; the consumer E2E tests this against disposable WordPress sites. Bulk revocation should be used only after the application has selected the intended user, because it also revokes the credential currently used for authentication when it belongs to that user. JOOWP-151 maps exactly the two Core DELETE method identities in the operation ledger.

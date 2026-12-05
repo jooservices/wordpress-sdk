@@ -114,22 +114,24 @@ final class ContentResourceClientTest extends TestCase
 
     public function testTypedPageMapsItemsAndKeepsFiltersAndMetadata(): void
     {
-        $http = new RecordingClient(new Response(
-            200,
-            ['X-WP-Total' => '1', 'X-WP-TotalPages' => '1'],
-            '[{"id":3,"type":"post","title":{"rendered":"Hello"}}]',
-        ));
-        $site = new SiteClient(new SiteConfig('https://example.test'), $http);
-        $page = $site->posts()->page(['include' => [3], 'per_page' => 1]);
+        foreach (['posts' => 'post', 'pages' => 'page'] as $resource => $type) {
+            $http = new RecordingClient(new Response(
+                200,
+                ['X-WP-Total' => '1', 'X-WP-TotalPages' => '1'],
+                '[{"id":3,"type":"' . $type . '","title":{"rendered":"Hello"}}]',
+            ));
+            $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+            $page = $site->{$resource}()->page(['include' => [3], 'per_page' => 1]);
 
-        self::assertSame(3, $page->items[0]->id);
-        self::assertSame('Hello', $page->items[0]->title?->rendered);
-        self::assertSame(1, $page->total);
-        self::assertSame(['include' => [3], 'per_page' => 1], $page->filters);
-        self::assertSame(
-            'https://example.test/wp-json/wp/v2/posts?include%5B0%5D=3&per_page=1&page=1',
-            (string) $http->request?->getUri(),
-        );
+            self::assertSame(3, $page->items[0]->id);
+            self::assertSame('Hello', $page->items[0]->title?->rendered);
+            self::assertSame(1, $page->total);
+            self::assertSame(['include' => [3], 'per_page' => 1], $page->filters);
+            self::assertSame(
+                'https://example.test/wp-json/wp/v2/' . $resource . '?include%5B0%5D=3&per_page=1&page=1',
+                (string) $http->request?->getUri(),
+            );
+        }
     }
 
     public function testSyncedBlockCollectionPreservesRawMarkupAndExtensionFields(): void

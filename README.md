@@ -2,7 +2,7 @@
 
 Standalone PHP 8.5+ Composer package for applications that will talk to WordPress through its APIs. It has no runtime dependency on WordPress or its database. The project is developed under [JOOWP-1](https://jooservices.atlassian.net/browse/JOOWP-1) and is licensed under MIT.
 
-The package foundation is tracked in [JOOWP-7](https://jooservices.atlassian.net/browse/JOOWP-7). JOOWP-9 adds REST request execution through `SiteClient`; JOOWP-10 adds caller-supplied WordPress Application Password authentication. JOOWP-12 provides decoded responses, pagination and detailed error categories. JOOWP-15 adds typed posts and pages clients. JOOWP-16 adds discovered custom post type routes, revisions and autosaves. JOOWP-17 adds media uploads and attachment/image operations.
+The package foundation is tracked in [JOOWP-7](https://jooservices.atlassian.net/browse/JOOWP-7). JOOWP-9 adds REST request execution through `SiteClient`; JOOWP-10 adds caller-supplied WordPress Application Password authentication. JOOWP-12 provides decoded responses, pagination and detailed error categories. JOOWP-15 adds typed posts and pages clients; JOOWP-174 verifies their 14 stock CRUD operations across the supported WordPress versions. JOOWP-16 adds discovered custom post type routes, revisions and autosaves. JOOWP-17 adds media uploads and attachment/image operations.
 
 ```bash
 composer require jooservices/wordpress-sdk

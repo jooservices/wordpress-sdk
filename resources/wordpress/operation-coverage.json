@@ -1,6 +1,26 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-180",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/widgets.md",
+      "evidence": [
+        "tests/Unit/WidgetsClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/widgets-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/widgets",
+        "GET /wp/v2/widgets/(?P<id>[\\w\\-]+)",
+        "POST /wp/v2/widgets",
+        "POST /wp/v2/widgets/(?P<id>[\\w\\-]+)",
+        "PUT /wp/v2/widgets/(?P<id>[\\w\\-]+)",
+        "PATCH /wp/v2/widgets/(?P<id>[\\w\\-]+)",
+        "DELETE /wp/v2/widgets/(?P<id>[\\w\\-]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-178",
       "surface": "REST",
       "status": "implemented",

@@ -55,6 +55,7 @@ require __DIR__ . '/plugins-status-fixture.php';
 require __DIR__ . '/themes-read-fixture.php';
 require __DIR__ . '/block-types-fixture.php';
 require __DIR__ . '/widget-types-fixture.php';
+require __DIR__ . '/widgets-fixture.php';
 require __DIR__ . '/block-discovery-fixture.php';
 require __DIR__ . '/block-renderer-fixture.php';
 require __DIR__ . '/oembed-fixture.php';
@@ -122,7 +123,7 @@ function independentContentRead(
     array $query = [],
     int $expectedStatus = 200,
 ): array {
-    if (in_array($resource, ['posts', 'pages', 'blocks', 'navigation', 'media', 'comments', 'categories', 'tags', 'menus', 'menu-items', 'menu-locations', 'search', 'settings'], true)) {
+    if (in_array($resource, ['posts', 'pages', 'blocks', 'navigation', 'media', 'comments', 'categories', 'tags', 'menus', 'menu-items', 'menu-locations', 'search', 'settings', 'widgets'], true)) {
         $route = 'wp/v2/' . $resource;
     } elseif (preg_match('~^sdk/v1/(?:library-items(?:/[1-9][0-9]*/(?:revisions|autosaves))?|genres|labels)$~D', $resource) === 1) {
         $route = $resource;
@@ -214,6 +215,7 @@ try {
     verifyThemesRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyBlockTypesRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyWidgetTypes($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
+    verifyWidgets($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyBlockDiscoveryRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyOEmbed($admin, new SiteClient($config), $url);
     verifyOEmbedProxy($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
@@ -595,4 +597,4 @@ try {
 }
 verifyPluginStatus($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
 verifyPluginInstall($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
-echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/menus/menu-items/menu-locations/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/plugin-delete/themes-read/block-types/widget-types/block-discovery/block-renderer/oembed/site-health/synced-blocks/synced-block-history/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/menus/menu-items/menu-locations/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/plugin-delete/themes-read/block-types/widget-types/widgets/block-discovery/block-renderer/oembed/site-health/synced-blocks/synced-block-history/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";

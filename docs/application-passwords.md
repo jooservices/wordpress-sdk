@@ -23,4 +23,16 @@ $secret = $created->revealPassword(); // Save it securely now; WordPress will no
 $uuid = $created->metadata->uuid;
 ```
 
-The one-time result omits the secret from `toArray()`, JSON output, debug dumps, `var_export()` and DTO comparisons; it rejects copying and PHP serialization. Never log or persist the full HTTP response from a raw `SiteClient::request()` call. A later `list()` or `get()` returns only metadata. Creation maps exactly the collection POST operation in the Core ledger. Update and revoke remain JOOWP-150/151.
+The one-time result omits the secret from `toArray()`, JSON output, debug dumps, `var_export()` and DTO comparisons; it rejects copying and PHP serialization. Never log or persist the full HTTP response from a raw `SiteClient::request()` call. A later `list()` or `get()` returns only metadata. Creation maps exactly the collection POST operation in the Core ledger. Update methods are below; revocation remains JOOWP-151.
+
+## Metadata updates (JOOWP-150)
+
+Call `update($uuid, $name)` for POST, `replace(...)` for PUT, or `patch(...)` for PATCH. The name must contain non-whitespace text. Each method returns `ApplicationPasswordRecord` metadata, never the generated password; a secret in an unexpected update response is rejected as invalid data. WordPress lists `app_id` among the update route arguments, but its controller deliberately omits that field when updating an existing credential, and its storage method only changes `name`. Set `app_id` at creation; it cannot be changed by these WordPress Core update routes. The SDK therefore does not offer a misleading update argument for it.
+
+```php
+$record = $site->applicationPasswords()->update($uuid, name: 'Renamed integration');
+$record = $site->applicationPasswords($userId)->replace($uuid, name: 'New name');
+$record = $site->applicationPasswords()->patch($uuid, name: 'Final name');
+```
+
+JOOWP-150 maps only the three item update method identities. Current-user and authorized numeric-user paths share the same methods; WordPress enforces permission. Revocation remains JOOWP-151.

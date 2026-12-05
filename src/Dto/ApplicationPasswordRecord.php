@@ -23,7 +23,7 @@ final class ApplicationPasswordRecord extends Dto
     }
 
     /** @param array<array-key, mixed> $data */
-    public static function fromWordPress(array $data): self
+    public static function fromWordPress(#[\SensitiveParameter] array $data): self
     {
         foreach (['password', 'user_pass', 'application_password'] as $secret) {
             if (array_key_exists($secret, $data)) {

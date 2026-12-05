@@ -38,7 +38,48 @@ final readonly class ApplicationPasswordsClient
 
     public function create(string $name, ?string $appId = null): ApplicationPasswordCreated
     {
-        if (trim($name) === '') {
+        return ApplicationPasswordCreated::fromHttpResult(
+            $this->site->request('POST', $this->route, body: self::fields($name, $appId))
+        );
+    }
+
+    public function update(string $uuid, string $name): ApplicationPasswordRecord
+    {
+        return $this->write('POST', $uuid, $name);
+    }
+
+    public function replace(string $uuid, string $name): ApplicationPasswordRecord
+    {
+        return $this->write('PUT', $uuid, $name);
+    }
+
+    public function patch(string $uuid, string $name): ApplicationPasswordRecord
+    {
+        return $this->write('PATCH', $uuid, $name);
+    }
+
+    public function get(string $uuid, string $context = 'view'): ApplicationPasswordRecord
+    {
+        return self::record($this->site->read($this->route . '/' . self::uuid($uuid), ['context' => $context]));
+    }
+
+    public function introspect(string $context = 'view'): ApplicationPasswordRecord
+    {
+        return self::record($this->site->read($this->route . '/introspect', ['context' => $context]));
+    }
+
+    private function write(string $method, string $uuid, string $name): ApplicationPasswordRecord
+    {
+        $route = $this->route . '/' . self::uuid($uuid);
+        return self::record(ApiResponse::fromHttpResult(
+            $this->site->request($method, $route, body: self::fields($name, null))
+        ));
+    }
+
+    /** @return array<string, string> */
+    private static function fields(?string $name, ?string $appId): array
+    {
+        if ($name !== null && trim($name) === '') {
             throw new WordPressSdkException(
                 'Application Password name must contain non-whitespace text.',
                 sdkCode: 'wordpresssdk.request.invalid',
@@ -53,21 +94,14 @@ final readonly class ApplicationPasswordsClient
                 sdkCode: 'wordpresssdk.request.invalid',
             );
         }
-        $body = ['name' => $name];
+        $body = [];
+        if ($name !== null) {
+            $body['name'] = $name;
+        }
         if ($appId !== null) {
             $body['app_id'] = $appId;
         }
-        return ApplicationPasswordCreated::fromHttpResult($this->site->request('POST', $this->route, body: $body));
-    }
-
-    public function get(string $uuid, string $context = 'view'): ApplicationPasswordRecord
-    {
-        return self::record($this->site->read($this->route . '/' . self::uuid($uuid), ['context' => $context]));
-    }
-
-    public function introspect(string $context = 'view'): ApplicationPasswordRecord
-    {
-        return self::record($this->site->read($this->route . '/introspect', ['context' => $context]));
+        return $body;
     }
 
     private static function uuid(string $uuid): string
@@ -81,7 +115,7 @@ final readonly class ApplicationPasswordsClient
         return $uuid;
     }
 
-    private static function record(ApiResponse $response): ApplicationPasswordRecord
+    private static function record(#[\SensitiveParameter] ApiResponse $response): ApplicationPasswordRecord
     {
         if (! is_array($response->data) || ($response->data !== [] && array_is_list($response->data))) {
             throw self::invalid();

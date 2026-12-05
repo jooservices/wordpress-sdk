@@ -7,6 +7,14 @@
 
 declare(strict_types=1);
 
+add_action('rest_api_init', static function (): void {
+    register_setting('general', 'joowp_sdk_fixture_setting', [
+        'type' => 'string',
+        'default' => 'fixture-value',
+        'show_in_rest' => true,
+    ]);
+});
+
 add_action('init', static function (): void {
     register_taxonomy('sdk_genre', ['sdk_book'], [
         'label' => 'SDK Genres',

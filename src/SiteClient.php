@@ -32,6 +32,7 @@ use JOOservices\WordPressSdk\Resource\TaxonomyTermsClient;
 use JOOservices\WordPressSdk\Resource\UsersClient;
 use JOOservices\WordPressSdk\Resource\ApplicationPasswordsClient;
 use JOOservices\WordPressSdk\Resource\SearchClient;
+use JOOservices\WordPressSdk\Resource\SettingsClient;
 
 final readonly class SiteClient
 {
@@ -96,6 +97,11 @@ final readonly class SiteClient
     public function search(): SearchClient
     {
         return new SearchClient($this);
+    }
+
+    public function settings(): SettingsClient
+    {
+        return new SettingsClient($this);
     }
 
     public function users(): UsersClient

@@ -1,6 +1,26 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-161",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/synced-blocks.md",
+      "evidence": [
+        "tests/Unit/ContentResourceClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/synced-blocks-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/blocks",
+        "POST /wp/v2/blocks",
+        "GET /wp/v2/blocks/(?P<id>[\\d]+)",
+        "POST /wp/v2/blocks/(?P<id>[\\d]+)",
+        "PUT /wp/v2/blocks/(?P<id>[\\d]+)",
+        "PATCH /wp/v2/blocks/(?P<id>[\\d]+)",
+        "DELETE /wp/v2/blocks/(?P<id>[\\d]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-160",
       "surface": "REST",
       "status": "implemented",

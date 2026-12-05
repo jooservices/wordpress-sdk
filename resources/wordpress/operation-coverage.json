@@ -178,6 +178,22 @@
       "operations": [
         "POST /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords"
       ]
+    },
+    {
+      "ticket": "JOOWP-150",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/application-passwords.md",
+      "evidence": [
+        "tests/Unit/ApplicationPasswordUpdateClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/application-passwords-update-fixture.php"
+      ],
+      "operations": [
+        "POST /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/(?P<uuid>[\\w\\-]+)",
+        "PUT /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/(?P<uuid>[\\w\\-]+)",
+        "PATCH /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/(?P<uuid>[\\w\\-]+)"
+      ]
     }
   ]
 }

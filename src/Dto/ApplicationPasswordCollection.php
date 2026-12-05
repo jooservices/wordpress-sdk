@@ -16,7 +16,7 @@ final class ApplicationPasswordCollection extends Dto
     }
 
     /** @param array<array-key, mixed> $data */
-    public static function fromWordPress(array $data): self
+    public static function fromWordPress(#[\SensitiveParameter] array $data): self
     {
         if (! array_is_list($data)) {
             throw new WordPressSdkException(

@@ -134,11 +134,13 @@ function verifyMenuItemResources(SiteClient $admin, SiteClient $subscriber, stri
             requireConsumer($error->errorCode() === 'wordpresssdk.validation.failed',
                 'menu item validation category');
         }
-        foreach (array_reverse($itemIds) as $itemId) {
-            requireConsumer($items->delete($itemId)->record->id === $itemId, 'menu item deletion mismatch');
+        while ($itemIds !== []) {
+            $itemId = $itemIds[count($itemIds) - 1];
+            $deletion = $items->delete($itemId);
+            array_pop($itemIds);
+            requireConsumer($deletion->record->id === $itemId, 'menu item deletion mismatch');
             independentContentRead($url, 'joowp13_admin', $password, 'menu-items', $itemId, expectedStatus: 404);
         }
-        $itemIds = [];
     } finally {
         foreach (array_reverse($itemIds) as $itemId) {
             $items->delete($itemId);

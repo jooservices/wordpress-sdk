@@ -163,6 +163,21 @@
         "GET /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/(?P<uuid>[\\w\\-]+)",
         "GET /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/introspect"
       ]
+    },
+    {
+      "ticket": "JOOWP-149",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/application-passwords.md",
+      "evidence": [
+        "tests/Unit/ApplicationPasswordCreatedTest.php",
+        "tests/Unit/ApplicationPasswordCreateClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/application-passwords-create-fixture.php"
+      ],
+      "operations": [
+        "POST /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords"
+      ]
     }
   ]
 }

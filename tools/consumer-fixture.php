@@ -46,6 +46,7 @@ require __DIR__ . '/custom-taxonomies-fixture.php';
 require __DIR__ . '/users-read-fixture.php';
 require __DIR__ . '/users-write-fixture.php';
 require __DIR__ . '/application-passwords-read-fixture.php';
+require __DIR__ . '/application-passwords-create-fixture.php';
 $installedPath = dirname($autoload) . '/composer/installed.json';
 $payload = json_decode((string) file_get_contents($installedPath), true, 512, JSON_THROW_ON_ERROR);
 $packages = is_array($payload) && array_is_list($payload) ? $payload : (is_array($payload) ? ($payload['packages'] ?? []) : []);
@@ -450,6 +451,7 @@ try {
     verifyTagResources($admin, $subscriber, $url, $credentials['admin'], $stockId);
     verifyUsersRead($admin, $subscriber, $url, $credentials['admin'], $credentials['subscriber']);
     verifyApplicationPasswordReads($admin, $subscriber, $url, $credentials['admin'], $credentials['subscriber']);
+    verifyApplicationPasswordCreate($admin, $subscriber, $url, $credentials['admin'], $credentials['subscriber']);
     try {
         $media->uploads()->uploadBytes('large', 'joowp17-large.txt', 'text/plain', maxBytes: 2);
         throw new RuntimeException('consumer: oversized upload succeeded');
@@ -515,4 +517,4 @@ try {
         $admin->request('DELETE', 'wp/v2/posts/' . $postId, ['force' => true]);
     }
 }
-echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/definitions/custom-taxonomies/users-read/users-write/app-password-reads/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/definitions/custom-taxonomies/users-read/users-write/app-password-reads/app-password-create/format/cleanup passed via installed Composer package\n";

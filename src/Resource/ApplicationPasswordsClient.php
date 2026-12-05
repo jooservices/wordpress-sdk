@@ -6,11 +6,12 @@ namespace JOOservices\WordPressSdk\Resource;
 
 use JOOservices\WordPressSdk\Dto\ApiResponse;
 use JOOservices\WordPressSdk\Dto\ApplicationPasswordCollection;
+use JOOservices\WordPressSdk\Dto\ApplicationPasswordCreated;
 use JOOservices\WordPressSdk\Dto\ApplicationPasswordRecord;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\SiteClient;
 
-/** Read-only metadata API for one WordPress user's Application Passwords. */
+/** Application Password API for one WordPress user. */
 final readonly class ApplicationPasswordsClient
 {
     private string $route;
@@ -33,6 +34,30 @@ final readonly class ApplicationPasswordsClient
             throw self::invalid();
         }
         return ApplicationPasswordCollection::fromWordPress($data);
+    }
+
+    public function create(string $name, ?string $appId = null): ApplicationPasswordCreated
+    {
+        if (trim($name) === '') {
+            throw new WordPressSdkException(
+                'Application Password name must contain non-whitespace text.',
+                sdkCode: 'wordpresssdk.request.invalid',
+            );
+        }
+        if (
+            $appId !== null && $appId !== ''
+            && preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/iD', $appId) !== 1
+        ) {
+            throw new WordPressSdkException(
+                'Application Password app_id must be a UUID or empty string.',
+                sdkCode: 'wordpresssdk.request.invalid',
+            );
+        }
+        $body = ['name' => $name];
+        if ($appId !== null) {
+            $body['app_id'] = $appId;
+        }
+        return ApplicationPasswordCreated::fromHttpResult($this->site->request('POST', $this->route, body: $body));
     }
 
     public function get(string $uuid, string $context = 'view'): ApplicationPasswordRecord

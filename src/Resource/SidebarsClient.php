@@ -31,7 +31,7 @@ final readonly class SidebarsClient
         }
         $records = [];
         foreach ($data as $item) {
-            if (! is_array($item) || $item === [] || array_is_list($item)) {
+            if (! is_array($item) || ($item !== [] && array_is_list($item))) {
                 throw DefinitionFields::invalid();
             }
             $records[] = SidebarRecord::fromWordPress($item);

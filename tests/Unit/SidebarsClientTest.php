@@ -66,15 +66,22 @@ final class SidebarsClientTest extends TestCase
 
     public function testSparseCollectionAndItem(): void
     {
-        $http = new QueueClient([self::response([['name' => 'Sidebar']]), self::response(['name' => 'Sidebar'])]);
+        $http = new QueueClient([
+            self::response([['name' => 'Sidebar']]),
+            self::response([[]]),
+            self::response(['name' => 'Sidebar']),
+        ]);
         $sidebars = (new SiteClient(new SiteConfig('https://example.test'), $http))->sidebars();
         $listed = $sidebars->list(['_fields' => 'name']);
         self::assertNull($listed[0]->id);
         self::assertNull($listed[0]->widgets);
         self::assertNull($listed[0]->status);
+        self::assertNull($sidebars->list(['_fields' => 'extension'])[0]->id);
         self::assertSame('sidebar-1', $sidebars->get('sidebar-1', ['_fields' => 'name'])->id);
         self::assertSame('_fields=name', $http->requests[0]->getUri()->getQuery());
-        self::assertSame('_fields=name', $http->requests[1]->getUri()->getQuery());
+        self::assertSame('_fields=extension', $http->requests[1]->getUri()->getQuery());
+        self::assertSame('_fields=name', $http->requests[2]->getUri()->getQuery());
+        self::assertSame('footer.sidebar', SidebarRecord::fromWordPress(['id' => 'footer.sidebar'])->id);
         self::assertSame([['id' => 'text-2']], SidebarRecord::fromWordPress([
             'widgets' => [['id' => 'text-2']],
         ])->widgets);
@@ -86,6 +93,7 @@ final class SidebarsClientTest extends TestCase
         foreach (
             [
             static fn() => $sidebars->get('../users'),
+            static fn() => $sidebars->get('footer.sidebar'),
             static fn() => $sidebars->update('', new SidebarWrite()),
             static fn() => $sidebars->patch('a/b', new SidebarWrite()),
             static fn() => (new SidebarWrite(['text-2', 'text-2']))->toBody(),
@@ -103,7 +111,7 @@ final class SidebarsClientTest extends TestCase
 
     public function testMalformedResponsesAndWordPressErrors(): void
     {
-        foreach (['{"wrong":"shape"}', '[2]', '[[]]'] as $body) {
+        foreach (['{"wrong":"shape"}', '[2]', '[[1]]'] as $body) {
             self::assertCode(
                 static fn() => self::withResponse(new Response(200, [], $body))->list(),
                 'wordpresssdk.response.invalid',
@@ -111,7 +119,7 @@ final class SidebarsClientTest extends TestCase
         }
         foreach (
             [
-            ['id' => '../bad'], ['id' => 'other'], ['id' => 3],
+                ['id' => 'other'], ['id' => 3],
             ['name' => false], ['description' => []], ['class' => 3],
             ['status' => 'unknown'], ['status' => []],
             ['before_widget' => 3], ['after_widget' => 3],

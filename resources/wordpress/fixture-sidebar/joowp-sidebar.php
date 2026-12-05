@@ -17,4 +17,8 @@ add_action('widgets_init', static function (): void {
         'before_title' => '<h2>',
         'after_title' => '</h2>',
     ]);
+    register_sidebar([
+        'id' => 'footer.sidebar',
+        'name' => 'JOO WordPress SDK dotted sidebar',
+    ]);
 });

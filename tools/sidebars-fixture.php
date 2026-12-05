@@ -69,6 +69,10 @@ function verifySidebars(
             in_array($sidebarId, array_map(static fn($sidebar): ?string => $sidebar->id, $listed), true),
             'fixture sidebar missing',
         );
+        requireConsumer(
+            in_array('footer.sidebar', array_map(static fn($sidebar): ?string => $sidebar->id, $listed), true),
+            'dotted sidebar missing from collection',
+        );
         $initial = $sidebars->get($sidebarId, ['context' => 'edit']);
         $original = $initial->widgets;
         requireConsumer(
@@ -85,6 +89,10 @@ function verifySidebars(
             $sidebars->get($sidebarId, ['_fields' => 'name'])->id === $sidebarId
             && $sidebars->list(['_fields' => 'name'])[0]->id === null,
             'sidebar sparse response mismatch',
+        );
+        requireConsumer(
+            $sidebars->list(['_fields' => 'unknown'])[0]->id === null,
+            'sidebar empty sparse collection item was rejected',
         );
         foreach (
             [
@@ -162,11 +170,14 @@ function verifySidebars(
             );
         }
     } finally {
-        if ($original !== null) {
-            $sidebars->update($sidebarId, new SidebarWrite($original));
-        }
-        foreach ($ids as $widgetId) {
-            $widgets->delete($widgetId);
+        try {
+            if ($original !== null) {
+                $sidebars->update($sidebarId, new SidebarWrite($original));
+            }
+        } finally {
+            foreach ($ids as $widgetId) {
+                $widgets->delete($widgetId);
+            }
         }
     }
 }

@@ -31,10 +31,7 @@ final class SidebarRecord extends Dto
     public static function fromWordPress(array $data, ?string $expectedId = null): self
     {
         $id = DefinitionFields::text($data, 'id');
-        if (
-            $id !== null
-            && (preg_match('/^[A-Za-z0-9_-]+$/D', $id) !== 1 || ($expectedId !== null && $id !== $expectedId))
-        ) {
+        if ($id !== null && $expectedId !== null && $id !== $expectedId) {
             throw DefinitionFields::invalid();
         }
         $status = DefinitionFields::text($data, 'status');

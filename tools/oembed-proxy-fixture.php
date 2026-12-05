@@ -68,13 +68,16 @@ function verifyOEmbedProxy(
             str_contains(independentPublicHtml($siteUrl, $post->link), '<strong>đúng định dạng</strong>'),
             'proxy source post lost formatting',
         );
-        foreach ([$anonymous, $subscriber] as $lowerRole) {
+        foreach ([
+            ['client' => $anonymous, 'error' => 'wordpresssdk.auth.unauthorized'],
+            ['client' => $subscriber, 'error' => 'wordpresssdk.auth.forbidden'],
+        ] as $case) {
             try {
-                $lowerRole->oEmbed()->proxy($post->link);
+                $case['client']->oEmbed()->proxy($post->link);
                 throw new RuntimeException('consumer: lower role unexpectedly accessed proxy');
             } catch (WordPressSdkException $error) {
                 requireConsumer(
-                    in_array($error->errorCode(), ['wordpresssdk.auth.unauthorized', 'wordpresssdk.auth.forbidden'], true),
+                    $error->errorCode() === $case['error'],
                     'proxy lower-role error category',
                 );
             }

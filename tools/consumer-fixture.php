@@ -45,6 +45,7 @@ require __DIR__ . '/definitions-fixture.php';
 require __DIR__ . '/search-fixture.php';
 require __DIR__ . '/settings-read-fixture.php';
 require __DIR__ . '/settings-write-fixture.php';
+require __DIR__ . '/plugins-read-fixture.php';
 require __DIR__ . '/custom-taxonomies-fixture.php';
 require __DIR__ . '/users-read-fixture.php';
 require __DIR__ . '/users-write-fixture.php';
@@ -179,6 +180,7 @@ $customPluginActive = false;
 $mediaIds = [];
 try {
     verifySettingsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
+    verifyPluginsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     $created = $admin->request('POST', 'wp/v2/posts', [], [
         'status' => 'draft', 'title' => 'JOOWP-13 SDK consumer smoke', 'content' => $content,
     ]);
@@ -528,4 +530,4 @@ try {
         $admin->request('DELETE', 'wp/v2/posts/' . $postId, ['force' => true]);
     }
 }
-echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/definitions/custom-taxonomies/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/definitions/custom-taxonomies/plugins-read/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";

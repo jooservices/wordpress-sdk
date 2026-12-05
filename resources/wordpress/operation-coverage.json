@@ -1,6 +1,21 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-157",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/themes.md",
+      "evidence": [
+        "tests/Unit/ThemesClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/themes-read-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/themes",
+        "GET /wp/v2/themes/(?P<stylesheet>[^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)"
+      ]
+    },
+    {
       "ticket": "JOOWP-156",
       "surface": "REST",
       "status": "implemented",

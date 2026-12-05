@@ -48,6 +48,7 @@ require __DIR__ . '/settings-write-fixture.php';
 require __DIR__ . '/plugins-read-fixture.php';
 require __DIR__ . '/plugins-install-fixture.php';
 require __DIR__ . '/plugins-status-fixture.php';
+require __DIR__ . '/themes-read-fixture.php';
 require __DIR__ . '/custom-taxonomies-fixture.php';
 require __DIR__ . '/users-read-fixture.php';
 require __DIR__ . '/users-write-fixture.php';
@@ -183,6 +184,7 @@ $mediaIds = [];
 try {
     verifySettingsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyPluginsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
+    verifyThemesRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     $created = $admin->request('POST', 'wp/v2/posts', [], [
         'status' => 'draft', 'title' => 'JOOWP-13 SDK consumer smoke', 'content' => $content,
     ]);
@@ -534,4 +536,4 @@ try {
 }
 verifyPluginStatus($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
 verifyPluginInstall($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
-echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/themes-read/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";

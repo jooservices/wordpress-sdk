@@ -27,8 +27,8 @@ def body(ticket: str = "JOOWP-176") -> str:
         "Why": "CI feedback arrives after the PR has already opened.",
         "Out of scope": "No SDK runtime API change.",
         "Risk / decisions": "The existing CI guard remains the rule source.",
-        "Tests": "Local preflight success and failure cases.",
-        "Verification": "Run make precheck and make verify.",
+        "Tests": "Local preflight success and failure cases passed.",
+        "Verification": "make precheck passed; make verify passed.",
     }
     return "\n\n".join(f"## {heading}\n\n{content}" for heading, content in values.items())
 
@@ -52,7 +52,36 @@ class OpenPrTest(unittest.TestCase):
     def test_wrong_ticket_and_duplicate_branch_keys_fail_locally(self):
         problems = self.problems(branch="feat/JOOWP-176-JOOWP-177", content=body("JOOWP-177"))
         self.assertTrue(any("exactly one" in problem for problem in problems))
-        self.assertTrue(any("not in the PR title" in problem for problem in problems))
+        self.assertTrue(any("PR title must contain only" in problem for problem in problems))
+
+    def test_second_ticket_key_in_title_fails_locally(self):
+        title = "build(pr): Validate JOOWP-177 and PR creation (JOOWP-176)"
+        self.assertTrue(any("PR title must contain only" in p for p in self.problems(title=title)))
+
+    def test_generic_tests_and_verification_fail_locally(self):
+        content = body().replace("Local preflight success and failure cases passed.", "- Tests pending.")
+        content = content.replace("make precheck passed; make verify passed.", "- Run make verify.")
+        problems = self.problems(content=content)
+        self.assertTrue(any("section 'Tests' needs completed local evidence" in p for p in problems))
+        self.assertTrue(any("section 'Verification' needs completed local evidence" in p for p in problems))
+
+    def test_completed_run_record_passes(self):
+        content = body().replace(
+            "make precheck passed; make verify passed.",
+            "Run: make precheck passed; make verify passed.",
+        )
+        self.assertEqual(self.problems(content=content), [])
+
+    def test_unfinished_later_line_fails(self):
+        content = body().replace(
+            "make precheck passed; make verify passed.",
+            "make precheck passed.\n- Run make verify.",
+        )
+        self.assertTrue(any("section 'Verification' needs completed local evidence" in p for p in self.problems(content=content)))
+
+    def test_extra_jira_link_fails_locally(self):
+        content = body().replace("## Requirement", "Ticket: [JOOWP-177](https://jooservices.atlassian.net/browse/JOOWP-177)\n\n## Requirement")
+        self.assertTrue(any("exactly one ticket link" in p for p in self.problems(content=content)))
 
     def test_missing_template_section_and_ticket_line_fail_locally(self):
         problems = self.problems(content="## Jira\n\nJOOWP-176\n\n## What\n\nChanges")

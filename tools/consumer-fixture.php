@@ -330,6 +330,21 @@ try {
     $autosave = $books->autosaves($bookId)->create(new ContentWrite(content: 'JOOWP-16 autosaved draft'));
     requireConsumer($autosave->parent === $bookId, 'custom autosave create failed');
     requireConsumer($books->autosaves($bookId)->get($autosave->id, 'edit')->id === $autosave->id, 'custom autosave get failed');
+    $wrongAutosaveId = $autosave->id + 1000000;
+    $wrongRaw = independentContentRead(
+        $url, 'joowp13_admin', $credentials['admin'],
+        $type->route . '/' . $bookId . '/autosaves', $wrongAutosaveId,
+        ['context' => 'edit'],
+    );
+    requireConsumer(($wrongRaw['id'] ?? null) === $autosave->id,
+        'WordPress custom autosave ID behavior changed');
+    try {
+        $books->autosaves($bookId)->get($wrongAutosaveId, 'edit');
+        throw new RuntimeException('consumer: mismatched custom autosave ID was returned');
+    } catch (WordPressSdkException $error) {
+        requireConsumer($error->errorCode() === 'wordpresssdk.resource.missing',
+            'custom autosave ID mismatch category');
+    }
     $autosaveRaw = independentContentRead(
         $url, 'joowp13_admin', $credentials['admin'],
         $type->route . '/' . $bookId . '/autosaves', $autosave->id,

@@ -65,6 +65,28 @@ final class HistoryResourceClientTest extends TestCase
         );
     }
 
+    public function testHistoryGetRejectsDifferentReturnedId(): void
+    {
+        foreach (['posts', 'pages', 'blocks'] as $type) {
+            $http = new QueueClient([
+                self::options(['GET']),
+                new Response(200, [], '{"id":8,"parent":4}'),
+            ]);
+            $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+            $autosaves = match ($type) {
+                'posts' => $site->posts()->autosaves(4),
+                'pages' => $site->pages()->autosaves(4),
+                default => $site->syncedBlocks()->autosaves(4),
+            };
+            $this->assertSdkError(static fn() => $autosaves->get(9), 'wordpresssdk.resource.missing');
+            self::assertSame('/wp-json/wp/v2/' . $type . '/4/autosaves/9', $http->requests[1]->getUri()->getPath());
+        }
+
+        $http = new QueueClient([self::options(['GET']), new Response(200, [], '{"id":8,"parent":4}')]);
+        $revisions = (new SiteClient(new SiteConfig('https://example.test'), $http))->posts()->revisions(4);
+        $this->assertSdkError(static fn() => $revisions->get(9), 'wordpresssdk.resource.missing');
+    }
+
     public function testSyncedBlockHistoryCoversSixOperationsAndPreservesMarkup(): void
     {
         $markup = '<!-- wp:paragraph --><p>Tiếng Việt <strong>đậm</strong></p><!-- /wp:paragraph -->';

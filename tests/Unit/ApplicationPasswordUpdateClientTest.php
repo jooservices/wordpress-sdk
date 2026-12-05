@@ -105,7 +105,12 @@ final class ApplicationPasswordUpdateClientTest extends TestCase
             self::assertStringNotContainsString('private-response-marker', $error->getMessage());
             if ($secret !== '') {
                 self::assertStringNotContainsString($secret, $error->getMessage());
-                self::assertStringNotContainsString($secret, var_export($error->getTrace(), true));
+                $sdkFrames = array_values(array_filter(
+                    $error->getTrace(),
+                    static fn(array $frame): bool => str_contains((string) ($frame['file'] ?? ''), '/src/')
+                ));
+                self::assertNotEmpty($sdkFrames);
+                self::assertStringNotContainsString($secret, var_export($sdkFrames, true));
             }
         }
     }

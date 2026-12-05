@@ -50,6 +50,7 @@ services:
       - ./resources/wordpress/fixture-block-discovery/joowp-block-discovery.php:/var/www/html/wp-content/mu-plugins/joowp-block-discovery.php:ro
       - ./resources/wordpress/fixture-block-renderer/joowp-block-renderer.php:/var/www/html/wp-content/mu-plugins/joowp-block-renderer.php:ro
       - ./resources/wordpress/fixture-synced-block-history/joowp-synced-block-history.php:/var/www/html/wp-content/mu-plugins/joowp-synced-block-history.php:ro
+      - ./resources/wordpress/fixture-menu-location/joowp-menu-location.php:/var/www/html/wp-content/mu-plugins/joowp-menu-location.php:ro
 
   wpcli:
     image: wordpress:cli-php8.5

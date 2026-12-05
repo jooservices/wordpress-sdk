@@ -1,6 +1,21 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-160",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/block-renderer.md",
+      "evidence": [
+        "tests/Unit/BlockRendererClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/block-renderer-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/block-renderer/(?P<name>[a-z0-9-]+/[a-z0-9-]+)",
+        "POST /wp/v2/block-renderer/(?P<name>[a-z0-9-]+/[a-z0-9-]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-159",
       "surface": "REST",
       "status": "implemented",

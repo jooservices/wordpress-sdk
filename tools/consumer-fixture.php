@@ -52,6 +52,7 @@ require __DIR__ . '/plugins-status-fixture.php';
 require __DIR__ . '/themes-read-fixture.php';
 require __DIR__ . '/block-types-fixture.php';
 require __DIR__ . '/block-discovery-fixture.php';
+require __DIR__ . '/block-renderer-fixture.php';
 require __DIR__ . '/custom-taxonomies-fixture.php';
 require __DIR__ . '/users-read-fixture.php';
 require __DIR__ . '/users-write-fixture.php';
@@ -197,6 +198,7 @@ try {
     $data = json_decode($created->body, true, 512, JSON_THROW_ON_ERROR);
     $postId = is_array($data) ? ($data['id'] ?? null) : null;
     requireConsumer(is_int($postId), 'created post ID missing');
+    verifyBlockRenderer($admin, $subscriber, new SiteClient($config), $url, $credentials['admin'], $postId);
     $read = $admin->read('wp/v2/posts/' . $postId, ['context' => 'edit']);
     requireConsumer(is_array($read->data) && is_array($read->data['content'] ?? null), 'read DTO is missing content');
     $field = RawRenderedField::fromWordPress($read->data['content']);
@@ -541,4 +543,4 @@ try {
 }
 verifyPluginStatus($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
 verifyPluginInstall($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
-echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/plugin-delete/themes-read/block-types/block-discovery/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/plugin-delete/themes-read/block-types/block-discovery/block-renderer/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";

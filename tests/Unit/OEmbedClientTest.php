@@ -6,6 +6,7 @@ namespace JOOservices\WordPressSdk\Tests\Unit;
 
 use JOOservices\WordPressSdk\Configuration\SiteConfig;
 use JOOservices\WordPressSdk\Dto\OEmbedResult;
+use JOOservices\WordPressSdk\Dto\OEmbedProxyResult;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\SiteClient;
 use JOOservices\WordPressSdk\Tests\Fixtures\RecordingClient;
@@ -14,6 +15,89 @@ use PHPUnit\Framework\TestCase;
 
 final class OEmbedClientTest extends TestCase
 {
+    public function testProxyPreservesCompleteProviderDocumentAndAllArguments(): void
+    {
+        $html = '<iframe>Tiếng Việt 😊</iframe>';
+        $raw = ['provider_name' => 'Fixture', 'html' => $html, 'scripts' => ['a.js']];
+        $http = new RecordingClient(new Response(200, [], json_encode($raw, JSON_THROW_ON_ERROR)));
+        $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+        $result = $site->oEmbed()->proxy('https://example.test/post', 600, 400, false, 'xml');
+        self::assertInstanceOf(OEmbedProxyResult::class, $result);
+        self::assertSame($html, $result->html);
+        self::assertSame('Fixture', $result->providerName);
+        self::assertSame($raw, $result->data);
+        self::assertNotNull($http->request);
+        self::assertSame('GET', $http->request->getMethod());
+        self::assertSame('/wp-json/oembed/1.0/proxy', $http->request->getUri()->getPath());
+        self::assertSame(
+            'url=https%3A%2F%2Fexample.test%2Fpost&format=xml&maxwidth=600&maxheight=400&discover=0',
+            $http->request->getUri()->getQuery(),
+        );
+        $minimal = OEmbedProxyResult::fromWordPress(['html' => '<p>minimal</p>']);
+        self::assertNull($minimal->providerName);
+        self::assertSame(['html' => '<p>minimal</p>'], $minimal->data);
+        $defaultHttp = new RecordingClient(new Response(200, [], '{"html":"<p>minimal</p>"}'));
+        $defaultSite = new SiteClient(new SiteConfig('https://example.test'), $defaultHttp);
+        $defaultSite->oEmbed()->proxy('https://example.test/post');
+        self::assertNotNull($defaultHttp->request);
+        self::assertSame(
+            'url=https%3A%2F%2Fexample.test%2Fpost&format=json',
+            $defaultHttp->request->getUri()->getQuery(),
+        );
+        $defaultSite->oEmbed()->proxy('https://example.test/post', discover: true);
+        self::assertSame(
+            'url=https%3A%2F%2Fexample.test%2Fpost&format=json&discover=1',
+            $defaultHttp->request->getUri()->getQuery(),
+        );
+    }
+
+    public function testProxyRejectsInvalidInputAndResponses(): void
+    {
+        $http = new RecordingClient(new Response(200, [], '{}'));
+        $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+        self::assertCode('wordpresssdk.request.invalid', static fn() => $site->oEmbed()->proxy('/relative'));
+        self::assertCode(
+            'wordpresssdk.request.invalid',
+            static fn() => $site->oEmbed()->proxy('https://example.test', 0),
+        );
+        self::assertCode(
+            'wordpresssdk.request.invalid',
+            static fn() => $site->oEmbed()->proxy('https://example.test', maxHeight: 0),
+        );
+        self::assertCode(
+            'wordpresssdk.request.invalid',
+            static fn() => $site->oEmbed()->proxy('https://example.test', format: 'yaml'),
+        );
+        self::assertNull($http->request);
+        foreach (['{}', '[]', 'null', '{"html":false}', '{"html":"ok","provider_name":false}'] as $body) {
+            $client = new SiteClient(
+                new SiteConfig('https://example.test'),
+                new RecordingClient(new Response(200, [], $body)),
+            );
+            self::assertCode(
+                'wordpresssdk.response.invalid',
+                static fn() => $client->oEmbed()->proxy('https://example.test'),
+            );
+        }
+        self::assertCode('wordpresssdk.response.invalid', static fn() => OEmbedProxyResult::fromWordPress([
+            'html' => '<p>ok</p>', 0 => 'unexpected',
+        ]));
+        foreach (
+            [
+                401 => 'wordpresssdk.auth.unauthorized',
+                403 => 'wordpresssdk.auth.forbidden',
+                404 => 'wordpresssdk.resource.missing',
+            ] as $status => $code
+        ) {
+            $client = new SiteClient(new SiteConfig('https://example.test'), new RecordingClient(new Response(
+                $status,
+                [],
+                '{"code":"rest_forbidden","message":"private-canary"}',
+            )));
+            self::assertCode($code, static fn() => $client->oEmbed()->proxy('https://example.test'));
+        }
+    }
+
     public function testTypedResponsePreservesHtmlAndQuery(): void
     {
         $html = '<blockquote><strong>Tiếng Việt 😊</strong></blockquote>'

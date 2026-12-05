@@ -126,7 +126,7 @@ REST,DELETE /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,cor
 REST,DELETE /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:392,JOOWP-151,implemented
 REST,DELETE /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:447,JOOWP-151,implemented
 REST,DELETE /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:1019,JOOWP-147,implemented
-REST,DELETE /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:371,JOOWP-3,unmapped
+REST,DELETE /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:371,JOOWP-180,implemented
 REST,DELETE /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:770,JOOWP-3,unmapped
 REST,GET /,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1360,JOOWP-169,implemented
 REST,GET /oembed/1.0,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,JOOWP-169,implemented
@@ -253,8 +253,8 @@ REST,GET /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes
 REST,GET /wp/v2/view-config,7.1.5,7.1.5,core,,wp-includes/rest-api/endpoints/class-wp-rest-view-config-controller.php:147,JOOWP-3,unmapped
 REST,GET /wp/v2/widget-types,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:147,JOOWP-178,implemented
 REST,GET /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:281,JOOWP-178,implemented
-REST,GET /wp/v2/widgets,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:138,JOOWP-3,unmapped
-REST,GET /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:213,JOOWP-3,unmapped
+REST,GET /wp/v2/widgets,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:138,JOOWP-180,implemented
+REST,GET /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:213,JOOWP-180,implemented
 REST,GET /wp/v2/wp_pattern_category,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235,JOOWP-3,unmapped
 REST,GET /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:478,JOOWP-3,unmapped
 REST,PATCH /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82,JOOWP-28,implemented
@@ -278,7 +278,7 @@ REST,"PATCH /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[
 REST,PATCH /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:764,JOOWP-147,implemented
 REST,PATCH /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:318,JOOWP-150,implemented
 REST,PATCH /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:879,JOOWP-147,implemented
-REST,PATCH /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296,JOOWP-3,unmapped
+REST,PATCH /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296,JOOWP-180,implemented
 REST,PATCH /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-3,unmapped
 REST,POST /batch/v1,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1741,JOOWP-3,unmapped
 REST,POST /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82,JOOWP-28,implemented
@@ -331,8 +331,8 @@ REST,POST /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>
 REST,POST /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:879,JOOWP-147,implemented
 REST,POST /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+)/encode,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:465,JOOWP-178,implemented
 REST,POST /wp/v2/widget-types/(?P<id>[a-zA-Z0-9_-]+)/render,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widget-types-controller.php:610,JOOWP-178,implemented
-REST,POST /wp/v2/widgets,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:250,JOOWP-3,unmapped
-REST,POST /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296,JOOWP-3,unmapped
+REST,POST /wp/v2/widgets,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:250,JOOWP-180,implemented
+REST,POST /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296,JOOWP-180,implemented
 REST,POST /wp/v2/wp_pattern_category,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:527,JOOWP-3,unmapped
 REST,POST /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-3,unmapped
 REST,PUT /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\-\/]+?)/run,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-abilities-v1-run-controller.php:82,JOOWP-28,implemented
@@ -356,7 +356,7 @@ REST,"PUT /wp/v2/templates/(?P<id>([^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)[\/
 REST,PUT /wp/v2/users/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:764,JOOWP-147,implemented
 REST,PUT /wp/v2/users/(?P<user_id>(?:[\d]+|me))/application-passwords/(?P<uuid>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-application-passwords-controller.php:318,JOOWP-150,implemented
 REST,PUT /wp/v2/users/me,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-users-controller.php:879,JOOWP-147,implemented
-REST,PUT /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296,JOOWP-3,unmapped
+REST,PUT /wp/v2/widgets/(?P<id>[\w\-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-widgets-controller.php:296,JOOWP-180,implemented
 REST,PUT /wp/v2/wp_pattern_category/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:669,JOOWP-3,unmapped
 XML-RPC,blogger.deletePost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:142,JOOWP-3,unmapped
 XML-RPC,blogger.editPost,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/class-wp-xmlrpc-server.php:141,JOOWP-3,unmapped

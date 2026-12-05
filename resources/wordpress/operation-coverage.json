@@ -1,6 +1,20 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-152",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/settings.md",
+      "evidence": [
+        "tests/Unit/SettingsClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/settings-read-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/settings"
+      ]
+    },
+    {
       "ticket": "JOOWP-20",
       "surface": "REST",
       "status": "implemented",

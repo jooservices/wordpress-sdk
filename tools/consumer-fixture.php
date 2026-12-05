@@ -43,6 +43,7 @@ require __DIR__ . '/categories-fixture.php';
 require __DIR__ . '/tags-fixture.php';
 require __DIR__ . '/definitions-fixture.php';
 require __DIR__ . '/search-fixture.php';
+require __DIR__ . '/settings-read-fixture.php';
 require __DIR__ . '/custom-taxonomies-fixture.php';
 require __DIR__ . '/users-read-fixture.php';
 require __DIR__ . '/users-write-fixture.php';
@@ -97,7 +98,7 @@ function independentContentRead(
     array $query = [],
     int $expectedStatus = 200,
 ): array {
-    if (in_array($resource, ['posts', 'pages', 'media', 'comments', 'categories', 'tags', 'search'], true)) {
+    if (in_array($resource, ['posts', 'pages', 'media', 'comments', 'categories', 'tags', 'search', 'settings'], true)) {
         $route = 'wp/v2/' . $resource;
     } elseif (preg_match('~^sdk/v1/(?:library-items(?:/[1-9][0-9]*/(?:revisions|autosaves))?|genres|labels)$~D', $resource) === 1) {
         $route = $resource;
@@ -176,6 +177,7 @@ $stockId = null;
 $customPluginActive = false;
 $mediaIds = [];
 try {
+    verifySettingsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     $created = $admin->request('POST', 'wp/v2/posts', [], [
         'status' => 'draft', 'title' => 'JOOWP-13 SDK consumer smoke', 'content' => $content,
     ]);
@@ -273,6 +275,7 @@ try {
     $pluginRoute = 'wp/v2/plugins/sdk-custom-post-type/sdk-custom-post-type';
     $admin->request('POST', $pluginRoute, body: ['status' => 'active']);
     $customPluginActive = true;
+    verifySettingsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin'], true);
     verifyDefinitionResources($admin, $subscriber, $url, $credentials['admin']);
     verifyCustomTaxonomyTerms($admin, $subscriber, $url, $credentials['admin']);
     $type = $admin->discovery()->postType('sdk_book');

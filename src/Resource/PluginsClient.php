@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace JOOservices\WordPressSdk\Resource;
 
+use JOOservices\WordPressSdk\Dto\ApiResponse;
 use JOOservices\WordPressSdk\Dto\PluginRecord;
+use JOOservices\WordPressSdk\Dto\PluginInstall;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\SiteClient;
 
@@ -15,6 +17,16 @@ final readonly class PluginsClient
 
     public function __construct(private SiteClient $site)
     {
+    }
+
+    public function install(PluginInstall $request): PluginRecord
+    {
+        $result = ApiResponse::fromHttpResult($this->site->request('POST', self::ROUTE, body: $request->toBody()));
+        $data = $result->data;
+        if (! is_array($data) || $data === [] || array_is_list($data)) {
+            throw self::invalid();
+        }
+        return PluginRecord::fromWordPress($data);
     }
 
     /** @param array<string, mixed> $filters

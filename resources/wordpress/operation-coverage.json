@@ -1,6 +1,20 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-168",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/oembed.md",
+      "evidence": [
+        "tests/Unit/OEmbedClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/oembed-fixture.php"
+      ],
+      "operations": [
+        "GET /oembed/1.0/embed"
+      ]
+    },
+    {
       "ticket": "JOOWP-165",
       "surface": "REST",
       "status": "implemented",

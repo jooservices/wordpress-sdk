@@ -42,6 +42,7 @@ require __DIR__ . '/comments-arguments-fixture.php';
 require __DIR__ . '/categories-fixture.php';
 require __DIR__ . '/tags-fixture.php';
 require __DIR__ . '/definitions-fixture.php';
+require __DIR__ . '/search-fixture.php';
 require __DIR__ . '/custom-taxonomies-fixture.php';
 require __DIR__ . '/users-read-fixture.php';
 require __DIR__ . '/users-write-fixture.php';
@@ -96,7 +97,7 @@ function independentContentRead(
     array $query = [],
     int $expectedStatus = 200,
 ): array {
-    if (in_array($resource, ['posts', 'pages', 'media', 'comments', 'categories', 'tags'], true)) {
+    if (in_array($resource, ['posts', 'pages', 'media', 'comments', 'categories', 'tags', 'search'], true)) {
         $route = 'wp/v2/' . $resource;
     } elseif (preg_match('~^sdk/v1/(?:library-items(?:/[1-9][0-9]*/(?:revisions|autosaves))?|genres|labels)$~D', $resource) === 1) {
         $route = $resource;
@@ -339,6 +340,7 @@ try {
     $stock = $admin->posts()->create(new ContentWrite(title: 'JOOWP-16 stock revision', status: 'publish'));
     $stockId = $stock->id;
     $admin->posts()->update($stockId, new ContentWrite(content: 'Revision check'));
+    verifySearchResources($admin, $subscriber, new SiteClient($config), $url, $credentials['admin'], $stockId);
     $stockRevision = $admin->posts()->revisions($stockId)->list()->items[0] ?? null;
     requireConsumer($stockRevision !== null, 'stock revision missing');
     try {

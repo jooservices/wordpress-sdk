@@ -1,6 +1,20 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-20",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/search.md",
+      "evidence": [
+        "tests/Unit/SearchClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/search-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/search"
+      ]
+    },
+    {
       "ticket": "JOOWP-17",
       "surface": "REST",
       "status": "implemented",

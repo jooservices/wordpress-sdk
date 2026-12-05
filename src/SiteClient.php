@@ -31,6 +31,7 @@ use JOOservices\WordPressSdk\Resource\StatusesClient;
 use JOOservices\WordPressSdk\Resource\TaxonomyTermsClient;
 use JOOservices\WordPressSdk\Resource\UsersClient;
 use JOOservices\WordPressSdk\Resource\ApplicationPasswordsClient;
+use JOOservices\WordPressSdk\Resource\SearchClient;
 
 final readonly class SiteClient
 {
@@ -90,6 +91,11 @@ final readonly class SiteClient
     public function comments(): CommentsClient
     {
         return new CommentsClient($this);
+    }
+
+    public function search(): SearchClient
+    {
+        return new SearchClient($this);
     }
 
     public function users(): UsersClient

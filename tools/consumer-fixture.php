@@ -63,6 +63,7 @@ require __DIR__ . '/abilities-fixture.php';
 require __DIR__ . '/font-collections-fixture.php';
 require __DIR__ . '/navigations-fixture.php';
 require __DIR__ . '/posts-pages-contract-fixture.php';
+require __DIR__ . '/posts-pages-history-fixture.php';
 require __DIR__ . '/synced-blocks-fixture.php';
 require __DIR__ . '/synced-block-history-fixture.php';
 require __DIR__ . '/custom-taxonomies-fixture.php';
@@ -123,7 +124,7 @@ function independentContentRead(
         $route = 'wp/v2/' . $resource;
     } elseif (preg_match('~^sdk/v1/(?:library-items(?:/[1-9][0-9]*/(?:revisions|autosaves))?|genres|labels)$~D', $resource) === 1) {
         $route = $resource;
-    } elseif (preg_match('~^blocks/[1-9][0-9]*/(?:revisions|autosaves)$~D', $resource) === 1) {
+    } elseif (preg_match('~^(?:blocks|posts|pages)/[1-9][0-9]*/(?:revisions|autosaves)$~D', $resource) === 1) {
         $route = 'wp/v2/' . $resource;
     } else {
         throw new RuntimeException('consumer: invalid independent resource');
@@ -301,6 +302,7 @@ try {
             is_array($patchedField) && ($patchedField['raw'] ?? null) === $patchContent,
             'independent REST lost changed PATCH content',
         );
+        verifyPostsPagesHistory($admin, $url, $credentials['admin'], $resource, $created->id, $patchContent);
         $trashed = $client->delete($created->id);
         requireConsumer(! $trashed->permanent && $trashed->record->status === 'trash', 'typed Trash failed');
         $trashRaw = independentContentRead($url, 'joowp13_admin', $credentials['admin'], $resource, $created->id, ['context' => 'edit']);

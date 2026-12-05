@@ -91,6 +91,15 @@ final class ApplicationPasswordCreated extends Dto
         );
     }
 
+    /** @throws WordPressSdkException One-time results cannot be copied. */
+    public function __clone(): void
+    {
+        throw new WordPressSdkException(
+            'One-time Application Password results cannot be copied.',
+            sdkCode: 'wordpresssdk.request.invalid',
+        );
+    }
+
     private static function invalid(): WordPressSdkException
     {
         return new WordPressSdkException(

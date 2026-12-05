@@ -56,6 +56,18 @@ final class ApplicationPasswordCreatedTest extends TestCase
         }
     }
 
+    public function testNativeCloneIsRejected(): void
+    {
+        $created = ApplicationPasswordCreated::fromWordPress([
+            'uuid' => self::UUID,
+            'name' => 'Consumer',
+            'password' => bin2hex(random_bytes(24)),
+        ]);
+        $this->expectException(WordPressSdkException::class);
+        $copy = clone $created;
+        self::assertNotSame($created, $copy);
+    }
+
     public function testMissingPasswordIsRepresentedExplicitly(): void
     {
         $created = ApplicationPasswordCreated::fromWordPress(['uuid' => self::UUID, 'name' => 'Consumer']);

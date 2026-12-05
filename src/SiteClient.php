@@ -33,6 +33,7 @@ use JOOservices\WordPressSdk\Resource\UsersClient;
 use JOOservices\WordPressSdk\Resource\ApplicationPasswordsClient;
 use JOOservices\WordPressSdk\Resource\SearchClient;
 use JOOservices\WordPressSdk\Resource\SettingsClient;
+use JOOservices\WordPressSdk\Resource\PluginsClient;
 
 final readonly class SiteClient
 {
@@ -102,6 +103,11 @@ final readonly class SiteClient
     public function settings(): SettingsClient
     {
         return new SettingsClient($this);
+    }
+
+    public function plugins(): PluginsClient
+    {
+        return new PluginsClient($this);
     }
 
     public function users(): UsersClient

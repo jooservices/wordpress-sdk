@@ -155,9 +155,9 @@ REST,GET /wp/v2/block-directory/search,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,cor
 REST,GET /wp/v2/block-patterns/categories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-pattern-categories-controller.php:83,JOOWP-3,unmapped
 REST,GET /wp/v2/block-patterns/patterns,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-patterns-controller.php:104,JOOWP-3,unmapped
 REST,GET /wp/v2/block-renderer/(?P<name>[a-z0-9-]+/[a-z0-9-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-renderer-controller.php:153,JOOWP-3,unmapped
-REST,GET /wp/v2/block-types,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:133,JOOWP-3,unmapped
-REST,GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:133,JOOWP-3,unmapped
-REST,GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+)/(?P<name>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:231,JOOWP-3,unmapped
+REST,GET /wp/v2/block-types,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:133,JOOWP-21,implemented
+REST,GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:133,JOOWP-21,implemented
+REST,GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+)/(?P<name>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:231,JOOWP-21,implemented
 REST,GET /wp/v2/blocks,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,JOOWP-3,unmapped
 REST,GET /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,JOOWP-3,unmapped
 REST,GET /wp/v2/blocks/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,JOOWP-3,unmapped

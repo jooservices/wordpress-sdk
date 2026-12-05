@@ -1,6 +1,22 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-21",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/block-types.md",
+      "evidence": [
+        "tests/Unit/BlockTypesClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/block-types-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/block-types",
+        "GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+)",
+        "GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+)/(?P<name>[a-zA-Z0-9_-]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-158",
       "surface": "REST",
       "status": "implemented",

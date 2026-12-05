@@ -44,6 +44,7 @@ use JOOservices\WordPressSdk\Resource\MenusClient;
 use JOOservices\WordPressSdk\Resource\MenuItemsClient;
 use JOOservices\WordPressSdk\Resource\MenuLocationsClient;
 use JOOservices\WordPressSdk\Resource\OEmbedClient;
+use JOOservices\WordPressSdk\Resource\AbilitiesClient;
 
 final readonly class SiteClient
 {
@@ -168,6 +169,11 @@ final readonly class SiteClient
     public function oEmbed(): OEmbedClient
     {
         return new OEmbedClient($this);
+    }
+
+    public function abilities(): AbilitiesClient
+    {
+        return new AbilitiesClient($this);
     }
 
     public function users(): UsersClient

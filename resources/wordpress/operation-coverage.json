@@ -1,6 +1,28 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-28",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/abilities.md",
+      "evidence": [
+        "tests/Unit/AbilitiesClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/abilities-fixture.php"
+      ],
+      "operations": [
+        "GET /wp-abilities/v1/abilities",
+        "GET /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\\-\\/]+)",
+        "GET /wp-abilities/v1/categories",
+        "GET /wp-abilities/v1/categories/(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*)",
+        "GET /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\\-\\/]+?)/run",
+        "POST /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\\-\\/]+?)/run",
+        "PUT /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\\-\\/]+?)/run",
+        "PATCH /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\\-\\/]+?)/run",
+        "DELETE /wp-abilities/v1/abilities/(?P<name>[a-zA-Z0-9\\-\\/]+?)/run"
+      ]
+    },
+    {
       "ticket": "JOOWP-170",
       "surface": "REST",
       "status": "implemented",

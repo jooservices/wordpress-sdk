@@ -50,6 +50,7 @@ use JOOservices\WordPressSdk\Resource\NavigationsClient;
 use JOOservices\WordPressSdk\Resource\SiteHealthClient;
 use JOOservices\WordPressSdk\Resource\WidgetTypesClient;
 use JOOservices\WordPressSdk\Resource\WidgetsClient;
+use JOOservices\WordPressSdk\Resource\SidebarsClient;
 
 final readonly class SiteClient
 {
@@ -199,6 +200,11 @@ final readonly class SiteClient
     public function widgets(): WidgetsClient
     {
         return new WidgetsClient($this);
+    }
+
+    public function sidebars(): SidebarsClient
+    {
+        return new SidebarsClient($this);
     }
 
     public function users(): UsersClient

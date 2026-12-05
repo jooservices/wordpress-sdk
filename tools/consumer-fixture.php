@@ -44,6 +44,7 @@ require __DIR__ . '/tags-fixture.php';
 require __DIR__ . '/definitions-fixture.php';
 require __DIR__ . '/search-fixture.php';
 require __DIR__ . '/settings-read-fixture.php';
+require __DIR__ . '/settings-write-fixture.php';
 require __DIR__ . '/custom-taxonomies-fixture.php';
 require __DIR__ . '/users-read-fixture.php';
 require __DIR__ . '/users-write-fixture.php';
@@ -276,6 +277,7 @@ try {
     $admin->request('POST', $pluginRoute, body: ['status' => 'active']);
     $customPluginActive = true;
     verifySettingsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin'], true);
+    verifySettingsWrite($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyDefinitionResources($admin, $subscriber, $url, $credentials['admin']);
     verifyCustomTaxonomyTerms($admin, $subscriber, $url, $credentials['admin']);
     $type = $admin->discovery()->postType('sdk_book');

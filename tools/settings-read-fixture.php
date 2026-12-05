@@ -5,6 +5,21 @@ declare(strict_types=1);
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\SiteClient;
 
+/** @return array<string, string> */
+function settingsCoreFields(): array
+{
+    return [
+        'title' => 'title', 'description' => 'description', 'url' => 'url', 'email' => 'email',
+        'timezone' => 'timezone', 'date_format' => 'dateFormat', 'time_format' => 'timeFormat',
+        'start_of_week' => 'startOfWeek', 'language' => 'language', 'use_smilies' => 'useSmilies',
+        'default_category' => 'defaultCategory', 'default_post_format' => 'defaultPostFormat',
+        'posts_per_page' => 'postsPerPage', 'show_on_front' => 'showOnFront',
+        'page_on_front' => 'pageOnFront', 'page_for_posts' => 'pageForPosts',
+        'default_ping_status' => 'defaultPingStatus', 'default_comment_status' => 'defaultCommentStatus',
+        'site_logo' => 'siteLogo', 'site_icon' => 'siteIcon',
+    ];
+}
+
 /** Compare installed-SDK settings with live OPTIONS and an independent REST read. */
 function verifySettingsRead(
     SiteClient $admin,
@@ -25,16 +40,7 @@ function verifySettingsRead(
     }
     requireConsumer($getArgs === [], 'settings GET arguments drift');
 
-    $fields = [
-        'title' => 'title', 'description' => 'description', 'url' => 'url', 'email' => 'email',
-        'timezone' => 'timezone', 'date_format' => 'dateFormat', 'time_format' => 'timeFormat',
-        'start_of_week' => 'startOfWeek', 'language' => 'language', 'use_smilies' => 'useSmilies',
-        'default_category' => 'defaultCategory', 'default_post_format' => 'defaultPostFormat',
-        'posts_per_page' => 'postsPerPage', 'show_on_front' => 'showOnFront',
-        'page_on_front' => 'pageOnFront', 'page_for_posts' => 'pageForPosts',
-        'default_ping_status' => 'defaultPingStatus', 'default_comment_status' => 'defaultCommentStatus',
-        'site_logo' => 'siteLogo', 'site_icon' => 'siteIcon',
-    ];
+    $fields = settingsCoreFields();
     $schema = array_keys($options['schema']['properties'] ?? []);
     $expectedSchema = array_keys($fields);
     if ($extensionActive) {

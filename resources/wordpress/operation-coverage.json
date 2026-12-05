@@ -1,6 +1,26 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-164",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/menu-items.md",
+      "evidence": [
+        "tests/Unit/MenuItemsClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/menu-items-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/menu-items",
+        "GET /wp/v2/menu-items/(?P<id>[\\d]+)",
+        "POST /wp/v2/menu-items",
+        "POST /wp/v2/menu-items/(?P<id>[\\d]+)",
+        "PUT /wp/v2/menu-items/(?P<id>[\\d]+)",
+        "PATCH /wp/v2/menu-items/(?P<id>[\\d]+)",
+        "DELETE /wp/v2/menu-items/(?P<id>[\\d]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-163",
       "surface": "REST",
       "status": "implemented",

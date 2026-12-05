@@ -47,6 +47,7 @@ services:
       - ./docker/wordpress/server-name.conf:/etc/apache2/conf-enabled/server-name.conf:ro
       - ./resources/wordpress/fixture-custom-type/sdk-custom-post-type.php:/var/www/html/wp-content/plugins/sdk-custom-post-type/sdk-custom-post-type.php:ro
       - ./resources/wordpress/fixture-plugin-install/joowp-pinned-plugin.php:/var/www/html/wp-content/mu-plugins/joowp-pinned-plugin.php:ro
+      - ./resources/wordpress/fixture-block-discovery/joowp-block-discovery.php:/var/www/html/wp-content/mu-plugins/joowp-block-discovery.php:ro
 
   wpcli:
     image: wordpress:cli-php8.5

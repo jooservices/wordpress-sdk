@@ -36,6 +36,8 @@ use JOOservices\WordPressSdk\Resource\SettingsClient;
 use JOOservices\WordPressSdk\Resource\PluginsClient;
 use JOOservices\WordPressSdk\Resource\ThemesClient;
 use JOOservices\WordPressSdk\Resource\BlockTypesClient;
+use JOOservices\WordPressSdk\Resource\BlockPatternsClient;
+use JOOservices\WordPressSdk\Resource\BlockDirectoryClient;
 
 final readonly class SiteClient
 {
@@ -120,6 +122,16 @@ final readonly class SiteClient
     public function blockTypes(): BlockTypesClient
     {
         return new BlockTypesClient($this);
+    }
+
+    public function blockPatterns(): BlockPatternsClient
+    {
+        return new BlockPatternsClient($this);
+    }
+
+    public function blockDirectory(): BlockDirectoryClient
+    {
+        return new BlockDirectoryClient($this);
     }
 
     public function users(): UsersClient

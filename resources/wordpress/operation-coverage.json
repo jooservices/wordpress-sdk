@@ -194,6 +194,21 @@
         "PUT /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/(?P<uuid>[\\w\\-]+)",
         "PATCH /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/(?P<uuid>[\\w\\-]+)"
       ]
+    },
+    {
+      "ticket": "JOOWP-151",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/application-passwords.md",
+      "evidence": [
+        "tests/Unit/ApplicationPasswordDeletionClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/application-passwords-delete-fixture.php"
+      ],
+      "operations": [
+        "DELETE /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords",
+        "DELETE /wp/v2/users/(?P<user_id>(?:[\\d]+|me))/application-passwords/(?P<uuid>[\\w\\-]+)"
+      ]
     }
   ]
 }

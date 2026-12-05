@@ -32,6 +32,10 @@ final class MenusClientTest extends TestCase
         self::assertSame(['header'], $record->locations);
         self::assertFalse($record->autoAdd);
         self::assertSame('kept', $record->additional['custom']);
+        self::assertSame('https://example.test/menu', $record->link);
+        self::assertSame(2, $record->count);
+        self::assertSame(0, $record->parent);
+        self::assertSame('nav_menu', $record->taxonomy);
         self::assertSame(5, $menus->list(['search' => 'Menu'])->items[0]->id);
         self::assertSame(5, $menus->page(['_fields' => ['name']], 1)->items[0]->id);
         self::assertSame(5, $menus->get(5, 'edit', 'name')->id);
@@ -67,6 +71,10 @@ final class MenusClientTest extends TestCase
         self::assertNull($record->locations);
         self::assertNull($record->autoAdd);
         self::assertNull($record->meta);
+        self::assertNull($record->link);
+        self::assertNull($record->count);
+        self::assertNull($record->parent);
+        self::assertNull($record->taxonomy);
         self::assertSame([], $record->additional);
     }
 
@@ -132,6 +140,10 @@ final class MenusClientTest extends TestCase
             'locations' => ['header'],
             'auto_add' => false,
             'meta' => [],
+            'link' => 'https://example.test/menu',
+            'count' => 2,
+            'parent' => 0,
+            'taxonomy' => 'nav_menu',
             'custom' => 'kept',
         ], JSON_THROW_ON_ERROR));
     }

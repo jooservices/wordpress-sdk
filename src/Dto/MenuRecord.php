@@ -22,6 +22,10 @@ final class MenuRecord extends Dto
         public readonly ?array $locations,
         public readonly ?bool $autoAdd,
         public readonly ?array $meta,
+        public readonly ?string $link,
+        public readonly ?int $count,
+        public readonly ?int $parent,
+        public readonly ?string $taxonomy,
         public readonly array $additional,
     ) {
     }
@@ -57,6 +61,10 @@ final class MenuRecord extends Dto
             $typedLocations,
             $autoAdd,
             $term->meta,
+            $term->link,
+            $term->count,
+            $term->parent,
+            $term->taxonomy,
             array_diff_key($term->additional, array_flip(['locations', 'auto_add'])),
         );
     }

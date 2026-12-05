@@ -174,9 +174,11 @@ function verifyMenuResources(
         } catch (WordPressSdkException $error) {
             requireConsumer($error->errorCode() === 'wordpresssdk.resource.missing', 'menu missing category');
         }
-        requireConsumer($menus->delete($id)->record->id === $id, 'menu deletion mismatch');
-        independentContentRead($url, 'joowp13_admin', $password, 'menus', $id, expectedStatus: 404);
+        $deletedId = $id;
+        $deletion = $menus->delete($deletedId);
         $id = null;
+        requireConsumer($deletion->record->id === $deletedId, 'menu deletion mismatch');
+        independentContentRead($url, 'joowp13_admin', $password, 'menus', $deletedId, expectedStatus: 404);
     } finally {
         if ($id !== null) {
             $menus->delete($id);

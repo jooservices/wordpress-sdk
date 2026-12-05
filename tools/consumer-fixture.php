@@ -43,6 +43,7 @@ require __DIR__ . '/categories-fixture.php';
 require __DIR__ . '/tags-fixture.php';
 require __DIR__ . '/menus-fixture.php';
 require __DIR__ . '/menu-items-fixture.php';
+require __DIR__ . '/menu-locations-fixture.php';
 require __DIR__ . '/definitions-fixture.php';
 require __DIR__ . '/search-fixture.php';
 require __DIR__ . '/settings-read-fixture.php';
@@ -107,11 +108,11 @@ function independentContentRead(
     string $user,
     string $password,
     string $resource,
-    ?int $id = null,
+    int | string | null $id = null,
     array $query = [],
     int $expectedStatus = 200,
 ): array {
-    if (in_array($resource, ['posts', 'pages', 'blocks', 'media', 'comments', 'categories', 'tags', 'menus', 'menu-items', 'search', 'settings'], true)) {
+    if (in_array($resource, ['posts', 'pages', 'blocks', 'media', 'comments', 'categories', 'tags', 'menus', 'menu-items', 'menu-locations', 'search', 'settings'], true)) {
         $route = 'wp/v2/' . $resource;
     } elseif (preg_match('~^sdk/v1/(?:library-items(?:/[1-9][0-9]*/(?:revisions|autosaves))?|genres|labels)$~D', $resource) === 1) {
         $route = $resource;
@@ -481,6 +482,7 @@ try {
     verifyTagResources($admin, $subscriber, $url, $credentials['admin'], $stockId);
     verifyMenuResources($admin, $subscriber, $url, $credentials['admin'], $stockId);
     verifyMenuItemResources($admin, $subscriber, $url, $credentials['admin']);
+    verifyMenuLocationResources($admin, $subscriber, $url, $credentials['admin']);
     verifyUsersRead($admin, $subscriber, $url, $credentials['admin'], $credentials['subscriber']);
     verifyApplicationPasswordReads($admin, $subscriber, $url, $credentials['admin'], $credentials['subscriber']);
     verifyApplicationPasswordCreate($admin, $subscriber, $url, $credentials['admin'], $credentials['subscriber']);
@@ -553,4 +555,4 @@ try {
 }
 verifyPluginStatus($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
 verifyPluginInstall($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
-echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/menus/menu-items/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/plugin-delete/themes-read/block-types/block-discovery/block-renderer/synced-blocks/synced-block-history/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/menus/menu-items/menu-locations/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/plugin-delete/themes-read/block-types/block-discovery/block-renderer/synced-blocks/synced-block-history/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";

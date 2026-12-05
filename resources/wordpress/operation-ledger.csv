@@ -191,8 +191,8 @@ REST,GET /wp/v2/menu-items,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includ
 REST,GET /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,JOOWP-164,implemented
 REST,GET /wp/v2/menu-items/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:314,JOOWP-3,unmapped
 REST,GET /wp/v2/menu-items/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279,JOOWP-3,unmapped
-REST,GET /wp/v2/menu-locations,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-locations-controller.php:94,JOOWP-3,unmapped
-REST,GET /wp/v2/menu-locations/(?P<location>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-locations-controller.php:129,JOOWP-3,unmapped
+REST,GET /wp/v2/menu-locations,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-locations-controller.php:94,JOOWP-165,implemented
+REST,GET /wp/v2/menu-locations/(?P<location>[\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-locations-controller.php:129,JOOWP-165,implemented
 REST,GET /wp/v2/menus,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:235,JOOWP-163,implemented
 REST,GET /wp/v2/menus/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:478,JOOWP-163,implemented
 REST,GET /wp/v2/navigation,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,JOOWP-3,unmapped

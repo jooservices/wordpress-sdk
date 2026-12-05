@@ -42,6 +42,7 @@ use JOOservices\WordPressSdk\Resource\BlockRendererClient;
 use JOOservices\WordPressSdk\Resource\SyncedBlocksClient;
 use JOOservices\WordPressSdk\Resource\MenusClient;
 use JOOservices\WordPressSdk\Resource\MenuItemsClient;
+use JOOservices\WordPressSdk\Resource\MenuLocationsClient;
 
 final readonly class SiteClient
 {
@@ -156,6 +157,11 @@ final readonly class SiteClient
     public function menuItems(): MenuItemsClient
     {
         return new MenuItemsClient($this);
+    }
+
+    public function menuLocations(): MenuLocationsClient
+    {
+        return new MenuLocationsClient($this);
     }
 
     public function users(): UsersClient

@@ -1,6 +1,21 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-165",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/menu-locations.md",
+      "evidence": [
+        "tests/Unit/MenuLocationsClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/menu-locations-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/menu-locations",
+        "GET /wp/v2/menu-locations/(?P<location>[\\w-]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-164",
       "surface": "REST",
       "status": "implemented",

@@ -48,6 +48,7 @@ use JOOservices\WordPressSdk\Resource\AbilitiesClient;
 use JOOservices\WordPressSdk\Resource\FontCollectionsClient;
 use JOOservices\WordPressSdk\Resource\NavigationsClient;
 use JOOservices\WordPressSdk\Resource\SiteHealthClient;
+use JOOservices\WordPressSdk\Resource\WidgetTypesClient;
 
 final readonly class SiteClient
 {
@@ -187,6 +188,11 @@ final readonly class SiteClient
     public function siteHealth(): SiteHealthClient
     {
         return new SiteHealthClient($this);
+    }
+
+    public function widgetTypes(): WidgetTypesClient
+    {
+        return new WidgetTypesClient($this);
     }
 
     public function users(): UsersClient

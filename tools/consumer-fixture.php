@@ -62,6 +62,7 @@ require __DIR__ . '/rest-indexes-fixture.php';
 require __DIR__ . '/abilities-fixture.php';
 require __DIR__ . '/font-collections-fixture.php';
 require __DIR__ . '/navigations-fixture.php';
+require __DIR__ . '/posts-pages-contract-fixture.php';
 require __DIR__ . '/synced-blocks-fixture.php';
 require __DIR__ . '/synced-block-history-fixture.php';
 require __DIR__ . '/custom-taxonomies-fixture.php';
@@ -203,6 +204,7 @@ try {
     verifyAbilities($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyFontCollections($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyNavigations($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
+    verifyPostsPagesContracts($url, $credentials['admin']);
     verifySettingsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyPluginsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyThemesRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
@@ -305,6 +307,11 @@ try {
         requireConsumer(($trashRaw['status'] ?? null) === 'trash', 'independent REST did not find Trash state');
         $deleted = $client->delete($created->id, force: true);
         requireConsumer($deleted->permanent && $deleted->record->id === $created->id, 'typed permanent delete failed');
+        $missing = independentContentRead(
+            $url, 'joowp13_admin', $credentials['admin'], $resource, $created->id,
+            expectedStatus: 404,
+        );
+        requireConsumer(is_string($missing['code'] ?? null), 'permanent delete still appears in independent REST');
         unset($typedIds[$resource]);
     }
     $pluginRoute = 'wp/v2/plugins/sdk-custom-post-type/sdk-custom-post-type';

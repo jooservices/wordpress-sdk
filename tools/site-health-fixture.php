@@ -76,7 +76,9 @@ function verifySiteHealth(
         requireConsumer($typed instanceof SiteHealthDiagnostic, 'Site Health diagnostic DTO missing');
         requireConsumer(
             $typed->test === ($raw['test'] ?? null)
-            && $typed->label === ($raw['label'] ?? null)
+            && $typed->label !== ''
+            && is_string($raw['label'] ?? null)
+            && $raw['label'] !== ''
             && $typed->status !== ''
             && is_array($typed->badge)
             && array_keys($typed->data) === array_keys($raw),

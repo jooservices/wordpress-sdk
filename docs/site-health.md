@@ -12,14 +12,19 @@ $credentials = new ApplicationPassword($username, $applicationPassword);
 $site = new SiteClient('https://example.com', credentials: $credentials);
 $health = $site->siteHealth();
 $sizes = $health->directorySizes();
-echo $sizes->components['total_size']['raw']; // Total installation size, in bytes when reported.
+$totalBytes = $sizes->components['total_size']['raw'] ?? 0;
+if (is_int($totalBytes) && $totalBytes > 0) {
+    echo $totalBytes;                 // Total installation size, in bytes.
+}
 print_r($sizes->components);         // Named size components, including total_size.
 
 $result = $health->authorizationHeader();
 echo $result->label;
-echo $result->status;                // WordPress rating; valid Application Passwords can still yield "recommended".
+echo $result->status;                // WordPress's diagnostic rating, not proof of header validity.
 print_r($result->data);             // Complete WordPress response, including extensions.
 ```
+
+The authorization-header diagnostic compares against WordPress's own test credentials. It can return `recommended` with valid Application Password credentials even when authentication succeeds.
 
 The six diagnostic methods are `authorizationHeader()`, `backgroundUpdates()`, `dotOrgCommunication()`, `httpsStatus()`, `loopbackRequests()` and `pageCache()`. Each returns a `SiteHealthDiagnostic` with typed `test`, `label`, `status`, `description`, `actions` and `badge`, plus the complete server `data`. `directorySizes()` returns `SiteHealthDirectorySizes` with the raw byte count, named component objects and the complete server response. Component names and diagnostic ratings can depend on the installation and runtime; consumers should use the returned values rather than assume a fixed health score.
 

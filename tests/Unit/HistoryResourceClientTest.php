@@ -65,6 +65,62 @@ final class HistoryResourceClientTest extends TestCase
         );
     }
 
+    public function testSyncedBlockHistoryCoversSixOperationsAndPreservesMarkup(): void
+    {
+        $markup = '<!-- wp:paragraph --><p>Tiếng Việt <strong>đậm</strong></p><!-- /wp:paragraph -->';
+        $record = json_encode(['id' => 8, 'parent' => 4, 'content' => ['raw' => $markup]], JSON_THROW_ON_ERROR);
+        $http = new QueueClient([
+            self::options(['GET', 'POST']), new Response(201, [], $record),
+            self::options(['GET', 'POST']), new Response(200, [], '[' . $record . ']'),
+            self::options(['GET']), new Response(200, [], $record),
+            self::options(['GET']), new Response(200, [], '[' . $record . ']'),
+            self::options(['GET']), new Response(200, [], $record),
+            self::options(['GET', 'DELETE']), new Response(200, [], json_encode([
+                'deleted' => true, 'previous' => ['id' => 8, 'parent' => 4, 'content' => ['raw' => $markup]],
+            ], JSON_THROW_ON_ERROR)),
+        ]);
+        $blocks = (new SiteClient(new SiteConfig('https://example.test'), $http))->syncedBlocks();
+        $autosaves = $blocks->autosaves(4);
+        $revisions = $blocks->revisions(4);
+
+        self::assertSame($markup, $autosaves->create(new ContentWrite(content: $markup))->content?->raw);
+        self::assertSame($markup, $autosaves->list()->items[0]->content?->raw);
+        self::assertSame($markup, $autosaves->get(8, 'edit')->content?->raw);
+        self::assertSame($markup, $revisions->list()->items[0]->content?->raw);
+        self::assertSame($markup, $revisions->get(8, 'edit')->content?->raw);
+        self::assertSame($markup, $revisions->delete(8)->previous->content?->raw);
+        self::assertCount(12, $http->requests);
+        foreach (
+            [
+                1 => ['POST', '/wp-json/wp/v2/blocks/4/autosaves'],
+                3 => ['GET', '/wp-json/wp/v2/blocks/4/autosaves'],
+                5 => ['GET', '/wp-json/wp/v2/blocks/4/autosaves/8'],
+                7 => ['GET', '/wp-json/wp/v2/blocks/4/revisions'],
+                9 => ['GET', '/wp-json/wp/v2/blocks/4/revisions/8'],
+                11 => ['DELETE', '/wp-json/wp/v2/blocks/4/revisions/8'],
+            ] as $index => [$method, $path]
+        ) {
+            self::assertSame($method, $http->requests[$index]->getMethod());
+            self::assertSame($path, $http->requests[$index]->getUri()->getPath());
+        }
+    }
+
+    public function testSyncedBlockHistoryRejectsInvalidParentAndWrongResponseParent(): void
+    {
+        $http = new RecordingClient(new Response(200, [], '{}'));
+        $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+        $this->assertSdkError(static fn() => $site->syncedBlocks()->revisions(0), 'wordpresssdk.request.invalid');
+        $this->assertSdkError(static fn() => $site->syncedBlocks()->autosaves(0), 'wordpresssdk.request.invalid');
+        self::assertNull($http->request);
+
+        $http = new QueueClient([self::options(['GET']), new Response(200, [], '{"id":8,"parent":5}')]);
+        $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+        $this->assertSdkError(
+            static fn() => $site->syncedBlocks()->autosaves(4)->get(8),
+            'wordpresssdk.response.invalid',
+        );
+    }
+
     public function testNumericStringPageIsAccepted(): void
     {
         $http = new QueueClient([self::options(['GET']), new Response(200, [], '[]')]);

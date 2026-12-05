@@ -1,6 +1,26 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-177",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/site-health.md",
+      "evidence": [
+        "tests/Unit/SiteHealthClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/site-health-fixture.php"
+      ],
+      "operations": [
+        "GET /wp-site-health/v1/directory-sizes",
+        "GET /wp-site-health/v1/tests/authorization-header",
+        "GET /wp-site-health/v1/tests/background-updates",
+        "GET /wp-site-health/v1/tests/dotorg-communication",
+        "GET /wp-site-health/v1/tests/https-status",
+        "GET /wp-site-health/v1/tests/loopback-requests",
+        "GET /wp-site-health/v1/tests/page-cache"
+      ]
+    },
+    {
       "ticket": "JOOWP-175",
       "surface": "REST",
       "status": "implemented",

@@ -47,6 +47,7 @@ use JOOservices\WordPressSdk\Resource\OEmbedClient;
 use JOOservices\WordPressSdk\Resource\AbilitiesClient;
 use JOOservices\WordPressSdk\Resource\FontCollectionsClient;
 use JOOservices\WordPressSdk\Resource\NavigationsClient;
+use JOOservices\WordPressSdk\Resource\SiteHealthClient;
 
 final readonly class SiteClient
 {
@@ -181,6 +182,11 @@ final readonly class SiteClient
     public function fontCollections(): FontCollectionsClient
     {
         return new FontCollectionsClient($this);
+    }
+
+    public function siteHealth(): SiteHealthClient
+    {
+        return new SiteHealthClient($this);
     }
 
     public function users(): UsersClient

@@ -1,6 +1,25 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-162",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/synced-block-history.md",
+      "evidence": [
+        "tests/Unit/HistoryResourceClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/synced-block-history-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/blocks/(?P<id>[\\d]+)/autosaves",
+        "GET /wp/v2/blocks/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)",
+        "POST /wp/v2/blocks/(?P<id>[\\d]+)/autosaves",
+        "GET /wp/v2/blocks/(?P<parent>[\\d]+)/revisions",
+        "GET /wp/v2/blocks/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)",
+        "DELETE /wp/v2/blocks/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-161",
       "surface": "REST",
       "status": "implemented",

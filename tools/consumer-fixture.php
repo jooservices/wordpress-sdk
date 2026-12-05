@@ -60,6 +60,7 @@ require __DIR__ . '/oembed-fixture.php';
 require __DIR__ . '/oembed-proxy-fixture.php';
 require __DIR__ . '/rest-indexes-fixture.php';
 require __DIR__ . '/abilities-fixture.php';
+require __DIR__ . '/font-collections-fixture.php';
 require __DIR__ . '/synced-blocks-fixture.php';
 require __DIR__ . '/synced-block-history-fixture.php';
 require __DIR__ . '/custom-taxonomies-fixture.php';
@@ -199,6 +200,7 @@ $mediaIds = [];
 try {
     verifyRestIndexes(new SiteClient($config), $url);
     verifyAbilities($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
+    verifyFontCollections($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifySettingsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyPluginsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyThemesRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);

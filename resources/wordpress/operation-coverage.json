@@ -36,6 +36,33 @@
       ]
     },
     {
+      "ticket": "JOOWP-174",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/content-resources.md",
+      "evidence": [
+        "tests/Unit/ContentResourceClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/posts-pages-contract-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/posts",
+        "GET /wp/v2/posts/(?P<id>[\\d]+)",
+        "POST /wp/v2/posts",
+        "POST /wp/v2/posts/(?P<id>[\\d]+)",
+        "PUT /wp/v2/posts/(?P<id>[\\d]+)",
+        "PATCH /wp/v2/posts/(?P<id>[\\d]+)",
+        "DELETE /wp/v2/posts/(?P<id>[\\d]+)",
+        "GET /wp/v2/pages",
+        "GET /wp/v2/pages/(?P<id>[\\d]+)",
+        "POST /wp/v2/pages",
+        "POST /wp/v2/pages/(?P<id>[\\d]+)",
+        "PUT /wp/v2/pages/(?P<id>[\\d]+)",
+        "PATCH /wp/v2/pages/(?P<id>[\\d]+)",
+        "DELETE /wp/v2/pages/(?P<id>[\\d]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-28",
       "surface": "REST",
       "status": "implemented",

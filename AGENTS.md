@@ -11,5 +11,9 @@ and the [SDK architecture](https://jooservices.atlassian.net/wiki/spaces/JOOWP/p
   `jooservices/exceptions` rather than duplicating their contracts.
 - Run `make precheck` before a PR and `make verify` before merge. A PR merges
   only when every required check is green and valid review feedback is resolved.
+- Open ticket PRs with `tools/open-pr --body-file /tmp/<ticket>-pr.md`, using
+  `.github/pull_request_template.md` for the completed body. The tool derives
+  the PR title from the commit and runs the CI guard locally before GitHub.
+  Run `tools/open-pr --body-file /tmp/<ticket>-pr.md --check` before pushing.
 - Follow `/home/joos/Workspaces/standards/engineering-principles.md`.
 - Never commit credentials or target a production WordPress site in tests.

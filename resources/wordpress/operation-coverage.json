@@ -1,6 +1,21 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-171",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/font-collections.md",
+      "evidence": [
+        "tests/Unit/FontCollectionsClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/font-collections-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/font-collections",
+        "GET /wp/v2/font-collections/(?P<slug>[\\/\\w-]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-28",
       "surface": "REST",
       "status": "implemented",

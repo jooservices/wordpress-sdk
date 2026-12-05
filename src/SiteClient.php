@@ -45,6 +45,7 @@ use JOOservices\WordPressSdk\Resource\MenuItemsClient;
 use JOOservices\WordPressSdk\Resource\MenuLocationsClient;
 use JOOservices\WordPressSdk\Resource\OEmbedClient;
 use JOOservices\WordPressSdk\Resource\AbilitiesClient;
+use JOOservices\WordPressSdk\Resource\FontCollectionsClient;
 
 final readonly class SiteClient
 {
@@ -174,6 +175,11 @@ final readonly class SiteClient
     public function abilities(): AbilitiesClient
     {
         return new AbilitiesClient($this);
+    }
+
+    public function fontCollections(): FontCollectionsClient
+    {
+        return new FontCollectionsClient($this);
     }
 
     public function users(): UsersClient

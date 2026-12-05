@@ -11,4 +11,16 @@ $plugin = $site->plugins()->get('classic-editor/classic-editor', 'edit');
 
 The DTO exposes the twelve Core schema fields: plugin ID, name, status, version, author and author URI, plugin URI, text domain, required WordPress/PHP versions, network-only flag, and raw/rendered description. Fields omitted by a context projection are `null`; extra registered response fields remain in `additional`. Missing plugins and denied reads use the SDK's typed error categories.
 
-Install, activation/status changes and deletion belong to JOOWP-155, JOOWP-156 and JOOWP-158, respectively. The installed Composer consumer compares collection, item and filters with independent REST reads on disposable WordPress 7.1.5, 7.0.9 and 6.9.12.
+JOOWP-155 adds explicit installation through the WordPress.org directory:
+
+```php
+use JOOservices\WordPressSdk\Dto\PluginInstall;
+
+$installed = $site->plugins()->install(new PluginInstall('classic-editor', 'active'));
+```
+
+The REST route accepts only `slug` and optional `status` (`inactive` by default, or `active`). It does not accept a version. WordPress resolves and downloads the package; the SDK returns a typed `PluginRecord`. An invalid slug is rejected locally, while WordPress decides installation permissions and package availability. A failed request never exposes the raw server error body in the public exception message.
+
+The disposable E2E fixture pins the Classic Editor package to the WordPress.org 1.6.7 archive and verifies its SHA-256 (`4b2b45b19c61f627ff8730222692a691023dea3435b35b8db95a2418b45ece65`) before installation. This pin belongs to the test site, since the production REST API has no version argument. The installed Composer consumer independently reads the installed version and activation status from WordPress. No production site is contacted.
+
+Activation/status changes and deletion of an existing plugin belong to JOOWP-156 and JOOWP-158. The installed Composer consumer compares reads and installation with independent REST responses on disposable WordPress 7.1.5, 7.0.9 and 6.9.12.

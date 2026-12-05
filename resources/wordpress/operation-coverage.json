@@ -1,6 +1,29 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-175",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/custom-types-history.md",
+      "evidence": [
+        "tests/Unit/HistoryResourceClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/posts-pages-history-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/posts/(?P<parent>[\\d]+)/revisions",
+        "GET /wp/v2/posts/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)",
+        "GET /wp/v2/posts/(?P<id>[\\d]+)/autosaves",
+        "GET /wp/v2/posts/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)",
+        "POST /wp/v2/posts/(?P<id>[\\d]+)/autosaves",
+        "GET /wp/v2/pages/(?P<parent>[\\d]+)/revisions",
+        "GET /wp/v2/pages/(?P<parent>[\\d]+)/revisions/(?P<id>[\\d]+)",
+        "GET /wp/v2/pages/(?P<id>[\\d]+)/autosaves",
+        "GET /wp/v2/pages/(?P<parent>[\\d]+)/autosaves/(?P<id>[\\d]+)",
+        "POST /wp/v2/pages/(?P<id>[\\d]+)/autosaves"
+      ]
+    },
+    {
       "ticket": "JOOWP-171",
       "surface": "REST",
       "status": "implemented",

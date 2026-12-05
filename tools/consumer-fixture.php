@@ -61,6 +61,7 @@ require __DIR__ . '/oembed-proxy-fixture.php';
 require __DIR__ . '/rest-indexes-fixture.php';
 require __DIR__ . '/abilities-fixture.php';
 require __DIR__ . '/font-collections-fixture.php';
+require __DIR__ . '/navigations-fixture.php';
 require __DIR__ . '/synced-blocks-fixture.php';
 require __DIR__ . '/synced-block-history-fixture.php';
 require __DIR__ . '/custom-taxonomies-fixture.php';
@@ -117,7 +118,7 @@ function independentContentRead(
     array $query = [],
     int $expectedStatus = 200,
 ): array {
-    if (in_array($resource, ['posts', 'pages', 'blocks', 'media', 'comments', 'categories', 'tags', 'menus', 'menu-items', 'menu-locations', 'search', 'settings'], true)) {
+    if (in_array($resource, ['posts', 'pages', 'blocks', 'navigation', 'media', 'comments', 'categories', 'tags', 'menus', 'menu-items', 'menu-locations', 'search', 'settings'], true)) {
         $route = 'wp/v2/' . $resource;
     } elseif (preg_match('~^sdk/v1/(?:library-items(?:/[1-9][0-9]*/(?:revisions|autosaves))?|genres|labels)$~D', $resource) === 1) {
         $route = $resource;
@@ -201,6 +202,7 @@ try {
     verifyRestIndexes(new SiteClient($config), $url);
     verifyAbilities($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyFontCollections($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
+    verifyNavigations($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifySettingsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyPluginsRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyThemesRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);

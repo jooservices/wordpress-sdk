@@ -16,6 +16,26 @@
       ]
     },
     {
+      "ticket": "JOOWP-173",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/navigation.md",
+      "evidence": [
+        "tests/Unit/ContentResourceClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/navigations-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/navigation",
+        "GET /wp/v2/navigation/(?P<id>[\\d]+)",
+        "POST /wp/v2/navigation",
+        "POST /wp/v2/navigation/(?P<id>[\\d]+)",
+        "PUT /wp/v2/navigation/(?P<id>[\\d]+)",
+        "PATCH /wp/v2/navigation/(?P<id>[\\d]+)",
+        "DELETE /wp/v2/navigation/(?P<id>[\\d]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-28",
       "surface": "REST",
       "status": "implemented",

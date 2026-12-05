@@ -46,6 +46,7 @@ use JOOservices\WordPressSdk\Resource\MenuLocationsClient;
 use JOOservices\WordPressSdk\Resource\OEmbedClient;
 use JOOservices\WordPressSdk\Resource\AbilitiesClient;
 use JOOservices\WordPressSdk\Resource\FontCollectionsClient;
+use JOOservices\WordPressSdk\Resource\NavigationsClient;
 
 final readonly class SiteClient
 {
@@ -243,6 +244,11 @@ final readonly class SiteClient
     public function pages(): PagesClient
     {
         return new PagesClient($this);
+    }
+
+    public function navigations(): NavigationsClient
+    {
+        return new NavigationsClient($this);
     }
 
     public function postType(string $slug): PostTypeClient

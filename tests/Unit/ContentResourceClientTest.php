@@ -18,8 +18,12 @@ final class ContentResourceClientTest extends TestCase
     public function testPostsAndPagesUseTheirOwnRoutesAndTypedResponses(): void
     {
         foreach (
-            [['posts', 'post', 'posts'], ['pages', 'page', 'pages'],
-                ['syncedBlocks', 'wp_block', 'blocks']] as [$resource, $type, $route]
+            [
+                ['posts', 'post', 'posts'],
+                ['pages', 'page', 'pages'],
+                ['syncedBlocks', 'wp_block', 'blocks'],
+                ['navigations', 'wp_navigation', 'navigation'],
+            ] as [$resource, $type, $route]
         ) {
             $http = new RecordingClient(new Response(201, [], json_encode([
                 'id' => 8,
@@ -95,7 +99,7 @@ final class ContentResourceClientTest extends TestCase
 
     public function testDeleteRejectsInvalidIdBeforeNetwork(): void
     {
-        foreach (['posts', 'pages', 'syncedBlocks'] as $resource) {
+        foreach (['posts', 'pages', 'syncedBlocks', 'navigations'] as $resource) {
             $http = new RecordingClient(new Response(200, [], '{}'));
             $site = new SiteClient(new SiteConfig('https://example.test'), $http);
             try {
@@ -155,6 +159,30 @@ final class ContentResourceClientTest extends TestCase
             'https://example.test/wp-json/wp/v2/blocks?context=edit&include%5B0%5D=12',
             (string) $http->request?->getUri(),
         );
+    }
+
+    public function testNavigationListPreservesBlockMarkupAndProjectedIdentity(): void
+    {
+        $markup = '<!-- wp:navigation-link {"label":"Ví dụ","url":"https://example.org"} /-->';
+        $http = new RecordingClient(new Response(
+            200,
+            ['X-WP-Total' => '1'],
+            json_encode([[
+                'id' => 42,
+                'type' => 'wp_navigation',
+                'content' => ['raw' => $markup, 'block_version' => 1],
+                'template' => 'theme//header',
+            ]], JSON_THROW_ON_ERROR),
+        ));
+        $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+        $list = $site->navigations()->list(['context' => 'edit', '_fields' => 'content,template']);
+
+        self::assertSame(1, $list->total);
+        self::assertSame('wp_navigation', $list->items[0]->type);
+        self::assertSame($markup, $list->items[0]->content?->raw);
+        self::assertSame(1, $list->items[0]->content->additional['block_version']);
+        self::assertSame('theme//header', $list->items[0]->additional['template']);
+        self::assertSame('context=edit&_fields=content%2Ctemplate%2Cid', $http->request?->getUri()->getQuery());
     }
 
     public function testSyncedBlockRejectsWrongResponseTypeAndMalformedRawContent(): void

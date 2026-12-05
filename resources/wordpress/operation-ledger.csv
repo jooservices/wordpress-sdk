@@ -151,9 +151,9 @@ REST,GET /wp-site-health/v1/tests/https-status,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.
 REST,GET /wp-site-health/v1/tests/loopback-requests,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:235,JOOWP-3,unmapped
 REST,GET /wp-site-health/v1/tests/page-cache,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:271,JOOWP-3,unmapped
 REST,GET /wp/v2,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,JOOWP-3,unmapped
-REST,GET /wp/v2/block-directory/search,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-directory-controller.php:74,JOOWP-3,unmapped
-REST,GET /wp/v2/block-patterns/categories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-pattern-categories-controller.php:83,JOOWP-3,unmapped
-REST,GET /wp/v2/block-patterns/patterns,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-patterns-controller.php:104,JOOWP-3,unmapped
+REST,GET /wp/v2/block-directory/search,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-directory-controller.php:74,JOOWP-159,implemented
+REST,GET /wp/v2/block-patterns/categories,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-pattern-categories-controller.php:83,JOOWP-159,implemented
+REST,GET /wp/v2/block-patterns/patterns,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-patterns-controller.php:104,JOOWP-159,implemented
 REST,GET /wp/v2/block-renderer/(?P<name>[a-z0-9-]+/[a-z0-9-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-renderer-controller.php:153,JOOWP-3,unmapped
 REST,GET /wp/v2/block-types,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:133,JOOWP-21,implemented
 REST,GET /wp/v2/block-types/(?P<namespace>[a-zA-Z0-9_-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-block-types-controller.php:133,JOOWP-21,implemented
@@ -207,7 +207,7 @@ REST,GET /wp/v2/pages/(?P<id>[\d]+)/autosaves,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9
 REST,GET /wp/v2/pages/(?P<parent>[\d]+)/autosaves/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-autosaves-controller.php:279,JOOWP-3,unmapped
 REST,GET /wp/v2/pages/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:234,JOOWP-3,unmapped
 REST,GET /wp/v2/pages/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,JOOWP-3,unmapped
-REST,GET /wp/v2/pattern-directory/patterns,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-pattern-directory-controller.php:89,JOOWP-3,unmapped
+REST,GET /wp/v2/pattern-directory/patterns,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-pattern-directory-controller.php:89,JOOWP-159,implemented
 REST,GET /wp/v2/plugins,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:132,JOOWP-154,implemented
 REST,GET /wp/v2/plugins/(?P<plugin>[^.\/]+(?:\/[^.\/]+)?),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-plugins-controller.php:188,JOOWP-154,implemented
 REST,GET /wp/v2/posts,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,JOOWP-3,unmapped

@@ -1,6 +1,23 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-159",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/block-discovery.md",
+      "evidence": [
+        "tests/Unit/BlockDiscoveryClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/block-discovery-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/block-directory/search",
+        "GET /wp/v2/block-patterns/categories",
+        "GET /wp/v2/block-patterns/patterns",
+        "GET /wp/v2/pattern-directory/patterns"
+      ]
+    },
+    {
       "ticket": "JOOWP-21",
       "surface": "REST",
       "status": "implemented",

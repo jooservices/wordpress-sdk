@@ -53,6 +53,7 @@ require __DIR__ . '/themes-read-fixture.php';
 require __DIR__ . '/block-types-fixture.php';
 require __DIR__ . '/block-discovery-fixture.php';
 require __DIR__ . '/block-renderer-fixture.php';
+require __DIR__ . '/synced-blocks-fixture.php';
 require __DIR__ . '/custom-taxonomies-fixture.php';
 require __DIR__ . '/users-read-fixture.php';
 require __DIR__ . '/users-write-fixture.php';
@@ -107,7 +108,7 @@ function independentContentRead(
     array $query = [],
     int $expectedStatus = 200,
 ): array {
-    if (in_array($resource, ['posts', 'pages', 'media', 'comments', 'categories', 'tags', 'search', 'settings'], true)) {
+    if (in_array($resource, ['posts', 'pages', 'blocks', 'media', 'comments', 'categories', 'tags', 'search', 'settings'], true)) {
         $route = 'wp/v2/' . $resource;
     } elseif (preg_match('~^sdk/v1/(?:library-items(?:/[1-9][0-9]*/(?:revisions|autosaves))?|genres|labels)$~D', $resource) === 1) {
         $route = $resource;
@@ -199,6 +200,7 @@ try {
     $postId = is_array($data) ? ($data['id'] ?? null) : null;
     requireConsumer(is_int($postId), 'created post ID missing');
     verifyBlockRenderer($admin, $subscriber, new SiteClient($config), $url, $credentials['admin'], $postId);
+    verifySyncedBlocks($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     $read = $admin->read('wp/v2/posts/' . $postId, ['context' => 'edit']);
     requireConsumer(is_array($read->data) && is_array($read->data['content'] ?? null), 'read DTO is missing content');
     $field = RawRenderedField::fromWordPress($read->data['content']);
@@ -543,4 +545,4 @@ try {
 }
 verifyPluginStatus($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
 verifyPluginInstall($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
-echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/plugin-delete/themes-read/block-types/block-discovery/block-renderer/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/plugin-delete/themes-read/block-types/block-discovery/block-renderer/synced-blocks/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";

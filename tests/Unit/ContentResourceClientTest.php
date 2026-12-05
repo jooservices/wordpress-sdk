@@ -17,7 +17,10 @@ final class ContentResourceClientTest extends TestCase
 {
     public function testPostsAndPagesUseTheirOwnRoutesAndTypedResponses(): void
     {
-        foreach ([['posts', 'post'], ['pages', 'page']] as [$resource, $type]) {
+        foreach (
+            [['posts', 'post', 'posts'], ['pages', 'page', 'pages'],
+                ['syncedBlocks', 'wp_block', 'blocks']] as [$resource, $type, $route]
+        ) {
             $http = new RecordingClient(new Response(201, [], json_encode([
                 'id' => 8,
                 'type' => $type,
@@ -32,7 +35,7 @@ final class ContentResourceClientTest extends TestCase
             self::assertSame('<!-- wp:paragraph -->', $created->content->raw);
             self::assertNotNull($http->request);
             self::assertSame('POST', $http->request->getMethod());
-            self::assertSame('https://example.test/wp-json/wp/v2/' . $resource, (string) $http->request->getUri());
+            self::assertSame('https://example.test/wp-json/wp/v2/' . $route, (string) $http->request->getUri());
             self::assertSame('{"title":"Hello","status":"draft"}', (string) $http->request->getBody());
 
             $http = new RecordingClient(new Response(200, [], '{"id":8,"type":"' . $type . '"}'));
@@ -40,7 +43,7 @@ final class ContentResourceClientTest extends TestCase
             self::assertSame(8, $site->{$resource}()->get(8, 'edit')->id);
             self::assertNotNull($http->request);
             self::assertSame(
-                'https://example.test/wp-json/wp/v2/' . $resource . '/8?context=edit',
+                'https://example.test/wp-json/wp/v2/' . $route . '/8?context=edit',
                 (string) $http->request->getUri(),
             );
 
@@ -56,7 +59,7 @@ final class ContentResourceClientTest extends TestCase
                 self::assertNotNull($http->request);
                 self::assertSame($method, $http->request->getMethod());
                 self::assertSame(
-                    'https://example.test/wp-json/wp/v2/' . $resource . '/8',
+                    'https://example.test/wp-json/wp/v2/' . $route . '/8',
                     (string) $http->request->getUri(),
                 );
             }
@@ -71,7 +74,7 @@ final class ContentResourceClientTest extends TestCase
             self::assertNotNull($http->request);
             self::assertSame('DELETE', $http->request->getMethod());
             self::assertSame(
-                'https://example.test/wp-json/wp/v2/' . $resource . '/8?force=1',
+                'https://example.test/wp-json/wp/v2/' . $route . '/8?force=1',
                 (string) $http->request->getUri(),
             );
 
@@ -84,7 +87,7 @@ final class ContentResourceClientTest extends TestCase
             self::assertFalse($site->{$resource}()->delete(8)->permanent);
             self::assertNotNull($http->request);
             self::assertSame(
-                'https://example.test/wp-json/wp/v2/' . $resource . '/8',
+                'https://example.test/wp-json/wp/v2/' . $route . '/8',
                 (string) $http->request->getUri(),
             );
         }
@@ -92,7 +95,7 @@ final class ContentResourceClientTest extends TestCase
 
     public function testDeleteRejectsInvalidIdBeforeNetwork(): void
     {
-        foreach (['posts', 'pages'] as $resource) {
+        foreach (['posts', 'pages', 'syncedBlocks'] as $resource) {
             $http = new RecordingClient(new Response(200, [], '{}'));
             $site = new SiteClient(new SiteConfig('https://example.test'), $http);
             try {
@@ -123,6 +126,54 @@ final class ContentResourceClientTest extends TestCase
             'https://example.test/wp-json/wp/v2/posts?include%5B0%5D=3&per_page=1&page=1',
             (string) $http->request?->getUri(),
         );
+    }
+
+    public function testSyncedBlockCollectionPreservesRawMarkupAndExtensionFields(): void
+    {
+        $markup = '<!-- wp:paragraph --><p>Tiếng Việt <strong>đậm</strong></p><!-- /wp:paragraph -->';
+        $http = new RecordingClient(new Response(
+            200,
+            ['X-WP-Total' => '1'],
+            json_encode([[
+                'id' => 12,
+                'type' => 'wp_block',
+                'title' => ['raw' => 'Reusable'],
+                'content' => ['raw' => $markup],
+                'wp_pattern_sync_status' => 'fully',
+            ]], JSON_THROW_ON_ERROR),
+        ));
+        $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+        $result = $site->syncedBlocks()->list(['context' => 'edit', 'include' => [12]]);
+
+        self::assertSame(1, $result->total);
+        self::assertCount(1, $result->items);
+        self::assertSame('wp_block', $result->items[0]->type);
+        self::assertSame($markup, $result->items[0]->content?->raw);
+        self::assertNull($result->items[0]->content->rendered);
+        self::assertSame('fully', $result->items[0]->additional['wp_pattern_sync_status']);
+        self::assertSame(
+            'https://example.test/wp-json/wp/v2/blocks?context=edit&include%5B0%5D=12',
+            (string) $http->request?->getUri(),
+        );
+    }
+
+    public function testSyncedBlockRejectsWrongResponseTypeAndMalformedRawContent(): void
+    {
+        foreach (
+            [
+                ['id' => 12, 'type' => 'post'],
+                ['id' => 12, 'type' => 'wp_block', 'content' => ['raw' => false]],
+            ] as $body
+        ) {
+            $http = new RecordingClient(new Response(200, [], json_encode($body, JSON_THROW_ON_ERROR)));
+            $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+            try {
+                $site->syncedBlocks()->get(12, 'edit');
+                self::fail('Expected malformed synced block response to fail.');
+            } catch (WordPressSdkException $error) {
+                self::assertSame('wordpresssdk.response.invalid', $error->errorCode());
+            }
+        }
     }
 
     public function testTypedPageKeepsItsRequiredIdWhenFieldsAreProjected(): void

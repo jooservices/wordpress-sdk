@@ -43,6 +43,7 @@ use JOOservices\WordPressSdk\Resource\SyncedBlocksClient;
 use JOOservices\WordPressSdk\Resource\MenusClient;
 use JOOservices\WordPressSdk\Resource\MenuItemsClient;
 use JOOservices\WordPressSdk\Resource\MenuLocationsClient;
+use JOOservices\WordPressSdk\Resource\OEmbedClient;
 
 final readonly class SiteClient
 {
@@ -162,6 +163,11 @@ final readonly class SiteClient
     public function menuLocations(): MenuLocationsClient
     {
         return new MenuLocationsClient($this);
+    }
+
+    public function oEmbed(): OEmbedClient
+    {
+        return new OEmbedClient($this);
     }
 
     public function users(): UsersClient

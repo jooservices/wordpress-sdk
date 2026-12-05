@@ -56,6 +56,7 @@ require __DIR__ . '/themes-read-fixture.php';
 require __DIR__ . '/block-types-fixture.php';
 require __DIR__ . '/block-discovery-fixture.php';
 require __DIR__ . '/block-renderer-fixture.php';
+require __DIR__ . '/oembed-fixture.php';
 require __DIR__ . '/synced-blocks-fixture.php';
 require __DIR__ . '/synced-block-history-fixture.php';
 require __DIR__ . '/custom-taxonomies-fixture.php';
@@ -198,6 +199,7 @@ try {
     verifyThemesRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyBlockTypesRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyBlockDiscoveryRead($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
+    verifyOEmbed($admin, new SiteClient($config), $url);
     $created = $admin->request('POST', 'wp/v2/posts', [], [
         'status' => 'draft', 'title' => 'JOOWP-13 SDK consumer smoke', 'content' => $content,
     ]);
@@ -570,4 +572,4 @@ try {
 }
 verifyPluginStatus($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
 verifyPluginInstall($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
-echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/menus/menu-items/menu-locations/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/plugin-delete/themes-read/block-types/block-discovery/block-renderer/synced-blocks/synced-block-history/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/menus/menu-items/menu-locations/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/plugin-delete/themes-read/block-types/block-discovery/block-renderer/oembed/synced-blocks/synced-block-history/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";

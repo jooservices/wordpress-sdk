@@ -1,6 +1,26 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-185",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/pattern-categories.md",
+      "evidence": [
+        "tests/Unit/PatternCategoriesClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/pattern-categories-fixture.php"
+      ],
+      "operations": [
+        "DELETE /wp/v2/wp_pattern_category/(?P<id>[\\d]+)",
+        "GET /wp/v2/wp_pattern_category",
+        "GET /wp/v2/wp_pattern_category/(?P<id>[\\d]+)",
+        "PATCH /wp/v2/wp_pattern_category/(?P<id>[\\d]+)",
+        "POST /wp/v2/wp_pattern_category",
+        "POST /wp/v2/wp_pattern_category/(?P<id>[\\d]+)",
+        "PUT /wp/v2/wp_pattern_category/(?P<id>[\\d]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-183",
       "surface": "REST",
       "status": "implemented",

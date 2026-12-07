@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace JOOservices\WordPressSdk\Resource;
 
+use JOOservices\WordPressSdk\Dto\ApiResponse;
 use JOOservices\WordPressSdk\Dto\TemplateRecord;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\SiteClient;
@@ -52,6 +53,34 @@ final readonly class TemplatesClient
             throw self::invalid();
         }
         return $record;
+    }
+
+    /** Resolve a WordPress template fallback. A 200 empty object means none.
+     *  @param array<string, mixed> $options
+     */
+    public function lookup(string $slug, array $options = []): ?TemplateRecord
+    {
+        if (
+            array_key_exists('slug', $options)
+            || (array_key_exists('is_custom', $options) && ! is_bool($options['is_custom']))
+            || (array_key_exists('template_prefix', $options) && ! is_string($options['template_prefix']))
+            || preg_match('/[\x00-\x1F\x7F]/', $slug) === 1
+        ) {
+            throw new WordPressSdkException(
+                'Invalid template lookup arguments.',
+                sdkCode: 'wordpresssdk.request.invalid',
+            );
+        }
+        $result = $this->site->request('GET', $this->route . '/lookup', [...$options, 'slug' => $slug]);
+        $data = ApiResponse::fromHttpResult($result)->data;
+        if ($data === [] && json_decode($result->body) instanceof \stdClass) {
+            return null;
+        }
+        if (! is_array($data) || $data === [] || array_is_list($data)) {
+            throw self::invalid();
+        }
+        // WordPress can return a wp_template from the template-parts lookup route.
+        return TemplateRecord::fromWordPress($data);
     }
 
     private static function pathId(string $id): string

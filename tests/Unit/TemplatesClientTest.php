@@ -114,6 +114,61 @@ final class TemplatesClientTest extends TestCase
         }
     }
 
+    public function testLookupPreservesReturnedTypeAndAdvertisedArguments(): void
+    {
+        $record = self::record('twentytwentyfive//404', 'wp_template');
+        $body = json_encode($record, JSON_THROW_ON_ERROR);
+        $http = new QueueClient([new Response(200, [], $body), new Response(200, [], $body)]);
+        $site = new SiteClient(new SiteConfig('https://example.test'), $http);
+        $template = $site->templates()->lookup('404', ['is_custom' => false, 'template_prefix' => 'page']);
+        $fromPartRoute = $site->templateParts()->lookup('404');
+        self::assertInstanceOf(TemplateRecord::class, $template);
+        self::assertSame($record, $template->data);
+        self::assertSame('wp_template', $template->type);
+        self::assertInstanceOf(TemplateRecord::class, $fromPartRoute);
+        self::assertSame($record, $fromPartRoute->data);
+        self::assertSame('wp_template', $fromPartRoute->type);
+        self::assertSame('/wp-json/wp/v2/templates/lookup', $http->requests[0]->getUri()->getPath());
+        self::assertSame(
+            'is_custom=0&template_prefix=page&slug=404',
+            $http->requests[0]->getUri()->getQuery(),
+        );
+        self::assertSame('/wp-json/wp/v2/template-parts/lookup', $http->requests[1]->getUri()->getPath());
+        self::assertSame('slug=404', $http->requests[1]->getUri()->getQuery());
+    }
+
+    public function testLookupEmptyObjectAndMalformedPayloads(): void
+    {
+        $http = new QueueClient([new Response(200, [], '{}')]);
+        $client = (new SiteClient(new SiteConfig('https://example.test'), $http))->templates();
+        self::assertNull($client->lookup('', ['is_custom' => true]));
+        self::assertSame('is_custom=1&slug=', $http->requests[0]->getUri()->getQuery());
+        foreach (['[]', 'null', '[{"id":"x","type":"wp_template"}]', '{"id":"x","type":"other"}'] as $body) {
+            $queue = new QueueClient([new Response(200, [], $body)]);
+            self::assertError(
+                static fn() => (new SiteClient(new SiteConfig('https://example.test'), $queue))
+                    ->templates()->lookup('404'),
+                'wordpresssdk.response.invalid',
+            );
+        }
+    }
+
+    public function testLookupRejectsInvalidArgumentShapesBeforeHttp(): void
+    {
+        $http = new RecordingClient(new Response(200, [], '{}'));
+        $client = (new SiteClient(new SiteConfig('https://example.test'), $http))->templates();
+        $actions = [
+            static fn() => $client->lookup('404', ['slug' => 'other']),
+            static fn() => $client->lookup('404', ['is_custom' => 'true']),
+            static fn() => $client->lookup('404', ['template_prefix' => 123]),
+            static fn() => $client->lookup("404\n"),
+        ];
+        foreach ($actions as $action) {
+            self::assertError($action, 'wordpresssdk.request.invalid');
+        }
+        self::assertNull($http->request);
+    }
+
     /** @return array<string, mixed> */
     private static function record(string $id, string $type): array
     {

@@ -46,3 +46,29 @@ Docker cleanup on WordPress 7.1.5, 7.0.9 and 6.9.12. These are read-only
 operations; writes and history have separate tickets. See WordPress's
 [`WP_REST_Templates_Controller`](https://developer.wordpress.org/reference/classes/wp_rest_templates_controller/)
 for the owning REST contract.
+
+## Resolve a fallback
+
+`lookup($slug, $options)` is available on both clients. It forwards WordPress's
+`slug`, `is_custom` and `template_prefix` arguments to the corresponding
+`/lookup` route. The result is a `TemplateRecord` when WordPress finds a
+fallback. The returned `type` is preserved: even
+`templateParts()->lookup()` can return a `wp_template` record because
+WordPress resolves the template hierarchy. The SDK does not coerce it into a
+template part.
+
+```php
+$fallback = $site->templates()->lookup('404');
+$custom = $site->templateParts()->lookup('product', [
+    'is_custom' => true,
+    'template_prefix' => 'page',
+]);
+```
+
+When WordPress replies with HTTP 200 and an empty JSON object (`{}`), the SDK
+returns `null` to mean no fallback. It does not turn that response into a 404
+or manufacture a template. A malformed successful payload raises
+`wordpresssdk.response.invalid`; invalid argument shapes fail before HTTP.
+The installed Composer consumer checks a real fallback and the empty-object
+case on all three supported WordPress versions, with raw REST readback and
+permission tests.

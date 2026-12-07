@@ -1,6 +1,24 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-183",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/font-families.md",
+      "evidence": [
+        "tests/Unit/FontFamiliesClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/font-families-fixture.php"
+      ],
+      "operations": [
+        "DELETE /wp/v2/font-families/(?P<id>[\\d]+)",
+        "GET /wp/v2/font-families",
+        "GET /wp/v2/font-families/(?P<id>[\\d]+)",
+        "POST /wp/v2/font-families",
+        "POST /wp/v2/font-families/(?P<id>[\\d]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-182",
       "surface": "REST",
       "status": "implemented",

@@ -7,7 +7,7 @@ namespace JOOservices\WordPressSdk\Dto;
 use JOOservices\Dto\Core\Dto;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 
-/** Stock block-theme template write fields; content remains serialized block markup. */
+/** Stock block-theme template and template-part fields; content remains serialized block markup. */
 final class TemplateWrite extends Dto
 {
     /** @param array<array-key, mixed> $additional */
@@ -21,6 +21,7 @@ final class TemplateWrite extends Dto
         public readonly ?int $author = null,
         public readonly ?string $type = null,
         public readonly array $additional = [],
+        public readonly ?string $area = null,
     ) {
     }
 
@@ -28,7 +29,7 @@ final class TemplateWrite extends Dto
     public function toBody(): array
     {
         $body = [];
-        foreach (['content', 'title', 'slug', 'theme', 'status', 'description', 'author', 'type'] as $field) {
+        foreach (['content', 'title', 'slug', 'theme', 'status', 'description', 'author', 'type', 'area'] as $field) {
             if ($this->{$field} !== null) {
                 $body[$field] = $this->{$field};
             }
@@ -39,7 +40,7 @@ final class TemplateWrite extends Dto
                 || array_key_exists($field, $body)
                 || in_array(
                     $field,
-                    ['content', 'title', 'slug', 'theme', 'status', 'description', 'author', 'type', 'id'],
+                    ['content', 'title', 'slug', 'theme', 'status', 'description', 'author', 'type', 'area', 'id'],
                     true,
                 )
             ) {

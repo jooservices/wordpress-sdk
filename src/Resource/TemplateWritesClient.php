@@ -11,19 +11,24 @@ use JOOservices\WordPressSdk\Dto\TemplateWrite;
 use JOOservices\WordPressSdk\Exception\WordPressSdkException;
 use JOOservices\WordPressSdk\SiteClient;
 
-/** Five stock write operations for block-theme templates. */
+/** Stock write operations for block-theme templates or template parts. */
 final readonly class TemplateWritesClient
 {
-    public function __construct(private SiteClient $site)
+    private string $route;
+    private string $type;
+
+    public function __construct(private SiteClient $site, bool $parts = false)
     {
+        $this->route = $parts ? 'wp/v2/template-parts' : 'wp/v2/templates';
+        $this->type = $parts ? 'wp_template_part' : 'wp_template';
     }
 
     public function create(TemplateWrite $write): TemplateRecord
     {
-        return self::record(ApiResponse::fromHttpResult($this->site->request(
+        return $this->record(ApiResponse::fromHttpResult($this->site->request(
             'POST',
-            'wp/v2/templates',
-            body: $write->toBody(),
+            $this->route,
+            body: $this->body($write),
         ))->data);
     }
 
@@ -46,35 +51,50 @@ final readonly class TemplateWritesClient
     {
         $data = ApiResponse::fromHttpResult($this->site->request(
             'DELETE',
-            'wp/v2/templates/' . TemplatePath::id($id),
+            $this->route . '/' . TemplatePath::id($id),
             ['force' => true],
         ))->data;
         if (! is_array($data) || array_is_list($data)) {
             throw self::invalid();
         }
-        return TemplateDeletion::fromWordPress($data);
+        return TemplateDeletion::fromWordPress($data, $this->type);
     }
 
     private function write(string $method, string $id, TemplateWrite $write): TemplateRecord
     {
         $data = ApiResponse::fromHttpResult($this->site->request(
             $method,
-            'wp/v2/templates/' . TemplatePath::id($id),
-            body: $write->toBody(),
+            $this->route . '/' . TemplatePath::id($id),
+            body: $this->body($write),
         ))->data;
-        $record = self::record($data);
+        $record = $this->record($data);
         if ($record->id !== $id) {
             throw self::invalid();
         }
         return $record;
     }
 
-    private static function record(mixed $data): TemplateRecord
+    private function record(mixed $data): TemplateRecord
     {
         if (! is_array($data) || $data === [] || array_is_list($data)) {
             throw self::invalid();
         }
-        return TemplateRecord::fromWordPress($data, 'wp_template');
+        return TemplateRecord::fromWordPress($data, $this->type);
+    }
+
+    /** @return array<string, mixed> */
+    private function body(TemplateWrite $write): array
+    {
+        if (
+            ($write->type !== null && $write->type !== $this->type)
+            || ($this->type === 'wp_template' && $write->area !== null)
+        ) {
+            throw new WordPressSdkException(
+                'Template type or area does not match the selected resource.',
+                sdkCode: 'wordpresssdk.request.invalid',
+            );
+        }
+        return $write->toBody();
     }
 
     private static function invalid(): WordPressSdkException

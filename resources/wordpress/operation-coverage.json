@@ -1,6 +1,23 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-188",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/templates.md",
+      "evidence": [
+        "tests/Unit/TemplatesClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/template-reads-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/template-parts",
+        "GET /wp/v2/template-parts/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)",
+        "GET /wp/v2/templates",
+        "GET /wp/v2/templates/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-187",
       "surface": "REST",
       "status": "implemented",

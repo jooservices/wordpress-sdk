@@ -1,0 +1,48 @@
+# Block-theme templates and template parts
+
+`SiteClient::templates()` and `SiteClient::templateParts()` read the stock
+WordPress REST collections and individual records from an external PHP
+application. They use Application Password authentication and never access
+WordPress's database directly.
+
+```php
+use JOOservices\WordPressSdk\Configuration\SiteConfig;
+use JOOservices\WordPressSdk\Security\ApplicationPassword;
+use JOOservices\WordPressSdk\SiteClient;
+
+$site = new SiteClient(
+    new SiteConfig('https://example.com'),
+    credentials: new ApplicationPassword($username, $applicationPassword),
+);
+$templates = $site->templates()->list(['context' => 'edit']);
+$template = $site->templates()->get($templates[0]->id, ['context' => 'edit']);
+$parts = $site->templateParts()->list(['context' => 'edit']);
+$part = $site->templateParts()->get($parts[0]->id);
+```
+
+Both clients expose `list($filters)` and `get($id, $query)`. List accepts the
+WordPress collection arguments `area`, `context`, `post_type` and `wp_id`;
+item reads accept `context`. WordPress's global `_fields` projection also
+works, but a projected record must retain `id` and `type` so the SDK can
+validate its identity and resource kind. Each result is `TemplateRecord` with
+typed `id`, `type`, `theme`, `slug`, `title`, `content`, `status`, `source`,
+`origin`, `area` and `wpId`, plus complete untouched `data`. Optional fields
+can be absent or null in WordPress's response. `title` and `content` use
+`RawRenderedField`; the SDK does not reformat serialized block markup.
+
+WordPress block-theme template IDs include two literal slashes between the
+theme and slug, such as `twentytwentyfive//404`. Pass the `id` returned by
+`list()` directly to `get()`; the SDK validates it and preserves those two
+slashes in the REST path. URL-encoding the slashes causes stock WordPress to
+return 404. A child stylesheet can contain one preceding slash, such as
+`vendor/child//single`. Invalid IDs fail before HTTP. Missing and denied
+reads map to the SDK's standard resource/authentication errors; malformed
+successful responses map to `wordpresssdk.response.invalid`.
+
+The installed Composer consumer verifies live `OPTIONS`, the complete
+collection and one item of each kind against independent raw REST, exact
+block markup preservation, projection, permissions, missing records and
+Docker cleanup on WordPress 7.1.5, 7.0.9 and 6.9.12. These are read-only
+operations; writes and history have separate tickets. See WordPress's
+[`WP_REST_Templates_Controller`](https://developer.wordpress.org/reference/classes/wp_rest_templates_controller/)
+for the owning REST contract.

@@ -64,6 +64,7 @@ require __DIR__ . '/oembed-proxy-fixture.php';
 require __DIR__ . '/rest-indexes-fixture.php';
 require __DIR__ . '/abilities-fixture.php';
 require __DIR__ . '/font-collections-fixture.php';
+require __DIR__ . '/font-families-fixture.php';
 require __DIR__ . '/icons-fixture.php';
 require __DIR__ . '/site-health-fixture.php';
 require __DIR__ . '/navigations-fixture.php';
@@ -209,6 +210,7 @@ try {
     verifyRestIndexes(new SiteClient($config), $url);
     verifyAbilities($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyFontCollections($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
+    verifyFontFamilies($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyIcons($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifySiteHealth($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
     verifyNavigations($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
@@ -601,4 +603,4 @@ try {
 }
 verifyPluginStatus($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
 verifyPluginInstall($admin, $subscriber, new SiteClient($config), $url, $credentials['admin']);
-echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/menus/menu-items/menu-locations/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/plugin-delete/themes-read/block-types/widget-types/widgets/sidebars/icons/block-discovery/block-renderer/oembed/site-health/synced-blocks/synced-block-history/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";
+echo "consumer: SDK discovery/auth/response/pagination/errors/typed posts/pages/custom history/media/comments/categories/tags/menus/menu-items/menu-locations/definitions/custom-taxonomies/plugins-read/plugin-install/plugin-status/plugin-delete/themes-read/block-types/widget-types/widgets/sidebars/icons/font-families/block-discovery/block-renderer/oembed/site-health/synced-blocks/synced-block-history/users-read/users-write/app-password-reads/app-password-create/app-password-updates/app-password-revocation/format/cleanup passed via installed Composer package\n";

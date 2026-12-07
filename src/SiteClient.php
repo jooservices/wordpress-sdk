@@ -53,6 +53,7 @@ use JOOservices\WordPressSdk\Resource\WidgetsClient;
 use JOOservices\WordPressSdk\Resource\SidebarsClient;
 use JOOservices\WordPressSdk\Resource\IconCollectionsClient;
 use JOOservices\WordPressSdk\Resource\IconsClient;
+use JOOservices\WordPressSdk\Resource\FontFamiliesClient;
 
 final readonly class SiteClient
 {
@@ -192,6 +193,11 @@ final readonly class SiteClient
     public function iconCollections(): IconCollectionsClient
     {
         return new IconCollectionsClient($this);
+    }
+
+    public function fontFamilies(): FontFamiliesClient
+    {
+        return new FontFamiliesClient($this);
     }
 
     public function icons(): IconsClient

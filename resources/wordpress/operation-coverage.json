@@ -1,6 +1,21 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-187",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/theme-styles.md",
+      "evidence": [
+        "tests/Unit/ThemeStylesClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/theme-styles-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/global-styles/themes/(?P<stylesheet>[\\/\\s%\\w\\.\\(\\)\\[\\]\\@_\\-]+)/variations",
+        "GET /wp/v2/global-styles/themes/(?P<stylesheet>[^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)"
+      ]
+    },
+    {
       "ticket": "JOOWP-186",
       "surface": "REST",
       "status": "implemented",

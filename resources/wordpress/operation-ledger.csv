@@ -177,8 +177,8 @@ REST,GET /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.1
 REST,GET /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,JOOWP-3,unmapped
 REST,GET /wp/v2/global-styles/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-global-styles-revisions-controller.php:153,JOOWP-3,unmapped
 REST,GET /wp/v2/global-styles/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:428,JOOWP-3,unmapped
-REST,GET /wp/v2/global-styles/themes/(?P<stylesheet>[\/\s%\w\.\(\)\[\]\@_\-]+)/variations,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-global-styles-controller.php:632,JOOWP-3,unmapped
-REST,"GET /wp/v2/global-styles/themes/(?P<stylesheet>[^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-global-styles-controller.php:563,JOOWP-3,unmapped
+REST,GET /wp/v2/global-styles/themes/(?P<stylesheet>[\/\s%\w\.\(\)\[\]\@_\-]+)/variations,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-global-styles-controller.php:632,JOOWP-187,implemented
+REST,"GET /wp/v2/global-styles/themes/(?P<stylesheet>[^\/:<>\*\?""\|]+(?:\/[^\/:<>\*\?""\|]+)?)",7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-global-styles-controller.php:563,JOOWP-187,implemented
 REST,GET /wp/v2/icon-collections,7.1.5,7.1.5,core,,wp-includes/rest-api/endpoints/class-wp-rest-icon-collections-controller.php:127,JOOWP-182,implemented
 REST,GET /wp/v2/icon-collections/(?P<slug>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?),7.1.5,7.1.5,core,,wp-includes/rest-api/endpoints/class-wp-rest-icon-collections-controller.php:145,JOOWP-182,implemented
 REST,GET /wp/v2/icons,7.1.5;7.0.9,7.1.5;7.0.9,core,,wp-includes/rest-api/endpoints/class-wp-rest-icons-controller.php:150,JOOWP-182,implemented

@@ -35,6 +35,7 @@ use JOOservices\WordPressSdk\Resource\SearchClient;
 use JOOservices\WordPressSdk\Resource\SettingsClient;
 use JOOservices\WordPressSdk\Resource\PluginsClient;
 use JOOservices\WordPressSdk\Resource\ThemesClient;
+use JOOservices\WordPressSdk\Resource\ThemeStylesClient;
 use JOOservices\WordPressSdk\Resource\BlockTypesClient;
 use JOOservices\WordPressSdk\Resource\BlockPatternsClient;
 use JOOservices\WordPressSdk\Resource\BlockDirectoryClient;
@@ -134,6 +135,11 @@ final readonly class SiteClient
     public function themes(): ThemesClient
     {
         return new ThemesClient($this);
+    }
+
+    public function themeStyles(): ThemeStylesClient
+    {
+        return new ThemeStylesClient($this);
     }
 
     public function blockTypes(): BlockTypesClient

@@ -51,6 +51,8 @@ use JOOservices\WordPressSdk\Resource\SiteHealthClient;
 use JOOservices\WordPressSdk\Resource\WidgetTypesClient;
 use JOOservices\WordPressSdk\Resource\WidgetsClient;
 use JOOservices\WordPressSdk\Resource\SidebarsClient;
+use JOOservices\WordPressSdk\Resource\IconCollectionsClient;
+use JOOservices\WordPressSdk\Resource\IconsClient;
 
 final readonly class SiteClient
 {
@@ -185,6 +187,16 @@ final readonly class SiteClient
     public function fontCollections(): FontCollectionsClient
     {
         return new FontCollectionsClient($this);
+    }
+
+    public function iconCollections(): IconCollectionsClient
+    {
+        return new IconCollectionsClient($this);
+    }
+
+    public function icons(): IconsClient
+    {
+        return new IconsClient($this);
     }
 
     public function siteHealth(): SiteHealthClient

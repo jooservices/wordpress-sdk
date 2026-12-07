@@ -105,7 +105,7 @@ REST,DELETE /wp/v2/blocks/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,co
 REST,DELETE /wp/v2/blocks/(?P<parent>[\d]+)/revisions/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-revisions-controller.php:503,JOOWP-162,implemented
 REST,DELETE /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-terms-controller.php:770,JOOWP-122,implemented
 REST,DELETE /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:1092,JOOWP-18,implemented
-REST,DELETE /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:408,JOOWP-3,unmapped
+REST,DELETE /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:408,JOOWP-186,implemented
 REST,DELETE /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-families-controller.php:214,JOOWP-183,implemented
 REST,DELETE /wp/v2/media/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:1090,JOOWP-17,implemented
 REST,DELETE /wp/v2/menu-items/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-menu-items-controller.php:292,JOOWP-164,implemented
@@ -171,8 +171,8 @@ REST,GET /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,cor
 REST,GET /wp/v2/font-collections,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-collections-controller.php:75,JOOWP-171,implemented
 REST,GET /wp/v2/font-collections/(?P<slug>[\/\w-]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-collections-controller.php:154,JOOWP-171,implemented
 REST,GET /wp/v2/font-families,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:215,JOOWP-183,implemented
-REST,GET /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:276,JOOWP-3,unmapped
-REST,GET /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:293,JOOWP-3,unmapped
+REST,GET /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:276,JOOWP-186,implemented
+REST,GET /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:293,JOOWP-186,implemented
 REST,GET /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,JOOWP-183,implemented
 REST,GET /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:663,JOOWP-3,unmapped
 REST,GET /wp/v2/global-styles/(?P<parent>[\d]+)/revisions,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-global-styles-revisions-controller.php:153,JOOWP-3,unmapped
@@ -291,7 +291,7 @@ REST,POST /wp/v2/categories/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,
 REST,POST /wp/v2/comments,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:652,JOOWP-18,implemented
 REST,POST /wp/v2/comments/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-comments-controller.php:935,JOOWP-18,implemented
 REST,POST /wp/v2/font-families,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-families-controller.php:181,JOOWP-183,implemented
-REST,POST /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:325,JOOWP-3,unmapped
+REST,POST /wp/v2/font-families/(?P<font_family_id>[\d]+)/font-faces,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-font-faces-controller.php:325,JOOWP-186,implemented
 REST,POST /wp/v2/font-families/(?P<id>[\d]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-183,implemented
 REST,POST /wp/v2/global-styles/(?P<id>[\/\d+]+),7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-posts-controller.php:944,JOOWP-3,unmapped
 REST,POST /wp/v2/media,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-attachments-controller.php:510,JOOWP-17,implemented

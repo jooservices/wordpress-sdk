@@ -82,8 +82,8 @@ supplies and what a site adds is recorded per surface in `resources/wordpress/co
 A green inventory comparison is not operation coverage. The separate `operation-coverage.json`
 links implementation tickets to individual operations, contracts and runnable evidence. Rows stay
 `unmapped` until their owning ticket supplies a PHP contract, permission/error scenarios and
-independent live evidence. The current ledger classifies 200 of 439 identities as
-`implemented` and 239 as `unmapped`; JOOWP-28 supplies nine Abilities REST
+independent live evidence. The current ledger classifies 204 of 439 identities as
+`implemented` and 235 as `unmapped`; JOOWP-28 supplies nine Abilities REST
 identities, JOOWP-171 supplies two Font Collections REST identities,
 JOOWP-173 supplies seven Navigation CRUD identities, and JOOWP-174 verifies
 the 14 existing posts/pages CRUD identities. JOOWP-175 verifies ten stock
@@ -93,7 +93,7 @@ discovery/encode/render operations. JOOWP-180 adds seven widget CRUD identities,
 JOOWP-181 adds five sidebar read/write identities, and JOOWP-182 adds six
 version-specific icon reads. JOOWP-183 adds five font-family CRUD identities; advertised PUT/PATCH remain unmapped under JOOWP-184 because the stock 7.1.5 handler rejects the documented payload. Stock revision DELETE
 remains unmapped because the current fixture's administrator is denied by WordPress.
-JOOWP-185 verifies all seven stock pattern-category REST identities through the existing typed taxonomy client.
+JOOWP-185 verifies all seven stock pattern-category REST identities through the existing typed taxonomy client. JOOWP-186 adds four stock font-face REST identities, including URL and file-upload creation.
 The ledger itself is the authoritative per-operation status and
 owner record.
 

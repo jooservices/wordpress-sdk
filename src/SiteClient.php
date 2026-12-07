@@ -54,6 +54,7 @@ use JOOservices\WordPressSdk\Resource\SidebarsClient;
 use JOOservices\WordPressSdk\Resource\IconCollectionsClient;
 use JOOservices\WordPressSdk\Resource\IconsClient;
 use JOOservices\WordPressSdk\Resource\FontFamiliesClient;
+use JOOservices\WordPressSdk\Resource\FontFacesClient;
 
 final readonly class SiteClient
 {
@@ -198,6 +199,11 @@ final readonly class SiteClient
     public function fontFamilies(): FontFamiliesClient
     {
         return new FontFamiliesClient($this);
+    }
+
+    public function fontFaces(int $familyId): FontFacesClient
+    {
+        return new FontFacesClient($this, $familyId);
     }
 
     public function icons(): IconsClient

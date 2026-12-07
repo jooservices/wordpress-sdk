@@ -28,11 +28,15 @@ final class TemplateRecord extends Dto
     }
 
     /** @param array<array-key, mixed> $data */
-    public static function fromWordPress(array $data, string $expectedType): self
+    public static function fromWordPress(array $data, ?string $expectedType = null): self
     {
         $id = $data['id'] ?? null;
         $type = $data['type'] ?? null;
-        if (! is_string($id) || $id === '' || $type !== $expectedType) {
+        if (
+            ! is_string($id) || $id === '' || ! is_string($type)
+            || ! in_array($type, ['wp_template', 'wp_template_part'], true)
+            || ($expectedType !== null && $type !== $expectedType)
+        ) {
             throw self::invalid();
         }
         $wpId = $data['wp_id'] ?? null;
@@ -48,7 +52,7 @@ final class TemplateRecord extends Dto
         }
         return new self(
             $id,
-            $expectedType,
+            $type,
             self::text($data, 'theme'),
             self::text($data, 'slug'),
             self::field($data, 'title'),

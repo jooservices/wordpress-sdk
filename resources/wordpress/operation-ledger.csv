@@ -141,7 +141,7 @@ REST,GET /wp-abilities/v1/categories/(?P<slug>[a-z0-9]+(?:-[a-z0-9]+)*),7.1.5;7.
 REST,GET /wp-block-editor/v1,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,JOOWP-169,implemented
 REST,GET /wp-block-editor/v1/export,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-edit-site-export-controller.php:75,JOOWP-3,unmapped
 REST,GET /wp-block-editor/v1/navigation-fallback,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-navigation-fallback-controller.php:102,JOOWP-3,unmapped
-REST,GET /wp-block-editor/v1/url-details,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-url-details-controller.php:134,JOOWP-3,unmapped
+REST,GET /wp-block-editor/v1/url-details,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-url-details-controller.php:134,JOOWP-192,implemented
 REST,GET /wp-site-health/v1,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/class-wp-rest-server.php:1542,JOOWP-169,implemented
 REST,GET /wp-site-health/v1/directory-sizes,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:283,JOOWP-177,implemented
 REST,GET /wp-site-health/v1/tests/authorization-header,7.1.5;7.0.9;6.9.12,7.1.5;7.0.9;6.9.12,core,,wp-includes/rest-api/endpoints/class-wp-rest-site-health-controller.php:259,JOOWP-177,implemented

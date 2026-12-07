@@ -82,8 +82,9 @@ supplies and what a site adds is recorded per surface in `resources/wordpress/co
 A green inventory comparison is not operation coverage. The separate `operation-coverage.json`
 links implementation tickets to individual operations, contracts and runnable evidence. Rows stay
 `unmapped` until their owning ticket supplies a PHP contract, permission/error scenarios and
-independent live evidence. The current ledger classifies 222 of 439 identities as
-`implemented` and 217 as `unmapped`; JOOWP-191 supplies five block-template-part
+independent live evidence. The current ledger classifies 223 of 439 identities as
+`implemented` and 216 as `unmapped`; JOOWP-192 supplies Block Editor URL details,
+JOOWP-191 supplies five block-template-part
 write methods, JOOWP-190 supplies five block-template
 write methods, JOOWP-189 supplies two block-template
 fallback lookups, JOOWP-188 supplies four template and template-part reads,

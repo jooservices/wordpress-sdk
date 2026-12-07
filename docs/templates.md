@@ -107,7 +107,25 @@ site with a block theme; WordPress itself enforces permissions and field
 constraints. Invalid IDs fail before HTTP, while missing/denied resources and
 malformed successful responses use the SDK's standard errors.
 
-The installed Composer consumer creates a disposable template and verifies
-live `OPTIONS` plus independent REST readback after every write. It compares
-the exact `content.raw` string, checks subscriber denial, missing resources,
-permanent deletion and cleanup on WordPress 7.1.5, 7.0.9 and 6.9.12.
+`SiteClient::templatePartWrites()` applies the same five methods to stock
+`wp/v2/template-parts`. Its `TemplateWrite` also accepts `area`, such as
+`header` or `footer`. WordPress stores the part as `wp_template_part`, and the
+SDK validates that response type for create, update and deletion.
+
+```php
+$header = $site->templatePartWrites()->create(new TemplateWrite(
+    slug: 'site-header',
+    theme: 'twentytwentyfive',
+    type: 'wp_template_part',
+    area: 'header',
+    content: $blocks,
+));
+$site->templatePartWrites()->patch($header->id, new TemplateWrite(content: $blocks));
+$site->templatePartWrites()->delete($header->id);
+```
+
+The installed Composer consumer creates disposable templates and parts,
+verifies live `OPTIONS`, and independently reads back exact `content.raw`
+after every write. For parts it also verifies the `area` on create and every
+update. It checks subscriber denial, missing resources, permanent deletion
+and cleanup on WordPress 7.1.5, 7.0.9 and 6.9.12.

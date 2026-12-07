@@ -65,11 +65,86 @@ final class TemplateWritesClientTest extends TestCase
         self::assertSame('force=1', $http->requests[4]->getUri()->getQuery());
     }
 
+    public function testFiveTemplatePartWritesPreserveAreaAndMarkup(): void
+    {
+        $record = self::record('twentytwentyfive//header');
+        $record['type'] = 'wp_template_part';
+        $record['area'] = 'header';
+        $body = json_encode($record, JSON_THROW_ON_ERROR);
+        $http = new QueueClient([
+            new Response(201, [], $body),
+            new Response(200, [], $body),
+            new Response(200, [], $body),
+            new Response(200, [], $body),
+            new Response(200, [], json_encode(['deleted' => true, 'previous' => $record], JSON_THROW_ON_ERROR)),
+        ]);
+        $client = (new SiteClient('https://example.test', $http))->templatePartWrites();
+        $write = new TemplateWrite(
+            content: self::CONTENT,
+            slug: 'header',
+            type: 'wp_template_part',
+            area: 'header',
+        );
+        $id = 'twentytwentyfive//header';
+        self::assertSame($record, $client->create($write)->data);
+        self::assertSame($record, $client->update($id, $write)->data);
+        self::assertSame($record, $client->replace($id, $write)->data);
+        self::assertSame($record, $client->patch($id, $write)->data);
+        self::assertSame($record, $client->delete($id)->record->data);
+        self::assertSame('header', $write->toBody()['area']);
+        self::assertSame('/wp-json/wp/v2/template-parts', $http->requests[0]->getUri()->getPath());
+        foreach (array_slice($http->requests, 1) as $request) {
+            self::assertSame('/wp-json/wp/v2/template-parts/' . $id, $request->getUri()->getPath());
+        }
+        foreach (array_slice($http->requests, 0, 4) as $request) {
+            self::assertSame(
+                $write->toBody(),
+                json_decode((string) $request->getBody(), true, 512, JSON_THROW_ON_ERROR),
+            );
+        }
+        self::assertSame('force=1', $http->requests[4]->getUri()->getQuery());
+    }
+
+    public function testTemplatePartWritesRejectWrongTypeAndInvalidId(): void
+    {
+        $template = self::record('twentytwentyfive//header');
+        $http = new QueueClient([new Response(200, [], json_encode($template, JSON_THROW_ON_ERROR))]);
+        $client = (new SiteClient('https://example.test', $http))->templatePartWrites();
+        self::assertError(
+            static fn() => $client->create(new TemplateWrite(area: 'header')),
+            'wordpresssdk.response.invalid',
+        );
+        $http = new RecordingClient(new Response(200, [], '{}'));
+        $client = (new SiteClient('https://example.test', $http))->templatePartWrites();
+        self::assertError(
+            static fn() => $client->delete('bad/id'),
+            'wordpresssdk.request.invalid',
+        );
+        self::assertNull($http->request);
+        $deletion = ['deleted' => true, 'previous' => $template];
+        self::assertError(
+            static fn() => TemplateDeletion::fromWordPress($deletion, 'wp_template_part'),
+            'wordpresssdk.response.invalid',
+        );
+        $http = new RecordingClient(new Response(200, [], '{}'));
+        $site = new SiteClient('https://example.test', $http);
+        self::assertError(
+            static fn() => $site->templatePartWrites()->create(new TemplateWrite(type: 'wp_template')),
+            'wordpresssdk.request.invalid',
+        );
+        self::assertError(
+            static fn() => $site->templateWrites()->create(new TemplateWrite(area: 'header')),
+            'wordpresssdk.request.invalid',
+        );
+        self::assertNull($http->request);
+    }
+
     public function testSparseWriteAndInvalidAdditionalFields(): void
     {
         self::assertSame([], (new TemplateWrite())->toBody());
         self::assertSame(['content' => self::CONTENT], (new TemplateWrite(content: self::CONTENT))->toBody());
-        foreach ([['content' => 'duplicate'], ['id' => self::ID], [1 => 'bad']] as $additional) {
+        $invalid = [['content' => 'duplicate'], ['area' => 'duplicate'], ['id' => self::ID], [1 => 'bad']];
+        foreach ($invalid as $additional) {
             self::assertError(
                 static fn() => (new TemplateWrite(additional: $additional))->toBody(),
                 'wordpresssdk.request.invalid',

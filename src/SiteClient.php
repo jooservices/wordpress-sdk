@@ -159,6 +159,11 @@ final readonly class SiteClient
         return new TemplateWritesClient($this);
     }
 
+    public function templatePartWrites(): TemplateWritesClient
+    {
+        return new TemplateWritesClient($this, parts: true);
+    }
+
     public function blockTypes(): BlockTypesClient
     {
         return new BlockTypesClient($this);

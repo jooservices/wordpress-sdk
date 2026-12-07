@@ -1,6 +1,25 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-182",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/icons.md",
+      "evidence": [
+        "tests/Unit/IconsClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/icons-fixture.php"
+      ],
+      "operations": [
+        "GET /wp/v2/icon-collections",
+        "GET /wp/v2/icon-collections/(?P<slug>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?)",
+        "GET /wp/v2/icons",
+        "GET /wp/v2/icons/(?P<collection>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?)",
+        "GET /wp/v2/icons/(?P<name>[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?/[a-z0-9](?:[a-z0-9_-]*[a-z0-9])?)",
+        "GET /wp/v2/icons/(?P<name>[a-z][a-z0-9-]*/[a-z][a-z0-9-]*)"
+      ]
+    },
+    {
       "ticket": "JOOWP-181",
       "surface": "REST",
       "status": "implemented",

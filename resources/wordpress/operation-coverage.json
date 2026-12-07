@@ -1,6 +1,20 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-192",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/url-details.md",
+      "evidence": [
+        "tests/Unit/UrlDetailsClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/url-details-fixture.php"
+      ],
+      "operations": [
+        "GET /wp-block-editor/v1/url-details"
+      ]
+    },
+    {
       "ticket": "JOOWP-191",
       "surface": "REST",
       "status": "implemented",

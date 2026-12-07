@@ -58,6 +58,7 @@ use JOOservices\WordPressSdk\Resource\IconCollectionsClient;
 use JOOservices\WordPressSdk\Resource\IconsClient;
 use JOOservices\WordPressSdk\Resource\FontFamiliesClient;
 use JOOservices\WordPressSdk\Resource\FontFacesClient;
+use JOOservices\WordPressSdk\Resource\UrlDetailsClient;
 
 final readonly class SiteClient
 {
@@ -162,6 +163,11 @@ final readonly class SiteClient
     public function templatePartWrites(): TemplateWritesClient
     {
         return new TemplateWritesClient($this, parts: true);
+    }
+
+    public function urlDetails(): UrlDetailsClient
+    {
+        return new UrlDetailsClient($this);
     }
 
     public function blockTypes(): BlockTypesClient

@@ -54,6 +54,7 @@ services:
       - ./resources/wordpress/fixture-sidebar/joowp-sidebar.php:/var/www/html/wp-content/mu-plugins/joowp-sidebar.php:ro
       - ./resources/wordpress/fixture-abilities/joowp-abilities.php:/var/www/html/wp-content/mu-plugins/joowp-abilities.php:ro
       - ./resources/wordpress/fixture-font-collections/joowp-font-collections.php:/var/www/html/wp-content/mu-plugins/joowp-font-collections.php:ro
+      - ./resources/wordpress/fixture-url-details/joowp-url-details.php:/var/www/html/wp-content/mu-plugins/joowp-url-details.php:ro
 
   wpcli:
     image: wordpress:cli-php8.5

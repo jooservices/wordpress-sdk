@@ -72,3 +72,42 @@ or manufacture a template. A malformed successful payload raises
 The installed Composer consumer checks a real fallback and the empty-object
 case on all three supported WordPress versions, with raw REST readback and
 permission tests.
+
+## Write a block-theme template
+
+`SiteClient::templateWrites()` covers the five stock write route-methods:
+`POST /wp/v2/templates` and `POST`, `PUT`, `PATCH`, `DELETE` on one template
+ID. It is separate from `templateParts()` because template-part writes are a
+separate contract. The client accepts `TemplateWrite` and returns
+`TemplateRecord` for create/update/replace/patch; delete returns
+`TemplateDeletion` with the previous typed record. The SDK uses WordPress's
+permanent deletion (`force=true`) and preserves the literal `//` in IDs.
+
+```php
+use JOOservices\WordPressSdk\Dto\TemplateWrite;
+
+$blocks = '<!-- wp:paragraph --><p>Xin chào <strong>Việt Nam</strong></p><!-- /wp:paragraph -->';
+$created = $site->templateWrites()->create(new TemplateWrite(
+    slug: 'example',
+    theme: 'twentytwentyfive',
+    type: 'wp_template',
+    title: 'Example',
+    content: $blocks,
+    status: 'publish',
+));
+$changed = $site->templateWrites()->patch($created->id, new TemplateWrite(content: $blocks));
+$deleted = $site->templateWrites()->delete($created->id);
+```
+
+`TemplateWrite` exposes WordPress's stock `author`, `content`, `description`,
+`slug`, `status`, `theme`, `title` and `type` fields, plus `additional` for
+new server fields. It rejects duplicate fields and an `id` body override.
+It forwards serialized block markup without parsing or formatting it. Use a
+site with a block theme; WordPress itself enforces permissions and field
+constraints. Invalid IDs fail before HTTP, while missing/denied resources and
+malformed successful responses use the SDK's standard errors.
+
+The installed Composer consumer creates a disposable template and verifies
+live `OPTIONS` plus independent REST readback after every write. It compares
+the exact `content.raw` string, checks subscriber denial, missing resources,
+permanent deletion and cleanup on WordPress 7.1.5, 7.0.9 and 6.9.12.

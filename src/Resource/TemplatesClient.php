@@ -43,7 +43,7 @@ final readonly class TemplatesClient
     /** @param array<string, mixed> $query */
     public function get(string $id, array $query = []): TemplateRecord
     {
-        $route = $this->route . '/' . self::pathId($id);
+        $route = $this->route . '/' . TemplatePath::id($id);
         $data = $this->site->read($route, $query)->data;
         if (! is_array($data) || $data === [] || array_is_list($data)) {
             throw self::invalid();
@@ -81,18 +81,6 @@ final readonly class TemplatesClient
         }
         // WordPress can return a wp_template from the template-parts lookup route.
         return TemplateRecord::fromWordPress($data);
-    }
-
-    private static function pathId(string $id): string
-    {
-        if (preg_match('~^[\pL\pN._-]+(?:/[\pL\pN._-]+)?//[\pL\pN._-]+$~uD', $id) !== 1) {
-            throw new WordPressSdkException('Invalid template ID.', sdkCode: 'wordpresssdk.request.invalid');
-        }
-        $parts = explode('/', $id);
-        if (in_array('.', $parts, true) || in_array('..', $parts, true)) {
-            throw new WordPressSdkException('Invalid template ID.', sdkCode: 'wordpresssdk.request.invalid');
-        }
-        return implode('/', array_map(rawurlencode(...), $parts));
     }
 
     private static function invalid(): WordPressSdkException

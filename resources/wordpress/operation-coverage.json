@@ -1,6 +1,24 @@
 {
   "tickets": [
     {
+      "ticket": "JOOWP-190",
+      "surface": "REST",
+      "status": "implemented",
+      "contract": "docs/templates.md",
+      "evidence": [
+        "tests/Unit/TemplateWritesClientTest.php",
+        "tools/consumer-fixture.php",
+        "tools/template-writes-fixture.php"
+      ],
+      "operations": [
+        "DELETE /wp/v2/templates/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)",
+        "PATCH /wp/v2/templates/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)",
+        "POST /wp/v2/templates",
+        "POST /wp/v2/templates/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)",
+        "PUT /wp/v2/templates/(?P<id>([^\\/:<>\\*\\?\"\\|]+(?:\\/[^\\/:<>\\*\\?\"\\|]+)?)[\\/\\w%-]+)"
+      ]
+    },
+    {
       "ticket": "JOOWP-189",
       "surface": "REST",
       "status": "implemented",
